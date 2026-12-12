@@ -1,49 +1,63 @@
-# ForgeNEO Anima セットアップ
+# ForgeNEO Anima Setup
 
-Windows x64 向けの日本語 Forge Neo 環境です。最初に [Install-ForgeNEO.bat](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/Install-ForgeNEO.bat) を保存し、十分な空き容量のあるフォルダーでダブルクリックしてください。
+日本語 · [English installation guide](README.en.md)
 
-BATと同じ場所に ForgeNEO-Anima フォルダーができます。セットアップ後は ForgeNEO.exe で起動し、ForgeNEO-Update.exe で更新します。コンソールの文字を選択してコピーでき、ログは logs に保存されます。
+Windows PCで、文章からイラストを生成するためのインストーラーです。画像生成ソフトのForge Neoと標準モデルの **Anima Base v1.0** を自動で導入します。ブラウザーで操作し、画像は自分のPCで生成・保存します。
 
-公式 Anima Base v1.0、Qwenテキストエンコーダー、VAEは [CircleStone Labs](https://huggingface.co/circlestone-labs/Anima) から取得します。FnMoChIrMrgBl5_int8ConvRot は [kurousagi132の公開モデル](https://huggingface.co/kurousagi132/FnMoChIrMrgBl5_int8ConvRot) から自動で取得し、初期モデルとして選択します。いずれもAPIキーは不要です。
+**[Install-ForgeNEO.bat をダウンロード](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/Install-ForgeNEO.bat)**
 
-## FnMoの配布元登録
+初回に保存するのはこのBATファイル1つです。Python、Git、既存のForge環境、APIキーの準備は不要です。追加モデルの **Ignavia** とLoRAは希望する場合だけ後から導入できます。
 
-リポジトリの models.json の url に、公開Hugging Faceファイルの https://huggingface.co/所有者/モデル名/resolve/コミット/ファイル名 形式のURLを指定します。ダウンロード時に使用中の原本のサイズとSHA-256を照合します。1台だけに設定する場合は ForgeNEO-Update.exe の「6」でファイルのURLを登録し、「3」で同期してください。
+## 1. インストールする
 
-## 構成
+用意するものは、Windows x64のPC、インターネット接続、通常は対応GPUとそのドライバーです。インストール先はローカルのNTFSドライブを推奨します。初回は空き容量が24 GiB未満だと停止するため、**35 GiB以上** 空けておくと安心です。生成画像や追加モデルには別途容量が必要です。
 
-使用中のForge本体、外部拡張30件と有効・無効設定、ワイルドカード、日本語翻訳、タグ辞書、プリセット、ADetailer・SAM・アップスケーラーを復元します。内容は inventory.json で確認できます。追加のLoRAやワイルドカードが参照する個別LoRAは、必要に応じて forge/models/Lora に置いてください。
+1. インストール先に空のフォルダーを作ります。たとえばDドライブを使う場合は `D:\AI` を作り、そこに上のBATを保存します。
+2. `Install-ForgeNEO.bat` をダブルクリックします。黒い画面に保存先と進行状況が表示されます。セットアップ用のZIPやEXEは自動で取得します。
+3. **「セットアップ完了」** と表示されるまで画面を開いておきます。例の場合、`D:\AI\ForgeNEO-Anima` が作成されます。以降のパスはこのフォルダーを基準にしています。
 
-Windows x64、インターネット接続、NTFSのローカルドライブを想定しています。初回は空き容量35 GiB以上を推奨します。GPU用PyTorchの導入後に演算を試し、利用できるバックエンドを選びます。CPUでは生成に時間とメモリーが必要です。機種やドライバーによって、個別拡張やINT8演算の対応状況が異なります。
+## 2. 最初の1枚を作る
 
-コードとモデルの利用条件はそれぞれの配布元に従ってください。
+1. `ForgeNEO-Anima` の中の **`ForgeNEO.exe`** をダブルクリックします。ブラウザーが開くまで待ち、黒い画面は使用中も開いたままにします。
+2. 画面上部でプリセットが **Anima**、チェックポイント（画像生成モデル）が **`anima-base-v1.0.safetensors`** になっていることを確認します。
+3. **txt2img** タブのプロンプト欄に、たとえば `a small orange cat sitting on a windowsill, morning sunlight, anime illustration` と入力します。
+4. 最初は幅と高さをそれぞれ `512`、バッチサイズを `1` にして **生成（Generate）** を押します。画像が表示されたら成功です。初期設定では `forge\outputs\txt2img-images` の中に保存されます。
 
-## 更新と復元
+終了するときは起動した黒い画面を閉じます。次回からは `ForgeNEO.exe` だけで起動できます。
 
-Forgeを終了してから ForgeNEO-Update.exe を起動し、「1」で本体、「2」で外部拡張を更新します。GitHub管理の21拡張は各リポジトリを確認し、ローカル由来の9拡張はこのリポジトリの local-extensions を確認します。変更対象がユーザー編集と競合した場合は、そのコンポーネントを保留し、ファイル名を表示します。依存パッケージの更新は専用のPython環境で試し、PyTorchの演算確認を通過してから切り替えます。「5」で直前の更新を1件ずつ戻せます。
+## 3. 必要なモデルを追加する
 
-セットアップを中断した場合は、同じ場所からBATを実行してください。取得済みのモデルはハッシュ照合で再利用し、ダウンロード途中のファイルは再開します。Pythonの仮想環境がインストール先を記録するため、移設時は新しい場所でBATを実行してください。
+### Ignavia（任意）
 
-通常のログは ForgeNEO-Anima/logs にあります。起動EXEはコンソールに同じログを表示します。別ポートでの起動には環境変数 FORGENEO_PORT を、ブラウザーを自動で開かない起動には FORGENEO_NO_BROWSER=1 を使用できます。
+IgnaviaはAnima用の別の画像生成モデルです。初回セットアップと標準モデルの同期ではダウンロードしません。
 
-初回はモデルとソフトウェアを合わせて十数GBを取得します。システムドライブの空き容量が少ない場合は、別ドライブのフォルダーにBATを置いてください。セットアップに使う一時ファイルとHugging Faceキャッシュも導入先に作成します。
+1. Forgeを終了し、**`ForgeNEO-Update.exe`** を開きます。
+2. `6` を入力してEnterを押し、確認画面で `y` と入力してEnterを押します。新規取得には作業用を含めて約6 GiBの空きが必要です。完了後に残るモデルは約2.9 GiBです。
+3. 追加完了後に `0` で更新画面を閉じ、Forgeを起動します。Animaのチェックポイント一覧から **`Ignavia_int8ConvRot.safetensors`** を選びます。元に戻すときはAnima Baseを選びます。
 
-## 実機で確認した範囲
+旧版の同一データがあれば再利用し、必要な場合だけ[Hugging Faceの配布元](https://huggingface.co/kurousagi132/FnMoChIrMrgBl5_int8ConvRot)から取得します。配布元では旧名が使われています。ツールがIgnaviaのモデル情報を付け、完成ファイルのSHA-256を照合します。
 
-Windows x64のRTX 4070 Ti SUPER（CUDA）と、同じPCのCore i7-9700KF（CPU専用PyTorch）で、起動EXEからGradioを開き、Anima Base v1.0とFnMoの両方で384×384の画像を生成しました。AMD ROCmとIntel XPUはGPUの自動検出経路を備えていますが、該当GPUでの生成は未検証です。既存環境とポートが重なるスマートフォン連携拡張2件は生成テスト時に無効化しました。配布時は元の有効・無効設定を使用します。
+### LoRA（任意）
 
-## GPU・CPUの選択
+LoRAはキャラクターや画風などを追加する小型モデルです。**`ForgeNEO-LoRA.exe`** を開き、CivitaiのAPIキーを入力して「投稿一覧を取得」を押します。キーはアプリの終了時に破棄されます。
 
-通常のダブルクリックではGPUで処理します。対応GPUが見つからない場合や演算テストが失敗した場合は停止し、ログに理由を表示します。CPU専用で使いたい場合だけ、コマンドプロンプトから `Install-ForgeNEO.bat --cpu` を実行してください。手動で選んだCPUは次回起動にも引き継ぎます。GPUへ戻すには更新EXEの「4」を選びます。
+投稿者 `asugonomi` の作品から、AnimaまたはIllustriousの「ウマ娘」「その他キャラ」「コンセプト」を選べます。標準のAnima BaseやIgnaviaで使う場合は **Anima** 側を選んでください。Illustrious用には対応するチェックポイントを別途用意します。
 
-旧版を導入済みの場合は、Forgeを終了し、新しいBATを従来と同じ場所で実行してください。旧版が自動選択したCPUはGPUの再判定対象になります。プロンプトスタイル（styles.csv）はユーザー自身が管理します。配布するプリセットは config.json と ui-config.json です。
+合計容量を確認し、「選んだ分類をダウンロード」を押します。通常は各モデル・系統の最新版を取得します。「旧バージョンも含める」で過去版も選べます。保存先は `forge\models\Lora` 配下です。同じ場所にある検証済みファイルは再利用します。[単体版のEXE](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/ForgeNEO-LoRA.exe) では「参照」から保存先を選べます。
 
-PythonとGitの事前導入は不要です。セットアップは専用のPython 3.13.15を展開し、既存のGitが見つからなければMinGitを自動取得します。
+## 更新・トラブル対処
 
-## asugonomi 投稿LoRAの一括ダウンロード
+| やりたいこと・症状 | 操作 |
+| --- | --- |
+| セットアップが途中で止まった | 空き容量と接続を確認し、同じ場所でBATを再実行します。取得済みのファイルは照合して再利用します。 |
+| ブラウザーが開かない | 起動画面の `Running on local URL` に続くアドレスをコピーし、ブラウザーで開きます。エラーは黒い画面か `logs` 内の最新ログで確認できます。 |
+| GPUが見つからない・演算に失敗する | CPUへの自動切り替えはありません。ドライバーを確認し、初回導入中ならBATを再実行、導入済みなら更新メニューの `4` でGPUを再検出します。 |
+| CPUを明示的に使いたい | BATを置いたフォルダーでコマンドプロンプトを開き、`Install-ForgeNEO.bat --cpu` を実行します。次回もCPUが選ばれます。処理には時間がかかります。 |
+| 本体や拡張機能を更新したい | Forgeを終了して `ForgeNEO-Update.exe` を開きます。`1` は本体、`2` は拡張機能、`3` は標準モデルの同期、`5` は直前のソフトウェア更新の取り消しです。 |
+| 旧版から移行したい | Forgeと付属ツールを閉じ、`ForgeNEO-Anima` フォルダーの**隣**に最新版BATを置いて実行します。既存のモデル選択と設定は維持されます。別のドライブに移す場合は新しい場所で再インストールします。 |
 
-セットアップ先の `ForgeNEO-LoRA.exe` を開き、CivitaiのAPIキーを入力して「投稿一覧を取得」を押します。既存環境では [LoRAダウンローダー単体](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/ForgeNEO-LoRA.exe) も使えます。単体版は画面の「参照」でForgeのLoRAフォルダーを指定してください。
+## 標準で入るもの
 
-AnimaとIllustriousをバージョンごとのベースモデルで判定し、それぞれ「ウマ娘」「その他キャラ」「コンセプト」に振り分けます。衣装単体、画風、小物、ポーズなどの汎用LoRAもコンセプトに含みます。一覧は毎回Civitaiから取得し、投稿者がasugonomiのLoRAだけを扱います。取得したい分類と合計サイズを確認して「選んだ分類をダウンロード」を押してください。初期状態では各モデル・各系統の最新版が対象です。「旧バージョンも含める」で過去版も取得できます。
+[Anima Base v1.0、テキストエンコーダー、VAE](https://huggingface.co/circlestone-labs/Anima)、日本語と英語の併記表示、プロンプトの入力を補助する辞書・ワイルドカード、生成設定、顔や手の検出・補正用ツール、画像拡大用モデルなどを導入します。外部拡張は30件で、一部は初期状態で無効です。プロンプトスタイルのCSVやワイルドカードが参照する個別LoRAは別途用意してください。[同梱内容の一覧](inventory.json)
 
-保存先は `LoRAフォルダー/系統/分類/モデルID-バージョンID/元のファイル名` です。取得時にSHA-256を照合し、同じ場所にある検証済みファイルは再利用します。処理を途中で止めた場合も確定済みのファイルは残ります。APIキーはアプリを開いている間だけメモリー上で使用し、CivitaiのAPIにのみ送ります。通常のForgeセットアップにはCivitaiのキーは不要です。
+Anima Baseでの生成はRTX 4070 Ti SUPERと手動CPUモードで確認済みです。AMD ROCmとIntel XPUは自動検出に対応していますが、実機での生成は未検証です。各ソフトウェアとモデルの利用条件は配布元で確認してください。

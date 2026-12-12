@@ -1,4 +1,4 @@
-"""Windows x64 personal Forge Neo distribution manager (Python 3.13)."""
+"""Windows x64 Forge Neo distribution manager (Python 3.13)."""
 
 import hashlib
 import json
@@ -10,23 +10,18 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.request
 import zipfile
 from pathlib import Path
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 FORGE = ROOT / "forge"
 CACHE = ROOT / "downloads"
 STATE = ROOT / "state"
 REPO = "asugonomi/ForgeNEO-Anima-Setup"
-RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 MANIFEST = json.loads((ROOT / "manifest.json").read_text("utf-8-sig"))
 HW = json.loads((ROOT / "hardware.json").read_text("utf-8-sig"))
 RELEASE = f"https://github.com/{REPO}/releases/download/{MANIFEST['tag']}/"
 BASE = "U-net/anima-base-v1.0.safetensors"
-FN = "U-net/AnimaTools/FnMoChIrMrgBl5_int8ConvRot.safetensors"
-FN_SHA = "56098d414b8fb58525259a44d89934114a3e996f3e21bf6215ed61fe50e0bacb"
 PY = ROOT / "python/python.exe"
 LOG = None
 
@@ -79,12 +74,6 @@ def run(args, *, cwd=ROOT, capture=False):
             raise
         if proc.wait():
             raise RuntimeError(f"{Path(args[0]).name} の終了コード {proc.returncode}")
-
-
-def remote_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "ForgeNEO-Anima-Setup/1"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)
 
 
 def download(item, target):
@@ -345,30 +334,53 @@ def configure_backend(candidates):
     )
 
 
-def fn_url():
-    local = ROOT / "models.json"
-    value = read(local).get("url", "") if local.exists() else ""
-    if not value:
-        try:
-            value = remote_json(RAW + "models.json").get("url", "")
-        except (OSError, ValueError) as err:
-            say(f"FnMoの配布設定を照会できませんでした。{err}")
-    return validate_model_url(value) if value else ""
+def write_ignavia(source, output, metadata):
+    # The published source has identical tensor data and predates the ModelSpec fields.
+    size = int.from_bytes(source.read(8), "little")
+    if not 0 < size <= 1024 * 1024:
+        raise ValueError("Ignavia: invalid safetensors header")
+    header = json.loads(source.read(size))
+    header["__metadata__"].update(metadata)
+    raw = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    raw += b" " * (-len(raw) % 8)
+    output.write(len(raw).to_bytes(8, "little"))
+    output.write(raw)
+    shutil.copyfileobj(source, output, 4 * 1024 * 1024)
 
 
-def validate_model_url(value):
-    uri = urlparse(value.strip())
-    if (
-        uri.scheme != "https"
-        or uri.netloc != "huggingface.co"
-        or uri.fragment
-        or uri.query not in ("", "download=true")
-    ):
-        raise ValueError("Hugging Faceの公開ファイルのURLを指定してください。")
-    path = uri.path.replace("/blob/", "/resolve/", 1)
-    if not re.fullmatch(r"/[^/]+/[^/]+/resolve/[^/]+/.+\.safetensors", path, re.I):
-        raise ValueError("Hugging FaceのsafetensorsファイルのURLを指定してください。")
-    return "https://huggingface.co" + path
+def install_ignavia():
+    spec = read(ROOT / "ignavia.json")
+    source = spec["source"]
+    folder = FORGE / "models/Stable-diffusion/U-net/AnimaTools"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / spec["name"]
+    if target.exists():
+        if digest(target) != spec["sha"]:
+            raise ValueError(f"同名ファイルが異なります / File conflict: {target}")
+        say("Ignavia は導入済みです / Already installed.")
+        return
+    legacy = folder / source["name"]
+    cached = CACHE / "ignavia-source.bin"
+    reuse = legacy.is_file() and digest(legacy) == source["sha"]
+    temp = target.with_suffix(".safetensors.part")
+    temp.unlink(missing_ok=True)
+    needed = spec["size"]
+    if not reuse and not (cached.is_file() and digest(cached) == source["sha"]):
+        needed += source["size"]
+    if shutil.disk_usage(folder).free < needed:
+        raise OSError(f"空き容量不足 / Free space required: {needed / 2**30:.1f} GiB")
+    if not reuse:
+        download(source, cached)
+    try:
+        with (legacy if reuse else cached).open("rb") as src, temp.open("xb") as dst:
+            write_ignavia(src, dst, spec["metadata"])
+        if temp.stat().st_size != spec["size"] or digest(temp) != spec["sha"]:
+            raise ValueError("Ignavia: SHA-256 mismatch")
+        temp.rename(target)
+    finally:
+        temp.unlink(missing_ok=True)
+    cached.unlink(missing_ok=True)
+    say(f"追加完了。Forgeで選択してください / Select in Forge: {target.name}")
 
 
 def sync_models():
@@ -382,21 +394,11 @@ def sync_models():
             / ("VAE" if "_vae" in item["name"] else "text_encoder")
         )
         download(item, folder / item["name"])
-    path = model / FN
-    if not (path.is_file() and digest(path) == FN_SHA):
-        url = fn_url()
-        if url:
-            download(dict(url=url, sha=FN_SHA, size=3082496712), path)
-        elif path.exists():
-            raise ValueError("配置済みFnMoが原本のSHA-256と異なります。")
-        else:
-            say("FnMoのURLが未登録です。Anima Base v1.0を使用できます。")
     for item in MANIFEST["tipo"]:
         download(item, FORGE / "extensions/z-tipo-extension/models" / item["name"])
-    return path.exists()
 
 
-def settings(has_fn):
+def settings():
     for file in ("config.json", "ui-config.json"):
         target = FORGE / file
         if target.exists():
@@ -420,7 +422,7 @@ def settings(has_fn):
         if file == "config.json":
             cfg.pop("sd_checkpoint_hash", None)
             cfg["sd_model_checkpoint"] = cfg["forge_checkpoint_anima"] = str(
-                Path(FN if has_fn else BASE)
+                Path(BASE)
             )
         write(target, cfg)
 
@@ -476,8 +478,8 @@ def install(*, cpu_requested=False):
                 wheel,
             ]
         )
-    has_fn = sync_models()
-    settings(has_fn)
+    sync_models()
+    settings()
     # Some extensions use Ultralytics as an alternative name for ADetailer.
     alias = FORGE / "models/Ultralytics"
     alias.mkdir(exist_ok=True)
@@ -497,7 +499,7 @@ def install(*, cpu_requested=False):
         ]
     )
     write(STATE / "installed.json", MANIFEST["version"])
-    say("セットアップ完了。ForgeNEO.exe をダブルクリックしてください。")
+    say("セットアップ完了。ForgeNEO.exe をダブルクリックしてください。 / Setup complete. Open ForgeNEO.exe.")
 
 
 def launch():
@@ -534,9 +536,15 @@ def menu():
 
     while True:
         say(
-            "\n1  Forge本体を更新\n2  拡張機能を更新\n3  Hugging Faceモデルを同期\n4  GPUを再検出\n5  ソフトウェア更新を1件戻す\n6  FnMoのHugging Face URLを登録\n0  終了"
+            "\n1  Forge本体を更新 / Update Forge"
+            "\n2  拡張機能を更新 / Update extensions"
+            "\n3  標準モデルを同期 / Sync standard models"
+            "\n4  GPUを再検出 / Detect GPU"
+            "\n5  ソフトウェア更新を1件戻す / Undo last update"
+            "\n6  Ignaviaを追加（任意） / Install Ignavia (optional)"
+            "\n0  終了 / Exit"
         )
-        choice = input("番号を入力 > ").strip()
+        choice = input("番号を入力 / Choose a number > ").strip()
         if choice == "0":
             return
         if choice == "1":
@@ -544,27 +552,15 @@ def menu():
         if choice == "2":
             update(True)
         if choice == "3":
-            has_fn = sync_models()
-            if has_fn:
-                cfg = read(FORGE / "config.json")
-                if cfg.get("forge_checkpoint_anima") == str(Path(BASE)):
-                    cfg["forge_checkpoint_anima"] = str(Path(FN))
-                    if cfg.get("forge_preset") == "anima":
-                        cfg["sd_model_checkpoint"] = str(Path(FN))
-                        cfg.pop("sd_checkpoint_hash", None)
-                    write(FORGE / "config.json", cfg)
+            sync_models()
             say("モデル同期完了")
         if choice == "4":
             configure_backend(gpu_candidates())
         if choice == "5":
             rollback()
         if choice == "6":
-            value = input("FnMoの公開ファイルURL > ").strip()
-            if value:
-                data = read(ROOT / "models.json")
-                data["url"] = validate_model_url(value)
-                write(ROOT / "models.json", data)
-                say("登録しました。3を選ぶとモデルを同期します。")
+            if input("Ignavia を追加しますか？ / Install Ignavia? [y/N] ").strip().lower() in ("y", "yes"):
+                install_ignavia()
 
 
 def main():

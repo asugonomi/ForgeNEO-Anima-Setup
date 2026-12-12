@@ -1,0 +1,17 @@
+{
+  "name": "Ignavia_int8ConvRot.safetensors",
+  "size": 3082496992,
+  "sha": "6f56b7f693b2c4ca1c312266021bd2026649397a314aaadcad4c4f456fbaa52c",
+  "metadata": {
+    "modelspec.title": "Ignavia",
+    "modelspec.author": "懶 (Monogusa)",
+    "modelspec.description": "Ignavia (int8ConvRot), an Anima layer-wise merge of FN Moment Anima Turbo and Chosen Irises Mix.",
+    "modelspec.hash_sha256": "0xdb28580e006073df06e2a4a7ee50021d4fb681af576c3b4d1f3b783d9abd0c40"
+  },
+  "source": {
+    "name": "FnMoChIrMrgBl5_int8ConvRot.safetensors",
+    "size": 3082496712,
+    "sha": "56098d414b8fb58525259a44d89934114a3e996f3e21bf6215ed61fe50e0bacb",
+    "url": "https://huggingface.co/kurousagi132/FnMoChIrMrgBl5_int8ConvRot/resolve/dc34f2e5a88f8e92c5871e454375dac22678960a/FnMoChIrMrgBl5_int8ConvRot.safetensors"
+  }
+}

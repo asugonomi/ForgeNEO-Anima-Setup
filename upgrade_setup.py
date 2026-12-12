@@ -25,6 +25,7 @@ def upgrade(root):
             "defaults/config.json",
             "defaults/ui-config.json",
             "ForgeNEO-LoRA.exe",
+            "ignavia.json",
             "manager.py",
             "manifest.json",
         ):
@@ -33,7 +34,7 @@ def upgrade(root):
             temp = target.with_name(target.name + ".setup-new")
             shutil.copyfile(source / name, temp)
             os.replace(temp, target)
-        (root / ".setup-v1.2.0").touch()
+        (root / ".setup-v1.3.0").touch()
 
 
 if __name__ == "__main__":
