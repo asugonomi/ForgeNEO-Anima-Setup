@@ -33,7 +33,7 @@ if not PROBLEMS:
 else:
     compat.report(PROBLEMS)
 
-MODEL_ROOT = Path('E:/EasyForgeNeo/Model')
+MODEL_ROOT = ROOT.parents[1] / 'models'
 OUTPUT = Path('G:/Stable_diffusion_outputs/video/ForgeVideoStudio')
 DIT = MODEL_ROOT / 'DiffusionModels/minimax_h3_fl2va_pruned_int8_convrot.safetensors'
 TE = MODEL_ROOT / 'TextEncoders/qwen3vl_32b_minimax_h3-Q2_K_M.gguf'

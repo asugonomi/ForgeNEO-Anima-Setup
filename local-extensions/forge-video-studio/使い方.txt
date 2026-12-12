@@ -26,7 +26,7 @@ LLMは最適化後に使用したインスタンスを解放します。
 
 保存先: G:\Stable_diffusion_outputs\video\ForgeVideoStudio
 MP4と設定JSONを保存します。
-モデル: E:\EasyForgeNeo\Model の共有フォルダーを使用。
+モデル: FORGE_ROOT\Model の共有フォルダーを使用。
 NVFP4の代わりにForge対応のqwen3vl_32b_minimax_h3-Q2_K_M.ggufを追加しています。
 
 上流コードとライセンスはUPSTREAM.txt / LICENSE参照。
@@ -37,7 +37,7 @@ NVFP4の代わりにForge対応のqwen3vl_32b_minimax_h3-Q2_K_M.ggufを追加し
 sample-i2v.mp4 / sample-360.mp4 は実機生成サンプルです。
 音声付き、長尺、テキストのみの生成は実機テスト未実施です。
 
-起動方法: 普段どおり E:\EasyForgeNeo\ForgeNeo_Fast.bat を使用できます。
+起動方法: 普段どおり FORGE_ROOT\ForgeNeo_Fast.bat を使用できます。
 高速起動オプションは維持し、動画生成中だけ共有メモリ固定を抑止します。
 ファイル参照の重みをGPUに移す際には通常RAMを経由し、モデル破棄前に固定メモリを解除します。
 

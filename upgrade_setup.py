@@ -1,41 +1,28 @@
-"""Apply the setup manager to an existing 1.x installation."""
-
-import msvcrt
+"""Run the staged manager, keeping the active installation unchanged until commit."""
+from pathlib import Path
 import os
 import shutil
 import sys
-from pathlib import Path
-
 
 def upgrade(root):
-    source = Path(__file__).resolve().parent
-    if not (root / ".setup-v1").is_file():
-        raise RuntimeError("ForgeNEO-Anima のインストール先を確認してください。")
-    state = root / "state"
-    state.mkdir(exist_ok=True)
-    with (state / "session.lock").open("a+b") as lock:
-        lock.seek(0)
-        try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError as err:
-            raise RuntimeError(
-                "ForgeNEOの起動・更新を終了してからBATを再実行してください。"
-            ) from err
-        for name in (
-            "defaults/config.json",
-            "defaults/ui-config.json",
-            "ForgeNEO-LoRA.exe",
-            "ignavia.json",
-            "manager.py",
-            "manifest.json",
-        ):
-            target = root / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            temp = target.with_name(target.name + ".setup-new")
-            shutil.copyfile(source / name, temp)
-            os.replace(temp, target)
-        (root / ".setup-v1.3.0").touch()
+    source=Path(__file__).resolve().parent
+    if root.exists():
+        if not (root/'.setup-v1').is_file():
+            raise ValueError("Not a managed ForgeNEO-Anima installation.")
+    else:
+        # An empty installation is restartable even if package retrieval is interrupted.
+        root.mkdir()
+        (root/'.setup-v1').write_text('1',encoding='ascii')
+    if not (root/'python').exists():
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(dir=root) as stage:
+            p=Path(stage)/'python'
+            shutil.copytree(source/'python',p)
+            p.rename(root/'python')
+    sys.argv[1:]=['bootstrap',str(root),*sys.argv[2:]]
+    import manager
+    return manager.main()
 
+if __name__=='__main__':
+    sys.exit(upgrade(Path(sys.argv[1]).resolve()))
 
-if __name__ == "__main__":
-    upgrade(Path(sys.argv[1]).resolve())

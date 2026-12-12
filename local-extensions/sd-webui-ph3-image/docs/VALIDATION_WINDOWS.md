@@ -18,8 +18,8 @@
 
 - Windows 11、RTX 4070 Ti SUPER 16GB、RAM 63.94GiB。
 - Forge Neo 2.31、commit 7d6fd36c58a0e861640bcfe421e4f990921d7f2a。本体の既存独自変更は保持。
-- 本体: E:\EasyForgeNeo\sd-webui-forge-neo
-- 起動: 画面に表示されるCMDから E:\EasyForgeNeo\ForgeNeo_Fast.bat --skip-prepare-environment
+- 本体: FORGE_ROOT
+- 起動: 画面に表示されるCMDから FORGE_ROOT\ForgeNeo_Fast.bat --skip-prepare-environment
 - Fastの --uv --pin-shared-memory --cuda-malloc --cuda-stream を使用。追加フラグは今回の検証起動だけの依存更新防止用。
 - Python: 本体venv\Scripts\python.exe、3.13.15。
 - Torch 2.11.0+cu130、CUDA build 13.0、Gradio 4.40.0、Transformers 4.57.6、comfy-kitchen 0.2.40、safetensors 0.8.0。

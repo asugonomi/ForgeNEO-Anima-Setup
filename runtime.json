@@ -1,0 +1,1520 @@
+{
+  "python": "3.13.15",
+  "abi": "cp313-win_amd64",
+  "packages": {
+    "absl-py": {
+      "version": "2.4.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "accelerate": {
+      "version": "1.15.0",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "addict": {
+      "version": "2.4.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "aiofiles": {
+      "version": "23.2.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "aliyun-python-sdk-alimt": {
+      "version": "3.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "aliyun-python-sdk-core": {
+      "version": "2.13.10",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "annotated-doc": {
+      "version": "0.0.4",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "annotated-types": {
+      "version": "0.7.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "antlr4-python3-runtime": {
+      "version": "4.9.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "anyio": {
+      "version": "4.13.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "audioop-lts": {
+      "version": "0.2.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "av": {
+      "version": "17.1.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "boto3": {
+      "version": "1.43.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "botocore": {
+      "version": "1.43.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "certifi": {
+      "version": "2026.4.22",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "cffi": {
+      "version": "2.0.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "chardet": {
+      "version": "7.4.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "charset-normalizer": {
+      "version": "3.4.7",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "click": {
+      "version": "8.3.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "colorama": {
+      "version": "0.4.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "comfy-kitchen": {
+      "version": "0.2.42",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "contourpy": {
+      "version": "1.3.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "cryptography": {
+      "version": "48.0.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "cssselect2": {
+      "version": "0.9.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "cycler": {
+      "version": "0.12.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "depth_anything": {
+      "version": "2024.1.22.0",
+      "source": "https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl",
+      "installer": "pip",
+      "sha": "26c1d38b8c3c306b4a2197d725a4b989ff65f7ebcf4fb5a96a1b6db7fbd56780"
+    },
+    "depth_anything_v2": {
+      "version": "2024.7.1.0",
+      "source": "https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl",
+      "installer": "pip",
+      "sha": "6848128867d1f7c7519d88df0f88bfab89100dc5225259c4d7cb90325c308c9f"
+    },
+    "diffusers": {
+      "version": "0.37.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "dill": {
+      "version": "0.4.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "diskcache": {
+      "version": "5.6.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "distro": {
+      "version": "1.9.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "dynamicprompts": {
+      "version": "0.31.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "easydict": {
+      "version": "1.13",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "einops": {
+      "version": "0.8.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "facexlib": {
+      "version": "0.3.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "fastapi": {
+      "version": "0.127.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ffmpy": {
+      "version": "1.0.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "filelock": {
+      "version": "3.29.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "filetype": {
+      "version": "1.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "filterpy": {
+      "version": "1.4.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "flatbuffers": {
+      "version": "25.12.19",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "fonttools": {
+      "version": "4.63.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "freetype-py": {
+      "version": "2.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "fsspec": {
+      "version": "2026.4.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ftfy": {
+      "version": "6.3.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "fvcore": {
+      "version": "0.1.5.post20221221",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "gguf": {
+      "version": "0.19.0",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "gitdb": {
+      "version": "4.0.12",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "GitPython": {
+      "version": "3.2.1",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "gradio": {
+      "version": "4.40.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "gradio_client": {
+      "version": "1.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "gradio_rangeslider": {
+      "version": "0.0.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "hf-xet": {
+      "version": "1.5.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "hnswlib": {
+      "version": "0.8.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "httpcore": {
+      "version": "1.0.9",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "huggingface_hub": {
+      "version": "0.36.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "idna": {
+      "version": "3.15",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ImageIO": {
+      "version": "2.37.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "imageio-ffmpeg": {
+      "version": "0.8.0",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "importlib_metadata": {
+      "version": "9.0.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "importlib_resources": {
+      "version": "6.5.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "inflection": {
+      "version": "0.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "insightface": {
+      "version": "0.2.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "iopath": {
+      "version": "0.1.9",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "Jinja2": {
+      "version": "3.1.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "jiter": {
+      "version": "0.14.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "jmespath": {
+      "version": "0.10.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "joblib": {
+      "version": "1.5.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "kiwisolver": {
+      "version": "1.5.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "kornia": {
+      "version": "0.6.12",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "lark": {
+      "version": "1.3.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "lazy-loader": {
+      "version": "0.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "llama_cpp_python": {
+      "version": "0.3.34",
+      "source": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34-cu130/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+      "installer": "pip",
+      "sha": "0ed0e5b47e9b0bec115edd30ff228763e2f82bad4913674aa2410189b9fe5fed",
+      "backend": true
+    },
+    "llvmlite": {
+      "version": "0.47.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "lxml": {
+      "version": "6.1.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "markdown-it-py": {
+      "version": "4.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "MarkupSafe": {
+      "version": "2.1.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "matplotlib": {
+      "version": "3.10.9",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "mdurl": {
+      "version": "0.1.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "mediapipe": {
+      "version": "0.10.32",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ml_dtypes": {
+      "version": "0.5.4",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "mpmath": {
+      "version": "1.3.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "multiprocess": {
+      "version": "0.70.19",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "networkx": {
+      "version": "3.6.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "numba": {
+      "version": "0.65.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "numpy": {
+      "version": "2.3.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "nvidia-ml-py": {
+      "version": "13.610.43",
+      "source": "https://files.pythonhosted.org/packages/23/45/caa600acfab94560807a20a64b5830d2cd3c3202b7f1328644d70b7d6bd8/nvidia_ml_py-13.610.43-py3-none-any.whl",
+      "installer": "pip",
+      "backend": true
+    },
+    "omegaconf": {
+      "version": "2.3.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "onnx": {
+      "version": "1.21.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "onnxruntime": {
+      "version": "1.26.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "openai": {
+      "version": "2.36.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "opencv-contrib-python": {
+      "version": "4.13.0.92",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "opencv-python": {
+      "version": "5.0.0.93",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "orjson": {
+      "version": "3.11.9",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "packaging": {
+      "version": "26.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pandas": {
+      "version": "2.3.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pathos": {
+      "version": "0.3.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "peft": {
+      "version": "0.17.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "piexif": {
+      "version": "1.1.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "pillow-avif-plugin": {
+      "version": "1.5.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pillow-jxl-plugin": {
+      "version": "1.3.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pillow_heif": {
+      "version": "1.8.1",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "pip": {
+      "version": "26.1.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "platformdirs": {
+      "version": "4.9.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "polars": {
+      "version": "1.43.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "polars-runtime-32": {
+      "version": "1.43.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "portalocker": {
+      "version": "3.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pox": {
+      "version": "0.3.7",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ppft": {
+      "version": "1.7.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "protobuf": {
+      "version": "6.33.6",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pycairo": {
+      "version": "1.29.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pycparser": {
+      "version": "3.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pydantic": {
+      "version": "2.10.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pydantic_core": {
+      "version": "2.27.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pydub": {
+      "version": "0.25.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "PyExecJS": {
+      "version": "1.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "Pygments": {
+      "version": "2.20.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pyparsing": {
+      "version": "3.3.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "python-dateutil": {
+      "version": "2.9.0.post0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "python-dotenv": {
+      "version": "1.2.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "python-multipart": {
+      "version": "0.0.28",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pytz": {
+      "version": "2026.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "pywin32": {
+      "version": "311",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "regex": {
+      "version": "2026.5.9",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "reportlab": {
+      "version": "4.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "requests": {
+      "version": "2.34.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "rich": {
+      "version": "14.3.4",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "rlPyCairo": {
+      "version": "0.4.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ruff": {
+      "version": "0.15.13",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "s3transfer": {
+      "version": "0.17.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "scikit-image": {
+      "version": "0.25.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "scikit-learn": {
+      "version": "1.8.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "scipy": {
+      "version": "1.17.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "semantic-version": {
+      "version": "2.10.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "Send2Trash": {
+      "version": "2.1.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "setuptools": {
+      "version": "69.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "shellingham": {
+      "version": "1.5.4",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "six": {
+      "version": "1.17.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "smmap": {
+      "version": "5.0.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "sniffio": {
+      "version": "1.3.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "sounddevice": {
+      "version": "0.5.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "spandrel": {
+      "version": "0.4.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "spandrel_extra_arches": {
+      "version": "0.2.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "starlette": {
+      "version": "0.50.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "svglib": {
+      "version": "1.6.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tabulate": {
+      "version": "0.10.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "termcolor": {
+      "version": "3.3.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "threadpoolctl": {
+      "version": "3.6.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tifffile": {
+      "version": "2026.5.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "timm": {
+      "version": "1.0.27",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tinycss2": {
+      "version": "1.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tipo-kgen": {
+      "version": "0.3.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tokenizers": {
+      "version": "0.22.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tomesd": {
+      "version": "0.1.3",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tomlkit": {
+      "version": "0.12.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "torch": {
+      "version": "2.11.0+cu130",
+      "source": "https://download-r2.pytorch.org/whl/cu130/torch-2.11.0%2Bcu130-cp313-cp313-win_amd64.whl",
+      "installer": "pip",
+      "backend": true
+    },
+    "torchdiffeq": {
+      "version": "0.2.5",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "torchsde": {
+      "version": "0.2.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "torchvision": {
+      "version": "0.26.0+cu130",
+      "source": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.26.0%2Bcu130-cp313-cp313-win_amd64.whl",
+      "installer": "pip",
+      "backend": true
+    },
+    "tqdm": {
+      "version": "4.70.1",
+      "source": "installed RECORD",
+      "installer": "uv"
+    },
+    "trampoline": {
+      "version": "0.1.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "transformers": {
+      "version": "4.57.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "typer": {
+      "version": "0.25.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "typing-inspection": {
+      "version": "0.4.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "typing_extensions": {
+      "version": "4.15.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "tzdata": {
+      "version": "2026.2",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ultralytics": {
+      "version": "8.4.115",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "ultralytics-thop": {
+      "version": "2.1.6",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "urllib3": {
+      "version": "2.7.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "uvicorn": {
+      "version": "0.47.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "wcwidth": {
+      "version": "0.7.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "webencodings": {
+      "version": "0.5.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "websockets": {
+      "version": "12.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "yacs": {
+      "version": "0.1.8",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "yapf": {
+      "version": "0.43.0",
+      "source": "installed RECORD",
+      "installer": "pip"
+    },
+    "zipp": {
+      "version": "3.23.1",
+      "source": "installed RECORD",
+      "installer": "pip"
+    }
+  },
+  "common": {
+    "name": "python-common.zip",
+    "sha": "265248093a2039069d885b43953f7be099386933b6694b4008a7ec7e8726a718",
+    "size": 570738016,
+    "files": 35588
+  },
+  "recordTree": "1a1f498417d46b5bf8975c6bd5cc0e6ce36ba8bd09eed318aab17bef5be8e010",
+  "variants": {
+    "cu130": {
+      "files": [
+        {
+          "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.11.0%2Bcu130-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+cu130-cp313-cp313-win_amd64.whl",
+          "sha": "339801f2163698a53c7fb3c91883e7f44331d22c34d45acfbce4eff71f2332fa"
+        },
+        {
+          "url": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.26.0%2Bcu130-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+cu130-cp313-cp313-win_amd64.whl",
+          "sha": "64de855465d6de60583e776889fad9412480f9f9e04fdd8d17ae96fa93864e9a"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34-cu130/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "0ed0e5b47e9b0bec115edd30ff228763e2f82bad4913674aa2410189b9fe5fed"
+        },
+        {
+          "name": "nvidia_ml_py-13.610.43-py3-none-any.whl",
+          "sha": "f13c72698edef492f985cc225f14faafe68ae065a2e407f45bdf6f4b9b43fde8",
+          "url": "https://files.pythonhosted.org/packages/23/45/caa600acfab94560807a20a64b5830d2cd3c3202b7f1328644d70b7d6bd8/nvidia_ml_py-13.610.43-py3-none-any.whl"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "llama_cpp_python": "0.3.34",
+        "nvidia_ml_py": "13.610.43"
+      }
+    },
+    "cu126": {
+      "files": [
+        {
+          "url": "https://download-r2.pytorch.org/whl/cu126/torch-2.11.0%2Bcu126-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+cu126-cp313-cp313-win_amd64.whl",
+          "sha": "12f7f1b73ba522576ea2050fbe2dc720a30cf681c73b8ea2d4f5480d66fad8f3"
+        },
+        {
+          "url": "https://download-r2.pytorch.org/whl/cu126/torchvision-0.26.0%2Bcu126-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+cu126-cp313-cp313-win_amd64.whl",
+          "sha": "67f460b5cf6d8b6ede4cdca0c73987e51a00da434a4f5fa6aa325a264e7926f6"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "name": "nvidia_ml_py-13.610.43-py3-none-any.whl",
+          "sha": "f13c72698edef492f985cc225f14faafe68ae065a2e407f45bdf6f4b9b43fde8",
+          "url": "https://files.pythonhosted.org/packages/23/45/caa600acfab94560807a20a64b5830d2cd3c3202b7f1328644d70b7d6bd8/nvidia_ml_py-13.610.43-py3-none-any.whl"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+cu126",
+        "torchvision": "0.26.0+cu126",
+        "llama_cpp_python": "0.3.34",
+        "nvidia_ml_py": "13.610.43"
+      }
+    },
+    "cpu": {
+      "files": [
+        {
+          "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+cpu-cp313-cp313-win_amd64.whl",
+          "sha": "ed70d4a4fc9f8b826c02fa1a9800a83820fb2fa6ae607680b53390f9ef394d85"
+        },
+        {
+          "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+cpu-cp313-cp313-win_amd64.whl",
+          "sha": "34ac55a1f614baca2e0f5cef20ddb36184ee3503423871260e1ddd72caf9cb5f"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+cpu",
+        "torchvision": "0.26.0+cpu",
+        "llama_cpp_python": "0.3.34"
+      }
+    },
+    "xpu": {
+      "files": [
+        {
+          "url": "https://download-r2.pytorch.org/whl/xpu/torch-2.11.0%2Bxpu-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+xpu-cp313-cp313-win_amd64.whl",
+          "sha": "90085aabfdf380abcfde1d7de76082e885256d2b07ce40a0bc0530c4d045ed54"
+        },
+        {
+          "url": "https://download-r2.pytorch.org/whl/xpu/torchvision-0.26.0%2Bxpu-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+xpu-cp313-cp313-win_amd64.whl",
+          "sha": "cb1da1d378ce440f7d1e0ed8cf21bd280d904ab25a55c9453f8377825818df74"
+        },
+        {
+          "name": "intel_cmplr_lib_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/de/02/46ec0e8aad41a7d95ba62dc65238c88fc302120c9a143c211990eef9c0b2/intel_cmplr_lib_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "89bba5899d0e057f0ecbc55768558e55bd7a3740950d0e4d0b01d25d8b62b020"
+        },
+        {
+          "name": "intel_cmplr_lib_ur-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/b5/ef/a6de04eb38a359004e9b6d8fd8bbbaedbc5fce1379e16bd26374aade67db/intel_cmplr_lib_ur-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "28dcf7e7401e54f16c4ece55c07029d9ef2b8fe8602b6530f0bcfec906c63823"
+        },
+        {
+          "name": "intel_cmplr_lic_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/fd/9f/4d9b6e8d93cc0685323b617023716132c6b65796f4103e167a296973db1f/intel_cmplr_lic_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "b4d79398df82325dbd121ad7239735117e541b768c45ae4ad29fb40b07531d7e"
+        },
+        {
+          "name": "intel_sycl_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/ac/82eccd64c17cfac23e265af44400897f1cb30bd5c0830099a39c8425a293/intel_sycl_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "c3a38e2ec1f15417c77f67ece1e8ebb0aef81ffab946e0bf8b1aaa2052e700bb"
+        },
+        {
+          "name": "onemkl_license-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/1b/7f/732bd62f4ce4ddcbf97003efa856fcafc99c29e6b05deb0c1bb9cb85bdc4/onemkl_license-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "9fa45b274f05a61797f9ec3166b136124250ec7c9c91dedb87f3a926bfed9a54"
+        },
+        {
+          "name": "onemkl_sycl_blas-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/e1/4b/1c60d831fb54c13fead3bb8e98d44721059b9bbad44184a507c42589234f/onemkl_sycl_blas-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "8a094fb2d6f393e6beb030e507475cdb704178ac7afec80b634a5d1eb848b557"
+        },
+        {
+          "name": "onemkl_sycl_dft-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/17/e9/2a20a5130f4ec203ee62fdd7adbaacd413f22729522988d112a48a1f7f11/onemkl_sycl_dft-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "720d31ef23d5fe15355e6b95434244b27e254f817c45c89057f576a8a3e087a1"
+        },
+        {
+          "name": "onemkl_sycl_lapack-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/80/33/3aef7852a99a08ec6a6535268f63e600e998b011bffafa5cd6205050b46f/onemkl_sycl_lapack-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "b4df2a705422a7c27d5ad35ea853a26103a39dbfc1fe4c5180c4d7b39ba34e7e"
+        },
+        {
+          "name": "onemkl_sycl_rng-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/81/57/d9e2941e40cdcbfc6a6dbd6c1184d4be5138965e63f978c8a595dcb2ce65/onemkl_sycl_rng-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "fe9bf5b9db1bb72578df997beb7e8ff7e4c0345b692fe947ee4a0af284709006"
+        },
+        {
+          "name": "onemkl_sycl_sparse-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/58/88/970baf908e8be5d5d7d0ed7e86863b350f1419cf9b6a9bd015a020e03bf2/onemkl_sycl_sparse-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "994969efc1a4ee0483466ce0b75c510df4c5ffc89a6a12a0e878d5536ce29c69"
+        },
+        {
+          "name": "dpcpp_cpp_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/6e/8b/9c9bf12d09033de5721070701b859917c0d3a2da214467caf1378a38df98/dpcpp_cpp_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "3a8645e0ae570f54e2514c92fbfb57c0759158afe576b8c966ba06dc90729ca5"
+        },
+        {
+          "name": "intel_opencl_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/fd/f4/3c859afc3965fd4ccd5d32e979fae446b1f9c7388f95f23eef6bd8d57dc5/intel_opencl_rt-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "fa0df93b218eb1b690729ac2b842aba491648b52556d9d520ac88e0c73a9f8e6"
+        },
+        {
+          "name": "mkl-2025.3.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/99/c2/97c8df6e8c0663903ab7b0fe4d9529e6a75ffeeeef7b1727bc14996d389b/mkl-2025.3.1-py2.py3-none-win_amd64.whl",
+          "sha": "74084f58784c4cde1dc3284bdf3a19df30fbfe11416567e4ba6419d3bd9ce33e"
+        },
+        {
+          "name": "intel_openmp-2025.3.2-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/52/e7/31d84b2c547a9319c2ad5dc744ca0b45e23ddf5a6959e96718d3c93d963a/intel_openmp-2025.3.2-py2.py3-none-win_amd64.whl",
+          "sha": "8950bb59ffd146232aaf5c0d4272acdfcbe251f5982b83b329dab2e67069dc11"
+        },
+        {
+          "name": "tbb-2022.3.1-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/68/ef/d01ec56a854949efc727c8cac8941325a2020f345a786e64ca6ad3a05611/tbb-2022.3.1-py3-none-win_amd64.whl",
+          "sha": "8187e4c50a77c75c51ca9395febddd3a67d88dcb4cc537947d68d244925710f7"
+        },
+        {
+          "name": "tcmlib-1.4.1-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/eb/4d/2b1d55dba475f602197e284b9a5e5460139a9c5ef2bfb63c8d2a1fafc163/tcmlib-1.4.1-py2.py3-none-win_amd64.whl",
+          "sha": "5202a1fd8541182fbd4ef72848784e4bf94340152d7ddff33d401d30930fa53c"
+        },
+        {
+          "name": "umf-1.0.3-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/97/49/23b714e4ca9655f04d5b958ca8b4ef8361e10743581a637f141755b9f4fb/umf-1.0.3-py2.py3-none-win_amd64.whl",
+          "sha": "2182a623433329bd53863ac3b15a4af253d0eda62c603dc7c4e2bdce78658270"
+        },
+        {
+          "name": "intel_pti-0.16.0-py2.py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/dd/16/a100ed54b8d2f91a62bfac325b09276bf38602ae9676c07cc657e05a0328/intel_pti-0.16.0-py2.py3-none-win_amd64.whl",
+          "sha": "5f50056cea4ef1dbfb0a52c96feab2137e9fc2fbd742e8d4081adfb467d221be"
+        },
+        {
+          "name": "triton_xpu-3.7.0-cp313-cp313-win_amd64.whl",
+          "url": "https://download-r2.pytorch.org/whl/triton_xpu-3.7.0-cp313-cp313-win_amd64.whl",
+          "sha": "e8b4caba9b2399ea4c7f9a2777042564dea5d6f9e586a2dcb015a4ce20f000f7"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+xpu",
+        "torchvision": "0.26.0+xpu",
+        "intel_cmplr_lib_rt": "2025.3.2",
+        "intel_cmplr_lib_ur": "2025.3.2",
+        "intel_cmplr_lic_rt": "2025.3.2",
+        "intel_sycl_rt": "2025.3.2",
+        "onemkl_license": "2025.3.1",
+        "onemkl_sycl_blas": "2025.3.1",
+        "onemkl_sycl_dft": "2025.3.1",
+        "onemkl_sycl_lapack": "2025.3.1",
+        "onemkl_sycl_rng": "2025.3.1",
+        "onemkl_sycl_sparse": "2025.3.1",
+        "dpcpp_cpp_rt": "2025.3.2",
+        "intel_opencl_rt": "2025.3.2",
+        "mkl": "2025.3.1",
+        "intel_openmp": "2025.3.2",
+        "tbb": "2022.3.1",
+        "tcmlib": "1.4.1",
+        "umf": "1.0.3",
+        "intel_pti": "0.16.0",
+        "triton_xpu": "3.7.0",
+        "llama_cpp_python": "0.3.34"
+      }
+    },
+    "rocm-gfx1100": {
+      "files": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "cf347c65267b002479802de094567597dd0b06de7956d24055dc0201c532fd02"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d591153a9ae0adaef0a3411994fe340499322110d01eb1956266502a3e1e6200"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.0.0.tar.gz",
+          "name": "rocm-10.0.0.tar.gz",
+          "sha": "65b5982249612a310135f5e061b9f28909e8ad718a1ddb3f1abba92298b7216b"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "name": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "sha": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "sha": "066195cb0f7df02e6009facb17652dd992d13fae44d87652e5ab928d5b4f0851"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1100/rocm_sdk_device_gfx1100-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_device_gfx1100-10.0.0-py3-none-win_amd64.whl",
+          "sha": "db39cbc5aae7a67c73d76692899a6a89bbc10eafc92f856f48e9c03247a91f8e"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx1100-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "73094446841ea76a8dee7243a39f19929e9428b20d93b3847329ae0ea8eefc55"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx1100/amd_torchvision_device_gfx1100-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torchvision_device_gfx1100-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "a011b7c9f4a554df3c8a76291942b1ff1c3fe62acfbeeecf944b5ec5b0be0ee8"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx110x-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "72e8f57a4f64d5ef028949c120cda7d3483a6077877439362c7e6bf2fb728eda"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+rocm10.0.0",
+        "torchvision": "0.26.0+rocm10.0.0",
+        "llama_cpp_python": "0.3.34",
+        "rocm": "10.0.0",
+        "rocm_bootstrap": "0.3.0",
+        "rocm_sdk_core": "10.0.0",
+        "rocm_sdk_libraries": "10.0.0",
+        "rocm_sdk_device_gfx1100": "10.0.0",
+        "amd_torch_device_gfx1100": "2.11.0+rocm10.0.0",
+        "amd_torchvision_device_gfx1100": "0.26.0+rocm10.0.0",
+        "amd_torch_device_gfx110x": "2.11.0+rocm10.0.0"
+      }
+    },
+    "rocm-gfx1101": {
+      "files": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "cf347c65267b002479802de094567597dd0b06de7956d24055dc0201c532fd02"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d591153a9ae0adaef0a3411994fe340499322110d01eb1956266502a3e1e6200"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.0.0.tar.gz",
+          "name": "rocm-10.0.0.tar.gz",
+          "sha": "65b5982249612a310135f5e061b9f28909e8ad718a1ddb3f1abba92298b7216b"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "name": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "sha": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "sha": "066195cb0f7df02e6009facb17652dd992d13fae44d87652e5ab928d5b4f0851"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1101/rocm_sdk_device_gfx1101-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_device_gfx1101-10.0.0-py3-none-win_amd64.whl",
+          "sha": "7b8edd82943a11c29c80f84c95822e36ddd794b7024878e9660170d050a29243"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx1101-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "76c4134e890ad1d56b158d4cf5a2844fffefe5adddc29bfc6b11f652a2b19d6d"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx1101/amd_torchvision_device_gfx1101-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torchvision_device_gfx1101-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "c7457a97b8fa2c844f3c1b85d109146095f9640778e7280fa9bd1e66cfd34a9e"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx110x-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "72e8f57a4f64d5ef028949c120cda7d3483a6077877439362c7e6bf2fb728eda"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+rocm10.0.0",
+        "torchvision": "0.26.0+rocm10.0.0",
+        "llama_cpp_python": "0.3.34",
+        "rocm": "10.0.0",
+        "rocm_bootstrap": "0.3.0",
+        "rocm_sdk_core": "10.0.0",
+        "rocm_sdk_libraries": "10.0.0",
+        "rocm_sdk_device_gfx1101": "10.0.0",
+        "amd_torch_device_gfx1101": "2.11.0+rocm10.0.0",
+        "amd_torchvision_device_gfx1101": "0.26.0+rocm10.0.0",
+        "amd_torch_device_gfx110x": "2.11.0+rocm10.0.0"
+      }
+    },
+    "rocm-gfx1102": {
+      "files": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "cf347c65267b002479802de094567597dd0b06de7956d24055dc0201c532fd02"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d591153a9ae0adaef0a3411994fe340499322110d01eb1956266502a3e1e6200"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.0.0.tar.gz",
+          "name": "rocm-10.0.0.tar.gz",
+          "sha": "65b5982249612a310135f5e061b9f28909e8ad718a1ddb3f1abba92298b7216b"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "name": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "sha": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "sha": "066195cb0f7df02e6009facb17652dd992d13fae44d87652e5ab928d5b4f0851"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1102/rocm_sdk_device_gfx1102-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_device_gfx1102-10.0.0-py3-none-win_amd64.whl",
+          "sha": "b9e0f3fa492f0a05a5c4f479b80915477911f8402956c0e2c593b593d6214531"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx1102-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "6b12f1723e9ba9506ae26c3129c815e2f0fdc6800ed59556c4f323a504ad736e"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx1102/amd_torchvision_device_gfx1102-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torchvision_device_gfx1102-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "7ebbbba7bbe2e20a2b19db9fca681424a33e7664b106edd670497442750b087f"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx110x-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "72e8f57a4f64d5ef028949c120cda7d3483a6077877439362c7e6bf2fb728eda"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+rocm10.0.0",
+        "torchvision": "0.26.0+rocm10.0.0",
+        "llama_cpp_python": "0.3.34",
+        "rocm": "10.0.0",
+        "rocm_bootstrap": "0.3.0",
+        "rocm_sdk_core": "10.0.0",
+        "rocm_sdk_libraries": "10.0.0",
+        "rocm_sdk_device_gfx1102": "10.0.0",
+        "amd_torch_device_gfx1102": "2.11.0+rocm10.0.0",
+        "amd_torchvision_device_gfx1102": "0.26.0+rocm10.0.0",
+        "amd_torch_device_gfx110x": "2.11.0+rocm10.0.0"
+      }
+    },
+    "rocm-gfx1200": {
+      "files": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "cf347c65267b002479802de094567597dd0b06de7956d24055dc0201c532fd02"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d591153a9ae0adaef0a3411994fe340499322110d01eb1956266502a3e1e6200"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.0.0.tar.gz",
+          "name": "rocm-10.0.0.tar.gz",
+          "sha": "65b5982249612a310135f5e061b9f28909e8ad718a1ddb3f1abba92298b7216b"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "name": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "sha": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "sha": "066195cb0f7df02e6009facb17652dd992d13fae44d87652e5ab928d5b4f0851"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1200/rocm_sdk_device_gfx1200-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_device_gfx1200-10.0.0-py3-none-win_amd64.whl",
+          "sha": "f33226078932ee2200f5595c521895edf5d7abf3170975d8c6f72a2a3949f516"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx1200-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "ff6b741dab63a3becc8e0dcb2f314543b791777af31dc6dd39173f35c77f9ae1"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx1200/amd_torchvision_device_gfx1200-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torchvision_device_gfx1200-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d6eae1b05dfcf10b43a26222d1aba6a6fe094156b1a05a780fc0b18ac149cfab"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx12_0-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "af398db658813403b9390866fdb54ea8af1474ee0b88cbfc7433b3df822fdb8e"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+rocm10.0.0",
+        "torchvision": "0.26.0+rocm10.0.0",
+        "llama_cpp_python": "0.3.34",
+        "rocm": "10.0.0",
+        "rocm_bootstrap": "0.3.0",
+        "rocm_sdk_core": "10.0.0",
+        "rocm_sdk_libraries": "10.0.0",
+        "rocm_sdk_device_gfx1200": "10.0.0",
+        "amd_torch_device_gfx1200": "2.11.0+rocm10.0.0",
+        "amd_torchvision_device_gfx1200": "0.26.0+rocm10.0.0",
+        "amd_torch_device_gfx12_0": "2.11.0+rocm10.0.0"
+      }
+    },
+    "rocm-gfx1201": {
+      "files": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torch-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "cf347c65267b002479802de094567597dd0b06de7956d24055dc0201c532fd02"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "torchvision-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d591153a9ae0adaef0a3411994fe340499322110d01eb1956266502a3e1e6200"
+        },
+        {
+          "name": "llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "url": "https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.34/llama_cpp_python-0.3.34-py3-none-win_amd64.whl",
+          "sha": "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.0.0.tar.gz",
+          "name": "rocm-10.0.0.tar.gz",
+          "sha": "65b5982249612a310135f5e061b9f28909e8ad718a1ddb3f1abba92298b7216b"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "name": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+          "sha": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_core-10.0.0-py3-none-win_amd64.whl",
+          "sha": "066195cb0f7df02e6009facb17652dd992d13fae44d87652e5ab928d5b4f0851"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1201/rocm_sdk_device_gfx1201-10.0.0-py3-none-win_amd64.whl",
+          "name": "rocm_sdk_device_gfx1201-10.0.0-py3-none-win_amd64.whl",
+          "sha": "c6e4c5a0da941230bed975765e644597570081c9a41654d5a052c277167f4576"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx1201-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "d5a5252afb2a4ce5fadd006860aaf898ff9ff82f6fadb81e14b0b4202ef1e02e"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx1201/amd_torchvision_device_gfx1201-0.26.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torchvision_device_gfx1201-0.26.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "6143b0711df07f556808507caa6a13c0392a8507d18a459455fab426dccc1302"
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.11.0%2Brocm10.0.0-cp313-cp313-win_amd64.whl",
+          "name": "amd_torch_device_gfx12_0-2.11.0+rocm10.0.0-cp313-cp313-win_amd64.whl",
+          "sha": "af398db658813403b9390866fdb54ea8af1474ee0b88cbfc7433b3df822fdb8e"
+        }
+      ],
+      "packages": {
+        "torch": "2.11.0+rocm10.0.0",
+        "torchvision": "0.26.0+rocm10.0.0",
+        "llama_cpp_python": "0.3.34",
+        "rocm": "10.0.0",
+        "rocm_bootstrap": "0.3.0",
+        "rocm_sdk_core": "10.0.0",
+        "rocm_sdk_libraries": "10.0.0",
+        "rocm_sdk_device_gfx1201": "10.0.0",
+        "amd_torch_device_gfx1201": "2.11.0+rocm10.0.0",
+        "amd_torchvision_device_gfx1201": "0.26.0+rocm10.0.0",
+        "amd_torch_device_gfx12_0": "2.11.0+rocm10.0.0"
+      }
+    }
+  },
+  "pythonDll": "745edb314bbb4f4b38a0f34b1df318656152211ab034a41269ca217da901a30f"
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+_vendor/
+tokenizer/
+logs/
+models/
+config.json
+*.pyc

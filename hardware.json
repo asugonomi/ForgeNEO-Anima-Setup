@@ -1,8 +1,8 @@
 {
-  "rocm": "10.1.0",
+  "rocm": "10.0.0",
   "amdIndex": "https://stable.repo.amd.com/rocm/whl-next/",
-  "torch": "2.14.0+rocm10.1.0",
-  "torchvision": "0.29.0a0+rocm10.1.0",
+  "torch": "2.11.0+rocm10.0.0",
+  "torchvision": "0.26.0+rocm10.0.0",
   "gpus": [
     {
       "pattern": "^(?:AMD |ATI )?Radeon\\ RX\\ 7900\\ XTX$",
@@ -290,5 +290,7 @@
   "git": {
     "url": "https://github.com/git-for-windows/git/releases/download/v2.53.0.windows.3/MinGit-2.53.0.3-64-bit.zip",
     "sha256": "0d7c85a26e45668b35d0d0aeb763289376cfc039e55e0938a617ed0dfa32e433"
-  }
+  },
+  "windowsBuild": 26200,
+  "adrenalin": "26.8.1"
 }

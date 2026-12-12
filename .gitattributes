@@ -1,0 +1,7 @@
+# The bootstrap hash depends on exact bytes, including line endings.
+/*.bat -text
+/*.py -text
+/*.json -text
+/amd-build.txt -text
+/defaults/* -text
+/tools/aio-package-lock.json -text

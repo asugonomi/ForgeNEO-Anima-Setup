@@ -13,13 +13,15 @@ import time
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+SOURCE = Path(__file__).resolve().parent
+ROOT = Path(sys.argv[2]).resolve() if len(sys.argv)>2 and sys.argv[1]=='bootstrap' else SOURCE
+RUNTIME = json.loads((SOURCE/'runtime.json').read_bytes())
 FORGE = ROOT / "forge"
 CACHE = ROOT / "downloads"
 STATE = ROOT / "state"
 REPO = "asugonomi/ForgeNEO-Anima-Setup"
-MANIFEST = json.loads((ROOT / "manifest.json").read_text("utf-8-sig"))
-HW = json.loads((ROOT / "hardware.json").read_text("utf-8-sig"))
+MANIFEST = json.loads((SOURCE / "manifest.json").read_text("utf-8-sig"))
+HW = json.loads((SOURCE / "hardware.json").read_text("utf-8-sig"))
 RELEASE = f"https://github.com/{REPO}/releases/download/{MANIFEST['tag']}/"
 BASE = "U-net/anima-base-v1.0.safetensors"
 PY = ROOT / "python/python.exe"
@@ -165,16 +167,12 @@ def asset(item):
     marker = STATE / (item["name"] + ".json")
     if marker.is_file() and read(marker) == item["sha"]:
         return
-    cached = CACHE / item["name"]
-    download(dict(item, url=RELEASE + item["name"]), cached)
-    dest = {
-        "python-packages.zip": ROOT / "python",
-        "presets.zip": ROOT / "defaults",
-    }.get(item["name"], FORGE)
+    cached = resolve(dict(item,url=RELEASE+item["name"]))
     say(f"展開中  {item['name']}")
-    unpack(cached, dest)
-    write(marker, item["sha"])
-    cached.unlink()
+    unpack(cached, FORGE, keep_existing=True)
+    write(marker,item['sha'])
+    if cached.parent==CACHE:
+        cached.unlink(missing_ok=True)
 
 
 def git_tool():
@@ -190,148 +188,114 @@ def git_tool():
     return git
 
 
-def hardware():
-    ps = (
-        Path(os.environ["SystemRoot"])
-        / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    )
-    script = "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); $ErrorActionPreference='Stop'; [pscustomobject]@{gpu=@(Get-CimInstance Win32_VideoController|% Name);cpu=@(Get-CimInstance Win32_Processor|% Name)}|ConvertTo-Json -Compress"
-    try:
-        return json.loads(
-            run([ps, "-NoProfile", "-NonInteractive", "-Command", script], capture=True)
-        )
-    except (subprocess.SubprocessError, ValueError):
-        return {"gpu": [], "cpu": [platform.processor()]}
+def resolve(item):
+    """Prefer a hash-verified sibling release file. Never trust paths from a local cache."""
+    for folder in (ROOT.parent, ROOT.parent/'offline'):
+        p = folder/item['name']
+        if p.is_file() and digest(p)==item['sha']:
+            return p
+    p=CACHE/item['name']
+    download(item,p)
+    return p
 
 
-def choices(gpus, build):
-    names = " ".join(gpus)
-    if re.search("NVIDIA", names, re.I) or shutil.which("nvidia-smi"):
-        yield "cu130"
-        yield "cu126"
-    if re.search(r"Intel.*(?:Arc|Graphics)", names, re.I):
-        yield "xpu"
-    if build >= 26200:
-        for gpu in gpus:
-            gpu = gpu.replace("(TM)", "").replace("(tm)", "").strip()
-            for profile in HW["gpus"]:
-                if re.fullmatch(profile["pattern"], gpu, re.I):
-                    yield "rocm-" + profile["arch"]
-                    break
+def release_asset(item):
+    return resolve(dict(item,url=f"https://github.com/{REPO}/releases/download/{MANIFEST['version']}/{item['name']}"))
 
 
-def gpu_candidates():
-    info = hardware()
-    say("CPU  " + " / ".join(info["cpu"]) + "\nGPU  " + " / ".join(info["gpu"]))
-    candidates = list(
-        dict.fromkeys(choices(info["gpu"], sys.getwindowsversion().build))
-    )
-    if not candidates:
-        raise RuntimeError(
-            "対応GPUを検出できませんでした。GPUとドライバーを確認してください。"
-        )
-    return candidates
+def gpu_candidates(cpu=False, saved=None):
+    if cpu:
+        return [('cpu','CPU')]
+    ps=Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
+    script="$env:PSModulePath=$PSHOME+'\\Modules';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$ErrorActionPreference='Stop';ConvertTo-Json -InputObject @(Get-CimInstance Win32_VideoController|Select-Object Name,DriverVersion,ConfigManagerErrorCode) -Compress"
+    devices=json.loads(run([ps,'-NoProfile','-NonInteractive','-Command',script],capture=True))
+    build=sys.getwindowsversion().build
+    say(f"Windows {build}, GPU: {devices}")
+    import gpu
+    choices=gpu.candidates(devices,build,HW)
+    if not choices:
+        raise RuntimeError("対応GPU・ドライバーが見つかりません。AMDはWindows 11 25H2、対応機種とAdrenalin 26.8.1を確認してください。CPUには自動移行しません。")
+    if saved:
+        choices.sort(key=lambda choice:choice!=saved)
+    return choices
 
 
-def saved_backend():
-    path = STATE / "backend.json"
-    if not path.is_file():
-        return None
-    backend = read(path)
-    if backend == "cpu" and not (STATE / "cpu-manual.json").is_file():
-        return None
-    return backend
+def envpython(slot):
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+',slot):
+        raise ValueError("Invalid runtime slot")
+    return ROOT/'runtimes'/slot/'Scripts/python.exe'
 
 
-def envpython(backend):
-    active = STATE / ("runtime-" + backend + ".json")
-    if active.exists():
-        return ROOT / "runtimes" / read(active) / "Scripts/python.exe"
-    return ROOT / "runtimes" / backend / "Scripts/python.exe"
+def probe(python,backend,name,*,launch=False):
+    result=run([python,'-I','-B','-X','utf8', SOURCE/'gpu.py',backend,name,SOURCE/'runtime.json', *(['--launch'] if launch else [])],capture=True)
+    device=json.loads(next(x[7:] for x in result.splitlines() if x.startswith('DEVICE=')))
+    say(f"GPU / matmul + NMS OK  {device}")
+    return device
 
 
-def probe(python, backend):
-    device = "cpu" if backend == "cpu" else "xpu" if backend == "xpu" else "cuda"
-    code = (
-        "import torch,torchvision; from torchvision.ops import nms; "
-        f"d='{device}'; a=torch.ones((8,8),device=d); assert (a@a).sum().item()==512; "
-        "nms(torch.tensor([[0.,0.,1.,1.]],device=d),torch.ones(1,device=d),0.5); "
-        "print(torch.__version__,d,flush=True)"
-    )
-    run([python, "-c", code])
+def runtime_id(backend):
+    spec=[RUNTIME['pythonDll'],RUNTIME['common']['sha'],RUNTIME['variants'][backend]]
+    return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
+
+
+def build_backend(backend,slot):
+    runtime=envpython(slot)
+    target=runtime.parents[1]
+    if target.exists():
+        raise FileExistsError(target)
+    if digest(PY.parent/'python313.dll')!=RUNTIME['pythonDll']:
+        raise RuntimeError('Python 3.13.15 x64 mismatch. Reinstall using the BAT in an empty directory.')
+    common=release_asset(RUNTIME['common'])
+    run([PY,'-I','-B','-m','venv','--without-pip',target])
+    # Only distribution records, in a new isolated venv. No inherited old site-packages.
+    with zipfile.ZipFile(common) as z:
+        for n in z.namelist():
+            if n.startswith(('/','\\')) or ':' in n or '\\' in n or '..' in n.split('/'):
+                raise ValueError(n)
+        z.extractall(target/'Lib/site-packages')
+    wheels=[resolve(m) for m in RUNTIME['variants'][backend]['files']]
+    extra=['--build-constraint',SOURCE/'amd-build.txt'] if backend.startswith('rocm-') else ['--no-index']
+    run([runtime,'-I','-B','-m','pip','--isolated','install','--disable-pip-version-check',
+         '--no-compile','--no-cache-dir','--no-deps',*extra,*wheels])
+    write(target/'distribution.json',runtime_id(backend))
 
 
 def configure_backend(candidates):
-    for backend in candidates:
-        python = envpython(backend)
-        runtime = python.parents[1]
-        created_here = not runtime.exists()
+    import uuid
+    for backend,name in candidates:
+        pointer=STATE/('runtime-'+backend+'.json')
+        old=read(pointer) if pointer.exists() else None
+        if old and (envpython(old).parents[1]/'distribution.json').exists() and read(envpython(old).parents[1]/'distribution.json')==runtime_id(backend):
+            try:
+                return backend,old,probe(envpython(old),backend,name)
+            except (OSError, subprocess.CalledProcessError,RuntimeError) as exc:
+                say(f"既存環境は保持します。演算テスト失敗 / {name}: {exc}")
+        slot=backend+'-'+uuid.uuid4().hex[:10]
         try:
-            say(f"演算テスト  {backend}")
-            if not python.exists():
-                run(
-                    [
-                        PY,
-                        "-m",
-                        "venv",
-                        "--without-pip",
-                        "--system-site-packages",
-                        python.parents[1],
-                    ]
-                )
-            marker = python.parents[1] / "installed.json"
-            if not marker.exists():
-                pip = [
-                    python,
-                    "-m",
-                    "pip",
-                    "--isolated",
-                    "install",
-                    "--disable-pip-version-check",
-                    "--no-cache-dir",
-                ]
-                if backend.startswith("rocm-"):
-                    extra = "device-" + backend.split("-", 1)[1]
-                    run(
-                        [
-                            *pip,
-                            "--index-url",
-                            HW["amdIndex"],
-                            f"torch[{extra}]=={HW['torch']}",
-                            f"torchvision[{extra}]=={HW['torchvision']}",
-                        ]
-                    )
-                else:
-                    args = [
-                        "--index-url",
-                        f"https://download.pytorch.org/whl/{backend}",
-                    ]
-                    if backend != "xpu":
-                        args += ["--no-deps"]
-                    run([*pip, *args, "torch==2.11.0", "torchvision==0.26.0"])
-                write(marker, True)
-            probe(python, backend)
-            consent = STATE / "cpu-manual.json"
-            if backend == "cpu":
-                write(consent, True)
-            else:
-                consent.unlink(missing_ok=True)
-            write(STATE / "backend.json", backend)
-            return backend
-        except (RuntimeError, OSError) as err:
-            say(f"{backend} を利用できません。{err}")
-            if (
-                created_here
-                and runtime.exists()
-                and runtime.resolve().parent == (ROOT / "runtimes").resolve()
-            ):
+            say(f"別の実行環境を準備 / {name} {backend}")
+            build_backend(backend,slot)
+            return backend,slot,probe(envpython(slot),backend,name)
+        except (OSError, subprocess.CalledProcessError,RuntimeError) as exc:
+            say(f"{name} {backend} failed. Check driver and logs. {exc}")
+            # Only the unique unpublished directory owned by this attempt.
+            target=envpython(slot).parents[1]
+            if target.exists() and target.resolve().parent==(ROOT/'runtimes').resolve() and target.resolve()==target.absolute():
                 try:
-                    shutil.rmtree(runtime)
-                except OSError as cleanup_error:
-                    say(f"使用中の一時環境を消去できません　{cleanup_error}")
-    raise RuntimeError(
-        "指定した演算デバイスを使用できません。logsフォルダーを確認してください。"
-    )
+                    shutil.rmtree(target)
+                except OSError as cleanup:
+                    say(str(cleanup))
+    raise RuntimeError("演算環境の検証に失敗。GPUの型番・ドライバーとlogsを確認してください。CPUへの自動切替は行いません。")
+
+
+def saved_backend():
+    path=STATE/'device.json'
+    if path.is_file():
+        d=read(path)
+        return d['backend'],d['name']
+    if (STATE/'backend.json').is_file() and read(STATE/'backend.json')=='cpu' and (STATE/'cpu-manual.json').exists():
+        return 'cpu','CPU'
+    return None
+
 
 
 def write_ignavia(source, output, metadata):
@@ -393,9 +357,9 @@ def sync_models():
             / "models"
             / ("VAE" if "_vae" in item["name"] else "text_encoder")
         )
-        download(item, folder / item["name"])
+        ensure_model(item, folder / item["name"])
     for item in MANIFEST["tipo"]:
-        download(item, FORGE / "extensions/z-tipo-extension/models" / item["name"])
+        ensure_model(item, FORGE / "extensions/z-tipo-extension/models" / item["name"])
 
 
 def settings():
@@ -403,7 +367,7 @@ def settings():
         target = FORGE / file
         if target.exists():
             continue
-        source = ROOT / "defaults" / file
+        source = SOURCE / "defaults" / file
         cfg = read(source)
         for k, v in list(cfg.items()):
             if isinstance(v, list):
@@ -427,96 +391,73 @@ def settings():
         write(target, cfg)
 
 
-def install(*, cpu_requested=False):
-    first = not (STATE / "installed.json").exists()
-    if (
-        first
-        and not any(STATE.glob("*.zip.json"))
-        and shutil.disk_usage(ROOT).free < 24 * 1024**3
-    ):
-        raise OSError("セットアップ開始時は空き容量24 GiB以上が必要です。")
-    selected = saved_backend()
-    if cpu_requested and selected != "cpu":
-        selected = None
-    if selected is None:
-        candidates = ["cpu"] if cpu_requested else gpu_candidates()
+def ensure_model(item,path):
+    if path.exists():
+        if digest(path)!=item['sha']:
+            say('同名の利用者ファイルを保持 / Different local model: '+path.name)
+            raise RuntimeError("標準モデルの同名ファイルが異なります。既存データは変更していません。")
+        return
+    path.parent.mkdir(exist_ok=True,parents=True)
+    source=resolve(item)
+    tmp=path.with_name('.model-'+os.urandom(8).hex())
+    try:
+        shutil.copyfile(source,tmp)
+        if digest(tmp)!=item['sha']:
+            raise ValueError(path.name)
+        tmp.rename(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    if source.parent==CACHE:
+        source.unlink(missing_ok=True)
+
+
+def install(*,cpu_requested=False,redetect=False):
+    import updater, tempfile
+    saved=saved_backend()
+    cpu=cpu_requested or (not redetect and saved==('cpu','CPU'))
+    if not (STATE/'installed.json').exists() and not any(STATE.glob('*.zip.json')) and shutil.disk_usage(ROOT).free<24*1024**3:
+        raise OSError('24 GiB以上の空き容量が必要です。')
+    choices=gpu_candidates(cpu,None if redetect else saved)
     git_tool()
-    for item in MANIFEST["assets"]:
-        asset(item)
-    if selected is None:
-        selected = configure_backend(candidates)
-    probe(envpython(selected), selected)
-    cuda = selected == "cu130"
-    tag = "v0.3.34-cu130" if cuda else "v0.3.34"
-    sha = (
-        "0ed0e5b47e9b0bec115edd30ff228763e2f82bad4913674aa2410189b9fe5fed"
-        if cuda
-        else "6526fff614e5ef7e439e6369e076a78073e45e1d791dbe1d5e5d42661f46ca1a"
-    )
-    wheel = (
-        f"https://github.com/abetlen/llama-cpp-python/releases/download/{tag}/"
-        f"llama_cpp_python-0.3.34-py3-none-win_amd64.whl#sha256={sha}"
-    )
-    installed = run(
-        [
-            envpython(selected),
-            "-c",
-            "import importlib.util; print(int(importlib.util.find_spec('llama_cpp') is not None))",
-        ],
-        capture=True,
-    )
-    if installed == "0":
-        run(
-            [
-                envpython(selected),
-                "-m",
-                "pip",
-                "--isolated",
-                "install",
-                "--no-cache-dir",
-                "--no-deps",
-                wheel,
-            ]
-        )
-    sync_models()
-    settings()
-    # Some extensions use Ultralytics as an alternative name for ADetailer.
-    alias = FORGE / "models/Ultralytics"
-    alias.mkdir(exist_ok=True)
-    for src in (FORGE / "models/adetailer").rglob("*.pt"):
-        dst = alias / src.relative_to(FORGE / "models/adetailer")
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if not dst.exists():
-            try:
-                os.link(src, dst)
-            except OSError:
-                shutil.copy2(src, dst)
-    run(
-        [
-            envpython(selected),
-            "-c",
-            "import gradio,fastapi,cv2,dynamicprompts,ultralytics; print('Forge dependencies OK')",
-        ]
-    )
-    write(STATE / "installed.json", MANIFEST["version"])
+    with tempfile.TemporaryDirectory(dir=ROOT/'temp') as folder:
+        stage=Path(folder)
+        prepared=updater.plan(stage)  # check conflicts before downloading any models
+        selected,slot,device=configure_backend(choices)
+        for item in MANIFEST['assets']:
+            asset(item)
+        sync_models()
+        alias=FORGE/'models/Ultralytics'
+        for src in (FORGE/'models/adetailer').rglob('*.pt'):
+            dst=alias/src.relative_to(FORGE/'models/adetailer')
+            if not dst.exists():
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                try:
+                    os.link(src,dst)
+                except OSError:
+                    shutil.copy2(src,dst)
+        settings()
+        updater.install(stage,selected,slot,device,prepared)
     say("セットアップ完了。ForgeNEO.exe をダブルクリックしてください。 / Setup complete. Open ForgeNEO.exe.")
 
 
 def launch():
     git_tool()
-    backend = saved_backend()
-    if backend is None:
-        raise RuntimeError(
-            "GPUか手動指定のCPUを設定してください。Install-ForgeNEO.bat を再実行してください。"
-        )
-    python = envpython(backend)
+    backend,name=saved_backend()
+    python=envpython(read(STATE/('runtime-'+backend+'.json')))
     try:
-        probe(python, backend)
-    except (RuntimeError, OSError) as err:
-        raise RuntimeError(
-            f"{backend} の演算テストに失敗しました。GPUの再検出は更新メニューの「4」で実行できます。"
-        ) from err
-    flags = ["--api", "--skip-prepare-environment"]
+        device=probe(python,backend,name,launch=True)
+    except (RuntimeError,OSError,subprocess.CalledProcessError) as err:
+        raise RuntimeError("演算テストに失敗しました。更新メニューの4でGPUを再検出できます。") from err
+    flags=["--api","--skip-prepare-environment"]
+    if backend!='cpu':
+        if backend.startswith('rocm-'):
+            os.environ['HIP_VISIBLE_DEVICES']=str(device['index'])
+        elif backend=='xpu':
+            os.environ['ZE_AFFINITY_MASK']=str(device['index'])
+        else:
+            flags+=['--gpu-device-id',str(device['index'])]
+
+
     if os.environ.get("FORGENEO_NO_BROWSER") != "1":
         flags.append("--autolaunch")
     else:
@@ -549,15 +490,18 @@ def menu():
             return
         if choice == "1":
             update(False)
+            return
         if choice == "2":
             update(True)
+            return
         if choice == "3":
             sync_models()
             say("モデル同期完了")
         if choice == "4":
-            configure_backend(gpu_candidates())
+            install(redetect=True)
         if choice == "5":
             rollback()
+            return
         if choice == "6":
             if input("Ignavia を追加しますか？ / Install Ignavia? [y/N] ").strip().lower() in ("y", "yes"):
                 install_ignavia()
@@ -601,7 +545,8 @@ def main():
         LOG = f
         lock.seek(0)
         try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            if not (action=="bootstrap" and "--held" in sys.argv[3:]):
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError:
             say("この環境を使用中です。起動または更新中のウィンドウを閉じてください。")
             return 2
@@ -609,8 +554,8 @@ def main():
             from updater import recover
 
             recover()
-            if action == "install":
-                install(cpu_requested=sys.argv[2:] == ["--cpu"])
+            if action in ("install","bootstrap"):
+                install(cpu_requested="--cpu" in sys.argv[2:])
             elif not (STATE / "installed.json").exists():
                 raise RuntimeError("先にInstall-ForgeNEO.batを実行してください。")
             elif action == "launch":
@@ -633,3 +578,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+

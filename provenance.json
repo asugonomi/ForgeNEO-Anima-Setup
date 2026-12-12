@@ -1,0 +1,1644 @@
+{
+  "assets": {
+    "extensions-builtin/mobile/javascript/mobile.js": "a36199c006d8277ebebb5a24481ea9dcc3b93eb87cea3ddd60feac71f2eb4d06",
+    "extensions-builtin/prompt-bracket-checker/javascript/prompt-bracket-checker.js": "c3f85d0fba3602fe0397f48f0ad0635f67f3fe4533f40341aca4b5f6f832d1ad",
+    "extensions-builtin/sd_forge_controlnet/javascript/active_units.js": "106212df1189d4c680ed4be3afbf7a4734251ca6ec9689055fb60717ff357116",
+    "extensions-builtin/sd_forge_controlnet/javascript/openpose_editor.js": "b29087af966c22d6d7f1c724d8d0c04bf9f35e267d3ae9b023ebce4eb9ed13c8",
+    "extensions-builtin/sd_forge_controlnet/style.css": "94911ea773d5273c25895f8d8d60bf969f3a1d22d7b74b1c95e1af1975a22c2f",
+    "extensions-builtin/sd_forge_image_stitch/style.css": "6e2138a1cc4eb2ff1015699493dd5f4998ecf0dc6ac6b739dd5b1fd0de4e15c9",
+    "extensions-builtin/sd_forge_json_builder/javascript/compile.js": "dfda6d9374e8baea5ee34439f12909f4d83d58c4b1cda9681a5347b1cd0b3ad9",
+    "extensions-builtin/sd_forge_json_builder/javascript/decompile.js": "1b00fa96d5d20cd45e4884aba7144c59a7c9d70eade82528d2afcc7e47046087",
+    "extensions-builtin/sd_forge_json_builder/javascript/main.js": "2be677f7443020c13d505a98990959f98423e05b770f0aa3eeecc40bb5ea0e10",
+    "extensions-builtin/sd_forge_json_builder/style.css": "f2a87c5647a8e4828193ab3f6f7329d3a922e9e2805c298bf8b40893b940447d",
+    "javascript/aspectRatioOverlay.js": "ca40998ea3f459d544093db68def6b80ca12d48aab9dfe6ef8f8abcda2b9fa95",
+    "javascript/contextMenus.js": "a204a065378e6863c4ee04e929c62e958a971f1fca74d6bf020b53b2c77a4973",
+    "javascript/dimRounding.js": "e0e79e83d4f36da92d7af9db962d8659292975f6ed33e42cd306b06c55846664",
+    "javascript/dragdrop.js": "566b1e2e248ce728ed7331b0a2adb56f1fdd905ee19db75a5a761196e15bec95",
+    "javascript/edit-attention.js": "a0888013bb4e68d2d1c511c37e78fb8d36e2719613b636d79e72bf3e4af89b4f",
+    "javascript/edit-order.js": "56f16a3eb381e3b559b1430a24a6050522e563574fdeb439801c152f1352d958",
+    "javascript/extensions.js": "d58e0408fff1ec81de84bf2faa525be08c3d9e53ced779bacba6239b874bc3e8",
+    "javascript/extraNetworks.js": "8b75c4cc15833fca58fa4b37785251a5a9275bd7dad555c86889aad35a1eeda4",
+    "javascript/generationParams.js": "409489d69b232b899f5fd3d7826e4be36f314f5f25820b0ddba1b6550eba4582",
+    "javascript/gradioWarnings.js": "530b035ef95fcb2ae903ad9228e31b2eb8d2b9a0a7ad7d134473a23803092cfd",
+    "javascript/hints.js": "35261154a33dbf0bb99396abab58b1dfafdd21a243d9c85609a7aabb1a33dc16",
+    "javascript/hires_fix.js": "4ac4a125faf42c11f8328673205db3b5e0f80a0ff85af0e413ccbc00793ca7c1",
+    "javascript/history.js": "aebb6feeafca808210be055986e13cffcb617f47104fd5d4cd8c0e09c8fce227",
+    "javascript/imageDragAndDrop.js": "cb7423153fbb71dd70e8e4d7001664936bcd8a59270ab6634f93443110c93b93",
+    "javascript/imageMaskFix.js": "5271634a022651b8e2becf39da588d5c50e220f6060e51c26063834adf3fee3a",
+    "javascript/imageviewer.js": "df639800428d6b78fbee45309b936421b0c72c354fb525647cd2ee2e64d66653",
+    "javascript/imageviewerGamepad.js": "55262c29211dac3be7d9880ec9bf3518465f9c07882a30f44f29368aa2b1b469",
+    "javascript/inputAccordion.js": "e5bacf5b22813a4059fda0b7c95f1e8f8a94e303019125a723ae67ce04f9e16a",
+    "javascript/keepAlive.js": "03c3fe39bc74a0c0a170eb393f0c2cde4e81e88d6972391ac24c8ca423b008e2",
+    "javascript/localStorage.js": "64224105cf6042955e2d32b77de8a8ec3cad7abfebc09047e91e76d523fe295c",
+    "javascript/localization.js": "8e55d63451a1aa4a0e6637a76a5491dc379d6d9936084f7a7417aa6729546ea7",
+    "javascript/modelHelp.js": "ce19f1064afba159c511f62c0c757b14124098738b1d527935ebd3c9433cbd5d",
+    "javascript/notification.js": "bcd20eea353a369657097ecb451d99c68b4cb6a60cfc999b8d4f6d359e3ead38",
+    "javascript/populateLicense.js": "671f0fb77ccc5c0bff9eb48f51648ba9a43043f75efcce5d300d4a533ce69b12",
+    "javascript/profilerVisualization.js": "7473fb7e75ca7f6ce747f00bbc52c0154bbd20f5c01b6ad7f714fcf91188325c",
+    "javascript/progressbar.js": "d3b1263be0c6061b2ca2ed631833a439c974b5229a07b2313845f702f62df9bf",
+    "javascript/promptField.js": "33fc263b1825a20cc8c28047c8fdf4d39248737579a11eefe1ef114448c263e4",
+    "javascript/resizeHandle.js": "addf4b02cdf3219b1ea3b90659ba9e1ca82a9e84e1575048f205f86be861ebca",
+    "javascript/settings.js": "81664e9fda4c055c3a78c6627f16889c353bde132807d0ef935f4675bdf9bea3",
+    "javascript/token-counters.js": "50353c8a8868ea41f5d4646b620cb85b1a225f6b7557214cc8a62f63264dc7b1",
+    "javascript/ui.js": "88a2430b4f78fa4912679192ca31121f4048fbe1817f05e072bba1232ef3d2e1",
+    "javascript/ui_settings_hints.js": "ec71bdcfdb68a746d62260bf920591ca476a0249f9e245c4db83f07b5fc92b09",
+    "modules/web/css/sourcesanspro.css": "3e5b418b4a266a6090e1198183d8e7639f7563294fbebfb7b636ba025c9e15c5",
+    "modules_forge/forge_canvas/canvas.css": "bf42d087a8f99f1fe8eede6cf422730e2f28b644e320f58dde3ccdd93bb79dc0",
+    "modules_forge/forge_canvas/canvas.js": "52015ba9876784ee5e74bbd87cf183f70e949ac298792093cdb0186824402716",
+    "script.js": "1262379909720d688a80f66d787180fa333915fec283c201236ec239ce47cc08",
+    "style.css": "85490c137730443a49ea9783f18e717b350b9332fecd1526334209c9c885a409",
+    "extensions-disabled/Forge-Neo-Generation-Queue/javascript/generation_queue.js": "071b3dbc190e45bd2d6b14552e7c72a38b37364258255154dfc8abc167890b44",
+    "extensions-disabled/Forge-Neo-Generation-Queue/style.css": "d32ddd51da58200a57f611381c9b4c459e9f998f6a979d30a561c1db8ff5a90d",
+    "extensions/--sd-webui-ar-plusplus/javascript/button_titles.js": "45c3041e2f9a7789a01caa8afd21b1b53dece756766777ec4f2fa65a5f6ee037",
+    "extensions/--sd-webui-ar-plusplus/javascript/sd-webui-ar-plusplus.js": "7847ceb722a05dbff735bd724229554e4be0a19c487516a3fd2a662e62ce59f3",
+    "extensions/--sd-webui-ar-plusplus/style.css": "6607ee72b2ca2ca4a46cc3013fc556db7e35d5ba6f34b7218a4f222581014c6b",
+    "extensions/NeoMerger/javascript/neomerger.js": "efab617ef1d54b3d1c0993431523bd6a8d533079e8ae6029d7aefa05eed697cf",
+    "extensions/ScribeNEO/javascript/scribeneo.js": "8a19c67604e1e03c0f4672b10e4ac7a6fd24aa71cac36abf50028ee0603d8f70",
+    "extensions/ScribeNEO/style.css": "f6a7d1694bffeec1250e8162df33a327c3b26f5e1fa06ac8bea5e440851e4d5f",
+    "extensions/Stable-Diffusion-Webui-Civitai-Helper-RED-UPDATE/javascript/civitai_helper.js": "0d0709fced4f8051e46e406aa3c59f4e9fff99c16af23f4272b860d581e300ac",
+    "extensions/Stable-Diffusion-Webui-Civitai-Helper-RED-UPDATE/style.css": "39ea2c19f02a8dc830eca3673dc72738152fd39c88d3afe01383908dc3035099",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/__globals.js": "d401108cf57a816ad022abffb34afbf16c94d9760ee0698b17f8613a5e92b292",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/_baseParser.js": "68cf54bac5bfcf31402b0bad181aced76182302f824c306d352bf195a8f3e2fd",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/_caretPosition.js": "5f544d1f5c2933ec0e500ed8568391f4ee44e86d40e8e02e8f1c307b436d6e14",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/_result.js": "405cfca8cb597f1f863a06957c0e7dd3b76783a87adf48a49be339f9989d9b7d",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/_textAreas.js": "d71bce78b97bab4bb6e3dd7c66c8f07581c347c7d389e375a9946e771d9dab2b",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/_utils.js": "7794160d05349536b339d18078f9a7a6d861f3cc2dca4fba2a771fcb6072d9ec",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_chants.js": "02477d08d67d667e5f282d8b478354c6c09cede953c4e2ca24754a21ae9e962d",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_embeddings.js": "bce7b228bec47f9f97542e7916f0b0effeba92a6cf271da86a953c7c582daa33",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_loras.js": "c69ef84351218c5eedacafe43a1af3a8a53e8235901f4309bf813df8aedd44c0",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_lycos.js": "c58535b29d1c073fc572161a30a54fef3220b04ad00467fa7387e62ac6d3a5ba",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_modelKeyword.js": "ae37d2113c2bb1832006946690b3f7436cc2c616c69f2ddf02ca7fd21e6ce7bf",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_styles.js": "af18f31f7cdf35639e0fc2e14cbb62e1290361bfce05a6434adb2b8145c5af23",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_umi.js": "ea8c8ccf424c72d9ad5b467f4d3d23f3ea234d0e4f79f56e9bcfbad49a0a3e33",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/ext_wildcards.js": "77adc03df483050e24ce43c438ee684d5f19c00a93ec2cedb014b8d2505e9118",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tac_settings_help.js": "eec09aa1b4f66836197e2d9b1aa6163f7ffa4096f20e5bb01ea129788662bd46",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tacjp_core.js": "d7c6a3c7155834664ff1259235fa4b1b01296c6cf4c5f8ef2144bbf270d90ab2",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tacjp_fast_search_core.js": "c77df238a74c918dcafbcffca243b737404781e0c5d410af2291a6ae1581f86a",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tagAutocomplete.js": "7fb337279cf9263881e8a06e9b42b0ea36b6413e1535778fccce525c8e0eef56",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tagAutocompletePlus.js": "9608c6eb66e55d68ba5e09129c6d16136ea66829316ff8762cfdfbefe048af42",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/zz_jpAssistUI.js": "3c47ec1b02a810efe3bf6f9ef0d88df43f936d34892a19586186c72db116d854",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/zzzz_tacjp_fast_search.js": "a872b5a327840edefa5497f73a71ccc272f7d86e51f4427c389161c0c50647b5",
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/zzzzz_tag_cleaning.js": "16210b5bd4adf16a7f324ba3d92be19f6ee1ef4ef6ed95bf45d836f73fb32efa",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_autocomplete_ime.js": "ad06fdb75c447d35782f82a39cff4f143a8ba03776094d3647e9d91f0f6a77b9",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_candidate_limits.js": "7b81e97d5541f778c33cf1ee37fa79fd6dca92467c790516ba77a6b887b1d631",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_config_search_lifecycle.js": "f5a86b33071e361f2f7d1ff1aea36390539a8c6029fd0d82bd40813bc80fcdc6",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_hit_count.js": "911f420d0551e9b898ccab862c353e2491ecc4ebaa2af32c46ef31ea8f81603f",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_lazy_load.js": "0823f4d1bd01d7d83973cdf32188511ec87301af7d86cd4ab9c23802486a37e1",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_live_translation_security.js": "f1da377218b22d85070ac2c26b9a192b8dc891a808ac241464785925e62f6314",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_on_demand_observers.js": "03949bd5a26f1cf40f4dea28e67dfadca49137ebf75ab6291e36f32bde03ab53",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_p2_regressions.js": "f7c3253317d89575c6a404a6de36aaf5e696830562284535073d146f299f331a",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_tacjp_core.js": "67f57d0483b4689698b210f8c10ba134476a3cc8da005ef89351214c8d9162c6",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_tacjp_fast_search.js": "e19dc60f899a9be1608d354c33151aafe18f8b58d68bbadc20905ebb5a439344",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_tacjp_fast_search_integration.js": "eca65855e1ed3c27ff586adf2a7a9b7f2627adcbc65d53ddebd6256fe3163318",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_tag_cleaning_ui.js": "5f08f4f3c22506c65428fc095ce3d92163226d3758dec14895425207bab03362",
+    "extensions/TagComplete-Neo-Multi-CSV/tests/test_weight_edit.js": "0e10204af828e5990e849317fc6bc1e4dd6ab0b0260f82cf79295c062dafe4d7",
+    "extensions/aadetailer-neoforge/javascript/adetailer_tab_alias.js": "3fcc2ca48fb0ed8b36175a5c5772b89734d0af1b71e9a97fede54d9bd03ce60b",
+    "extensions/repeat-generate-4NEO/javascript/neo-repeat-generate.js": "be203642a45ae6c4f8310807a4040b64cc880803fee7403675c9577ad82decdd",
+    "extensions/repeat-generate-4NEO/style.css": "4e050a82607eeb574a12f2063c41182804d1c9507a173694b4ef2e6e820512ce",
+    "extensions/sd-dynamic-prompts/.eslintrc.js": "1c99119d2f0553a405f19414da4e8a9f7971fa03423b34f554f9a7e742e4f45d",
+    "extensions/sd-dynamic-prompts/javascript/dynamic_prompting.js": "20905a694749b8d150f157b66acdd446b71a678545efc3c15c40d7cd71d7ea51",
+    "extensions/sd-dynamic-prompts/javascript/dynamic_prompting_hints.js": "f2dc93c0b13943776ea38646462955b97b05d2c004cf7a2b6312a24fbf5a0973",
+    "extensions/sd-dynamic-prompts/style.css": "4a590ca22d5b80ef95c07454be002e5c71a74fbee26cd78643483e608a6819da",
+    "extensions/sd-forge-couple/javascript/background_loader.js": "79108bb9f77e85a5787b42c8f25ee03077cb0a85ba0f3f6fc0b4a41ae7311707",
+    "extensions/sd-forge-couple/javascript/bbox.js": "dbfc7556ff76e66d0449a474c01664a1d4e0582c3bb43ef813955373ff33239f",
+    "extensions/sd-forge-couple/javascript/couple.js": "dfa535692444d401210955e69ddccefdbaf03f02424db2db2a422de650c6b74c",
+    "extensions/sd-forge-couple/javascript/dataframe.js": "8cbec8e2853c0649eacd454ed626a727e03b7524af03d13953c0321d3c55109b",
+    "extensions/sd-forge-couple/javascript/edit_timer.js": "802b2fc338a40bce9cd61b656e1f70f09769c1bf7d4634065c71e8729c5b07b7",
+    "extensions/sd-forge-couple/javascript/mask.js": "4a2a8841da08f5eda07e838196ea29c41a99efabef3e03072e570d3eba9ef4aa",
+    "extensions/sd-forge-couple/style.css": "fbc4f4bbee2b912564833524590b799abdd09238e27844236afbd623e5e90f69",
+    "extensions/sd-webui-bilingual-localization/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581",
+    "extensions/sd-webui-negpip/javascript/inputAccordion_m.js": "d242cfb2d3ffa49d6020c48481b5365f66ae6c9cf283556b9b15d7b4a411b7c2",
+    "extensions/sd-webui-ph3-image/javascript/ph3_progress.js": "61464815536391531a064c2432d85080e018e7980312cffd0a5314ff44ff0b9b",
+    "extensions/sd-webui-ph3-image/style.css": "26b1128626fabd3ab6be12b5585e3e4177a3377d88aafcecb856fedc0e1cb48f",
+    "extensions/sd-webui-pnginfo-beautify/javascript/sd-webui-pnginfo-beautify.js": "ebe658e9dad041a073946cae5184050809728e1fcb1ddf689f205383762bec69",
+    "extensions/sd-webui-pnginfo-beautify/javascript/sd-webui-pnginfo-beautify.js.map": "6b754a1b01e54f7ab917a1c68a403f723774f5b85670285bd1674a01861beb30",
+    "extensions/sd-webui-prompt-all-in-one-neo/javascript/main.entry.js": "a3f5f5928f95e59b34e0958a9238751761e09fe9aed1b2cf88c1becaa1a4ed66",
+    "extensions/sd-webui-prompt-all-in-one-neo/javascript/main.entry.js.map": "e2bdf0af6c8a3403375b28cd9aa43303a0b10f3ee55f323aad32b6c0580da027",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/globals.js": "b10031388a4e47ddb0900d24f8464d82caa657ffa34536dc60ecf0fca8b1580c",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/main.js": "6892c7b05184fffef6ab6e047d4ce32cf96145edfc56b957610b2a021ec15aac",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/commonMixin.js": "9256d4984b568091d1d93215145df3df7994362f4410ad3e13def97cdb8e1ee1",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/languageMixin.js": "ac9bfcc15418a6cbab77330e3852c438a8b72d8d7de3b0b5c9f3b335f45d4cb9",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/dropMixin.js": "82e63547e897d017c2a75e31d619a0e2324b7e4b0a1fbffbc1007c3731463859",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/groupTagsMixin.js": "9f02036d1803140513c15571afb3ae83a57f40d1d3faba776db7396de70f4b23",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/headerMixin.js": "16fc7a6604fe2dd2b3eebd99360d6b34d4f9c34c1b76856937e15958ebfd3f26",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/tagMixin.js": "2d02bd2ff8d121683c4032e9e3bba7becf4328afc672bb3cd5d2aacd91228423",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/common.js": "ca1188c31538c57d770f760b843a1f338408c28015ece8501e7e36e0a6689a27",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/favorite.js": "fc7d92d28129a3c17088c909d9e37af8e7bbe9c87e91a573dd09344c496653f3",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/favoriteItem.js": "537d849818ea47cf6eb768188b7690bb45ac3a6b04deb215779af817b4d27690",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/gradioAPI.js": "f31b0d23832d480d2e8e55eec42f3f0e2b2fb6b39c7bbb08465d4bf28578c078",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/history.js": "d65402b6a97c1c0cfed0c16665c5a8dae9450241f9948aa1165e0c02bd101f22",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/historyItem.js": "b2b3ab51095065fe66cd8580687aee4d869d21dd822a55906440d115db363fa0",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/splitTags.js": "ff1a6267214e4bbf0117b6e0d73d77d17d436d3b9851f7f64c03e875a9709d38",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/utils/waitTick.js": "735dcbb684a497ab9ee7b4fe2b6b953b8e3b52eafc2d812b55e5e0584e6a1a13",
+    "extensions/sd-webui-prompt-all-in-one-neo/src/vite.config.js": "8e495676f0f9d643c59cddd0255c151c7350cd29d444318c2e5c4a25a1c61e2d",
+    "extensions/sd-webui-prompt-all-in-one-neo/style.css": "527716b30b60a9b8147cc68fae4c97667f708c44e86d00a6fccb945405679345",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/animate.min.css": "86eab7bb4bded7fba8b4c5ed95ccf4cc659d5cd8490d761c75611a98216b05bb",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/MyStyle-shuai/style.min.css": "d8883b7af8eab2957d3a3ec3c1ef9afbdb1592ca99c8039627c6642519c6cf8c",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/Webui/style.min.css": "27d090c53ff747a921d6efdbc40e253b8d0c08e66f6c7045d3ce6e35fd866451",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/firefox-fix/style.min.css": "78d50f7877363608176bb62c82c1476520bd2c7cda58dca27219bcbe48a706ff",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/full-input/style.min.css": "de09bed467c5e4575193f098421a5aad6573de216dbf11606214165aacf743d8",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-group-tags-en-text/style.min.css": "44786e7d4612a46d81afc67cae1f6c62ff0ac26f2347c801cb8dfde1a60bc6f6",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-input-dropdown/style.min.css": "5f9022c4b70977a3f786e131738ccf6719485412844e7b8bd3ba7b73e50da4d9",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-btns-blacklist/style.min.css": "b58ab67c884e486522c28d16c2e82eca26dfa1d82c956ace50e85cafffe62ab1",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-btns-weight-brackets/style.min.css": "c5cf3796d397454705fcd7f4ab023bde443c229eda3404baa0717b4c5b6ff543",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-btns-weight/style.min.css": "1cdabcbe7d4e624e510e84a8602b57979bdd5e9f95620d68b9711f306754ce72",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-btns/style.min.css": "27308d080ee2d7218f1427e7f83d0b2b498680a13973a4d5f654961ec6b7a6f1",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-extra-network-popup/style.min.css": "788b0dade72cd2af9af17863a714feb9b7e06a0821dfa2b1fb45cffddfca4d8b",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/hide-tag-local/style.min.css": "125b5723ead368ea2bbd25800153c3d4826e076fc2e82a59188a74049fb7e893",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/left-input/style.min.css": "a3a47df21881f08dad33f795d1c940c5ff1d4509c4d778d95eaa2fbb349efb15",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/line-breaks-new-line/style.min.css": "6761ea5bf87324980b8d0d957572eb8dca58169c9482a164b0961701e37ebc5b",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/minimalist/style.min.css": "7106b82ef5d9a0d7c30d82e6c7534c18fed5ec7ff05bd6a5f31c00e9157f9eef",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/remove-hide-default-input/style.min.css": "aa5e4690eab1ab0e3b9a067bdb8861c37d547aedc73bcc1da57aa567db730709",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/setting-btns-top/style.min.css": "571993ea025c7516b7545f55dbcb12c6ff4aaed380d2126fc3f9ddc98ec4482d",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/tag-btns-right/style.min.css": "6803a1dd2ee78d3374c508f982f6beb6dda95c66105dc4f750b1875112c81dbd",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/tag-group-tweak/style.min.css": "25aa7f3cbc8e41b7a61f4f66d1cb809d1320dcdbb5035f9616ad86cd968919ab",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/tag-weight-character/style.min.css": "a971a456d62929420220790c385f70c42bbff3d42fc97f154fe826a0bdadb2d8",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/extensions/weaken-keywords/style.min.css": "12e1e14f9eaea6ce1cb4fa8bcfbe497b8ebb632dd45b8ddb3e9126ca5743b664",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/main.min.css": "94db3704ab75816ee7979c136d35fd01849ae58dcd11609824d44ca2462f3123",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/tippy.css": "5969f497d9158d7682f8219c6f13fa67269cdf5bf50a3931d95327151dee5678",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/toastr.min.css": "47dd690f8f315bea076e92581a7e7147443bb4c847e313ab5a7d50a8c44836d0",
+    "extensions/sd-webui-prompt-all-in-one-neo/styles/vue3-colorpicker.css": "8d9166b7e5752f18f08fcc89c6c319c330115430ba180d74b28fbbff4b7b8a4d",
+    "extensions/sd-webui-tagcomplete-neo/javascript/__globals.js": "75eb7566392976fa60e8363fdd4b4d4e2a5ca3fcd962546c2c8a26c04b83b556",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_baseParser.js": "68cf54bac5bfcf31402b0bad181aced76182302f824c306d352bf195a8f3e2fd",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_caretPosition.js": "5f544d1f5c2933ec0e500ed8568391f4ee44e86d40e8e02e8f1c307b436d6e14",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_promptTools.js": "fe56c44f25bf6ecae2c64169a855d515ff9d3015c1798e57f80a1c5b93024e00",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_result.js": "572eca5cac3128cccebcba016fbeca990d2d4f88ce15d557739ba471bad10c87",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_textAreas.js": "0fbf27fd495871dcb70f63fbdb1f10fc16929d4a84e8aba183f90e85bddfdbc7",
+    "extensions/sd-webui-tagcomplete-neo/javascript/_utils.js": "0364aba757951424218a926fe761de368409d064ecbe9ac032aceb28a8103f03",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_chants.js": "b546eaf8b795c42ef6b2b43ba8d4080dadfcc97bc4105af539bc05e33713e387",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_embeddings.js": "bce7b228bec47f9f97542e7916f0b0effeba92a6cf271da86a953c7c582daa33",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_loras.js": "7f0c890a4166ba49ade1c995d1c6a4df724333bcf896882a794949ca3812d660",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_lycos.js": "90ffb8b485a3afb9155d58cfbc42dd9cd14411b3577924c2bcefa94b014e7b40",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_modelKeyword.js": "b6b7f095a3e408fe83bd6f872a5c14f0c574c979cbbc4246cd57cd60ed9f9019",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_styles.js": "af18f31f7cdf35639e0fc2e14cbb62e1290361bfce05a6434adb2b8145c5af23",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_umi.js": "ea8c8ccf424c72d9ad5b467f4d3d23f3ea234d0e4f79f56e9bcfbad49a0a3e33",
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_wildcards.js": "e0b31d7c11584e039a4529d01d064d6869648a7c5d08643fc7978dc3b021406d",
+    "extensions/sd-webui-tagcomplete-neo/javascript/tac_plus.js": "4a5ef84f101adc07de975b545226a806067b88f3156eb4b0a081cc61b668251d",
+    "extensions/sd-webui-tagcomplete-neo/javascript/tagAutocomplete.js": "b1941f4db22dfa960be11d680268197dbfae092e65af3a9058b0f6c51a7cbe3f",
+    "extensions/stable-diffusion-webui-localization-ja_JP/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581"
+  },
+  "patches": {
+    ".github/FUNDING.yml": [
+      null,
+      "2b69a7f092bb613bf7c0c58bb699820749fa5b569adbc350ca012ffb4e24c9f2"
+    ],
+    ".gitignore": [
+      null,
+      "cd1fb6846e1a8fc5ba2ce3c6a267423eded9162914b2171b3880f591e65ee267"
+    ],
+    "backend/args.py": [
+      "5bd07cfb214d5781fabe8751d7deed8392961e53fefb5bfaeeb708cd8f84e2c2",
+      "2ef22dc0818ddfa3d29eba51a0d45a0c026fa31848ab80cd26ce0a2e46f598fb"
+    ],
+    "backend/huggingface/OpenMOSS-Team/MOSS-Image-SFT/tokenizer/tokenizer.json": [
+      null,
+      "0a04a9fd30a9fd98e9ce0328986f698c66329c3e4367bed61586f2be0a9b2bec"
+    ],
+    "backend/huggingface/Tongyi-MAI/Z-Image-Turbo/tokenizer/tokenizer.json": [
+      null,
+      "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    ],
+    "backend/huggingface/Wan-AI/Wan2.1-I2V-14B/tokenizer/tokenizer.json": [
+      null,
+      "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef"
+    ],
+    "backend/huggingface/Wan-AI/Wan2.1-T2V-14B/tokenizer/tokenizer.json": [
+      null,
+      "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef"
+    ],
+    "backend/huggingface/baidu/ERNIE-Image/tokenizer/tokenizer.json": [
+      null,
+      "577575622324b2e099e2648be26bdeb5e5815ffe66d7004e9e3ddbf421db6bf1"
+    ],
+    "backend/huggingface/black-forest-labs/FLUX.2-klein-4B/tokenizer/tokenizer.json": [
+      null,
+      "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    ],
+    "backend/huggingface/black-forest-labs/FLUX.2-klein-9B/tokenizer/tokenizer.json": [
+      null,
+      "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    ],
+    "backend/huggingface/circlestone-labs/Anima/tokenizer/tokenizer.json": [
+      null,
+      "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    ],
+    "backend/huggingface/neta-art/Neta-Lumina/tokenizer/tokenizer.json": [
+      null,
+      "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922"
+    ],
+    "backend/huggingface/nvidia/PiD/tokenizer/tokenizer.json": [
+      null,
+      "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922"
+    ],
+    "extensions-builtin/forge_legacy_preprocessors/.gitignore": [
+      null,
+      "a82e1d92bdf4e739607aac813a7391d4916207a46ff1f9a1d95fcd480accb71a"
+    ],
+    "extensions-builtin/forge_legacy_preprocessors/annotator/zoe/zoedepth/models/base_models/midas_repo/.gitignore": [
+      null,
+      "6127e14f373bb916e61392a6c1b9fbbedb24ee7beb3e82b4b78dc7f16e198718"
+    ],
+    "extensions-builtin/sd_forge_controlnet/.gitignore": [
+      null,
+      "88fc4ea8f14674c36ccccc3f0c61ca077e69fcd577801e7ae14d275f6b17eb52"
+    ],
+    "extensions-builtin/sd_forge_lora/ui_extra_networks_lora.py": [
+      "a438ac02a0cfbf181b31095e70d2554068d93e1175a3d0d7fae31cd13da0a6ef",
+      "a4db092d38525039c8749fe02bd098483c9c9f8263cfd7c6910de622938ef0f7"
+    ],
+    "extensions-builtin/sd_forge_spectrum/.gitignore": [
+      null,
+      "5e968aa7c9f6d3fc874fb676987cc944607e4bbe31c82fe23f1d302ff473ad70"
+    ],
+    "extensions-builtin/sd_forge_spectrum/presets.json": [
+      null,
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "javascript/extraNetworks.js": [
+      "2ad66836a3d575d5050be8b92abb8d351b7d37171e1e402b1367151b9e053e9d",
+      "8b75c4cc15833fca58fa4b37785251a5a9275bd7dad555c86889aad35a1eeda4"
+    ],
+    "javascript/ui.js": [
+      "f0dc9f07401af4ad7539a2db94fa7a147f78dc7e268d5acab8b3e83493b9657f",
+      "88a2430b4f78fa4912679192ca31121f4048fbe1817f05e072bba1232ef3d2e1"
+    ],
+    "modules/extra_networks.py": [
+      "9c561fa2c14c61a275c467afbea277f6dae51421629b01c57a81b7c3ac3cab53",
+      "c56a9f798657bf6531479da49648ba9a1c0b9988e7b0690188f2cdbedbb44500"
+    ],
+    "modules/options.py": [
+      "f465f0c8aeff6de56d146665d62b71cf8bb4378593e02a778887a8d078c48d80",
+      "73ce3aa9d76930f9c2a35295814e451fb1323a875d2a09449025eef21b6ebf7a"
+    ],
+    "modules/processing_scripts/refiner.py": [
+      "b8db6666af4d3d4ad794a5c08cb440bb76cd9bd593261dc1c6a6910f1a76d17b",
+      "c4b0f0820339892c432fca73b2554d97481fa8823be2bfce5bd0213c3dd11bc0"
+    ],
+    "modules/queued_model_scope.py": [
+      null,
+      "8ba9fb70d482825743b7b0078c541ecc93e32e6ecf6c3b00a7692d96511f315b"
+    ],
+    "modules/sd_models.py": [
+      "7ab03f684954e4145bfc912c39c723270a358c9dda28a462a906fff3f181fd3b",
+      "3a73ab182508f4350ce67dcb89a9a70ba6eab4de0145237f3906c57c7fd0dd72"
+    ],
+    "modules/ui_extra_networks.py": [
+      "e9f003e8caa79b39e8a51cc7c269f416fb14089a33c295c8e05eab0783f1c9a0",
+      "acb23626b156fc3588f6ead6420316a85120a761ae36864831f44c7d4b339029"
+    ],
+    "modules/ui_gradio_extensions.py": [
+      "bb99de114aacfebcc0cd3f74fd47a507547367045af23b6f4afcdb25cfdf9826",
+      "c2840e872d33e679b041781944c30c7112b72b643b126f56171e782338ae511e"
+    ],
+    "modules/ui_settings.py": [
+      "2bdd744db1df80fa05edc8cde391a588769943773dde5da214f4f5b64e76d113",
+      "675e260bea1418d0e4de43b18356ac9a89f46dce8db9876660a9d7238efada7b"
+    ],
+    "random_res_config/sd15_resolutions.json": [
+      null,
+      "81fdd90d44458e58c00754514f9454047f91c237ce4f44141c43584214758dc3"
+    ],
+    "random_res_config/sdxl_resolutions.json": [
+      null,
+      "86e965e86f37ccb953e1d61d1203cbf98fa13a03498c4a90c8a9f2f7059aa038"
+    ],
+    "tmp/gradio_themes/Taithrah_Minimal.json": [
+      null,
+      "5fef617b79f0eb8ebb5e3815cad131ae91939b2578a079d0993abbfb7a3c2ace"
+    ],
+    "extensions-disabled/Forge-Neo-Generation-Queue/forge_generation_queue/queue.py": [
+      "62ff2e000f64d0799f89f8f526d05f2549b070772bfd14a938f4d306d6831e5c",
+      "df19607e6691d99195c54525df0eacf4245f77199e7688b19d8b1d37fbd85070"
+    ],
+    "extensions-disabled/Forge-Neo-Generation-Queue/scripts/generation_queue.py": [
+      "e688cb7657a93b197f8db50e884f9f427eb382d5fd9243980e4d7edeba542494",
+      "8e49eccf2bf382c2f893e528ceb8878bf699a2cc9c2743f68efd5b9a9421b5d8"
+    ],
+    "extensions/--sd-webui-ar-plusplus/aspect_ratios.txt": [
+      null,
+      "3845f8beb603c0eaa55f95e9eb379ba69082923bb5abd61244ec6a380be2fcd0"
+    ],
+    "extensions/--sd-webui-ar-plusplus/javascript/button_titles.js": [
+      null,
+      "45c3041e2f9a7789a01caa8afd21b1b53dece756766777ec4f2fa65a5f6ee037"
+    ],
+    "extensions/--sd-webui-ar-plusplus/resolutions.txt": [
+      null,
+      "a7caa1e3228d1348a23a5766a0ef75f1143dc42ff28e45f1b05205b7c2fe8159"
+    ],
+    "extensions/NeoMerger/presets/bm_firstend.json": [
+      null,
+      "3d5d35d21debc09b1c6da34f37d20b719f110b594aa9c5ee499523514c7e0b88"
+    ],
+    "extensions/NeoMerger/presets/bm_firsttest.json": [
+      null,
+      "fa67f54880739b938eb9da7db920a2a76413e7bbade7842991a97b28def2a4dc"
+    ],
+    "extensions/NeoMerger/presets/bm_firsttest2.json": [
+      null,
+      "6fe666956a498a7566c8377ba6e475ad4a1ce5c329be534e0a83997466c23f7f"
+    ],
+    "extensions/NeoMerger/scripts/neomerger.py": [
+      "0d3ac49e4e8af3c0a9321b968672ba2924df93ad49d65a8f57a068f8defedbb4",
+      "bb228a965ffe6dfaf8da6335938f639294ca717a548d4c37723b5fe0376d605a"
+    ],
+    "extensions/NeoMerger/scripts/neomerger_catalog.py": [
+      null,
+      "02ac3046c87ed801c9da776438051e648f5cea7a0e62bc2be14b7a90c46cfd81"
+    ],
+    "extensions/Stable-Diffusion-Webui-Civitai-Helper-RED-UPDATE/browser/supported_models.py": [
+      "cf9df9b7c7a94804e721a33a0d38c1bc793dcb483c12d6438115f5911bed4ebd",
+      "db19b5452f2c48be2c6493ff05f26fb038d42ca9d95bd2864f0446f2ae926a2b"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/LICENSE-TagComplete-Plus": [
+      null,
+      "9801bb68242aa079003dd9e975940e2d0e28bda61d15ded9819f93220f8bd998"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/javascript/tagAutocompletePlus.js": [
+      null,
+      "9608c6eb66e55d68ba5e09129c6d16136ea66829316ff8762cfdfbefe048af42"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/scripts/tag_autocomplete_plus.py": [
+      null,
+      "6af8a007c31543667daa6f39cf77c410ae92ddef153cb9764427ad74e34c29c2"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/chants/danbooru_csv_meta.json": [
+      null,
+      "88f62c307fa3645c1eefaf7eda1799fb44563843796ac5363e8aa7946b57a6fd"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/danbooru_csv_meta.json": [
+      null,
+      "ccd2d4b9230bac2924b81e657583128894bab1a63f173466945b6e59f4d274fd"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/danbooru_tags.csv": [
+      null,
+      "a48e1e63b81e8e4fc3091c660fd763e9d05e19beea3b98d1ee78d00ed10ac9d3"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/danbooru_tags_cooccurrence.csv": [
+      null,
+      "29bf95d3dd2f4b1038ac26b3fee371ebbe67d9b622b32d274c9486dbde56077a"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/danbooru_tags_cooccurrence.csv.gz": [
+      null,
+      "dc639efe93795679d5bcf75abc63f16c0c91ca7e8548658db4e4d248d1228f23"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/tag_files/danbooru_20260731.csv": [
+      null,
+      "e0f4f0de3fc1de34976ddadebe43b1e1c3e490bb2508ea339e0db83a234f2cfc"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/tag_files/danbooru_tags.csv": [
+      null,
+      "a48e1e63b81e8e4fc3091c660fd763e9d05e19beea3b98d1ee78d00ed10ac9d3"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/tag_files/danbooru_tags_cooccurrence.csv": [
+      null,
+      "29bf95d3dd2f4b1038ac26b3fee371ebbe67d9b622b32d274c9486dbde56077a"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/translation_files/danbooru-jp.csv": [
+      null,
+      "9e10a40ab70090d0427f1dc84fe8b4ed9cec75ee1ada44eca1b209476a46a9b3"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/translation_files/danbooru-machine-jp.csv": [
+      null,
+      "6d3b611342061c9c7852531dc4b59a7c6ab3f201ae7bb0650385e30fa0f673a5"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/translation_files/danbooru_ja_user.csv": [
+      null,
+      "120f200d952c1200227c724f5e146382c6720904d80969c209d29b4489dbc859"
+    ],
+    "extensions/TagComplete-Neo-Multi-CSV/tags/translation_files/danbooru_translations_jp_anima29.csv": [
+      null,
+      "120f200d952c1200227c724f5e146382c6720904d80969c209d29b4489dbc859"
+    ],
+    "extensions/aadetailer-neoforge/aaaaaa/ui.py": [
+      "895096df4ffc76f0d2c265e70f495a8d75a0e0ce17083d24cfd1f110a3a382b9",
+      "b897777a99e842dc92e0ba0c5a686a46fd0c46d281ee3c4e131e3f40dbbc0d2b"
+    ],
+    "extensions/aadetailer-neoforge/scripts/!adetailer.py": [
+      "beb38d11479c1428f885fcd74e5fa2170c48ca06eaf5d3cf76de0abaa13484c0",
+      "4d06f90ca1cf6d65a8ccd711f95d81c1cd25ea338caea70dc5209b7f480fa9e7"
+    ],
+    "extensions/anima-native-tools/scripts/anima_native.py": [
+      null,
+      "ac0b37ac74b09670014e85f4a5e24304de6874dce737be905e827e0849368105"
+    ],
+    "extensions/fine-film-grain/scripts/fine_film_grain.py": [
+      null,
+      "0a8ea37fc1016a8fce49cf9244b646f7fe87bb5c07a9861f424ff151447e5ad7"
+    ],
+    "extensions/forge-prompt-enhancer/forge_prompt_enhancer.py": [
+      null,
+      "a44cf8334c718e068ab33ba538b6224a09f2e81ca735bfe6ae6df9f95c27e6fe"
+    ],
+    "extensions/forge-prompt-enhancer/scripts/prompt_enhancer_ui.py": [
+      null,
+      "43b838156221924eb52a5187a8806fbed9d99fbedf33eb191ceb8d0db682bee2"
+    ],
+    "extensions/forge-prompt-enhancer/使い方.txt": [
+      null,
+      "28c0d92fd8480bc232a8287be1e801ee3183fd1eab521c60c04293c80067fd45"
+    ],
+    "extensions/forge-remote-e-connect/README.md": [
+      null,
+      "c14c9d8ea96831bd80233fd02ef96871a42b62b9fb8c5747e3de1398ef2c0f28"
+    ],
+    "extensions/forge-remote-e-connect/THIRD_PARTY_NOTICES.md": [
+      null,
+      "24bd07147db1d32497737b77a0826edb0a706345c1df0221ef91e91471efffc3"
+    ],
+    "extensions/forge-remote-e-connect/runtime/forge_remote_api.py": [
+      null,
+      "c2877a9182ef130c10d9389a4b02b4a78e9663194eab3738ef9fc66e5dccd749"
+    ],
+    "extensions/forge-remote-e-connect/runtime/forge_remote_gateway.py": [
+      null,
+      "8c0e2473386383fedda08f2b477dc59d468e94d9274c27e524b3f86c13483735"
+    ],
+    "extensions/forge-remote-e-connect/runtime/gateway_discovery.py": [
+      null,
+      "be1d1b140bde0c97f102feeb67aba828ef2b2dfd4ea1fc79a0674ac5305dedf8"
+    ],
+    "extensions/forge-remote-e-connect/runtime/gateway_http.py": [
+      null,
+      "6680b920f2f00a5e10b89da47509c18beb57174c144f6527ab50bb48e3190bda"
+    ],
+    "extensions/forge-remote-e-connect/runtime/gateway_state.py": [
+      null,
+      "40a3507e669a09ea16025aaf5171520e8de261f508dc68bb1672196a5d4832ce"
+    ],
+    "extensions/forge-remote-e-connect/runtime/pairing_card.py": [
+      null,
+      "32908066cc81c27005dbcbb058cb0c78f16fde4b42ff3d9d3c49aa2ebb64a606"
+    ],
+    "extensions/forge-remote-e-connect/runtime/qr/qrcodegen.py": [
+      null,
+      "b089855caf16185c61421ea4927c1b213cf9468940d71fa8ab11ef83662dcc84"
+    ],
+    "extensions/forge-remote-e-connect/scripts/remote_connect.py": [
+      null,
+      "143b90b10625936c3c1fc3fe5ac0acbbf82342db4eaefc0bb936cbc841e2f0cf"
+    ],
+    "extensions/forge-remote-e-connect/third-party/Apache-2.0.txt": [
+      null,
+      "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    ],
+    "extensions/forge-remote-e-connect/third-party/Gradle-8.7-LICENSE.txt": [
+      null,
+      "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703"
+    ],
+    "extensions/forge-remote-e-connect/third-party/Gradle-8.7-NOTICE.txt": [
+      null,
+      "c2de5fd9adc7ccc4e1382a0e1f38ec6e14f8ca6e28d3c20289fe80353b019aa1"
+    ],
+    "extensions/forge-remote-e-connect/third-party/android-release-dependencies.txt": [
+      null,
+      "1001cdcfee4ac13803e56d9f1874cb0ce4ea26e8b6da32e7a158a4fde71a1527"
+    ],
+    "extensions/forge-remote-e-connect/worker.py": [
+      null,
+      "e573c79d753ca221cad0d05f0583b9216b655069c739029e5cc53a9117401cd7"
+    ],
+    "extensions/forge-remote-job-control/scripts/forge_job_control.py": [
+      null,
+      "8dc1ac9e832f041c7afd5874fbba70579b1293a2f9ab82518a6dd6c6b33567e2"
+    ],
+    "extensions/forge-remote-private-connect/README.md": [
+      null,
+      "c14c9d8ea96831bd80233fd02ef96871a42b62b9fb8c5747e3de1398ef2c0f28"
+    ],
+    "extensions/forge-remote-private-connect/runtime/forge-mobile-gallery/scripts/forge_remote_api.py": [
+      null,
+      "5ba4d18fc00b632a8f82ba6745a4b2c5ad69b191ea1d2a1c2cf504ed284f5189"
+    ],
+    "extensions/forge-remote-private-connect/runtime/forge_remote_gateway.py": [
+      null,
+      "f2c2a2e4b14a3b6bb1b346d5c17311459bec9c6ae4ff35b6ed506368ea63a0da"
+    ],
+    "extensions/forge-remote-private-connect/runtime/gateway_discovery.py": [
+      null,
+      "da9772ce77dd8e9e7d21be90c98d32fe22d29533246a2d26bc990f3db137a901"
+    ],
+    "extensions/forge-remote-private-connect/runtime/gateway_http.py": [
+      null,
+      "4d752bb2b7d81a88f9edb585e3a6e9addeaec24694c52a6a75589d951b003f17"
+    ],
+    "extensions/forge-remote-private-connect/runtime/gateway_state.py": [
+      null,
+      "1789dfc62176ffbcc52a800f2fe5dfaa68912610e57b1e332680d9f773266ccd"
+    ],
+    "extensions/forge-remote-private-connect/runtime/pairing_card.py": [
+      null,
+      "ac3af2c13fc4110354a554b88bc198b637735578ce6c7b827434e2c25a0d14a2"
+    ],
+    "extensions/forge-remote-private-connect/runtime/qr/qrcodegen.py": [
+      null,
+      "b089855caf16185c61421ea4927c1b213cf9468940d71fa8ab11ef83662dcc84"
+    ],
+    "extensions/forge-remote-private-connect/scripts/remote_connect.py": [
+      null,
+      "143b90b10625936c3c1fc3fe5ac0acbbf82342db4eaefc0bb936cbc841e2f0cf"
+    ],
+    "extensions/forge-remote-private-connect/worker.py": [
+      null,
+      "e573c79d753ca221cad0d05f0583b9216b655069c739029e5cc53a9117401cd7"
+    ],
+    "extensions/forge-video-studio/LICENSE": [
+      null,
+      "f297a369c878e060916d38700ff1d40d2ab2046842483209ed357c870f81cfaa"
+    ],
+    "extensions/forge-video-studio/UPSTREAM.txt": [
+      null,
+      "417f2cb130dc4675659e8435fa94044952df095477dda357ff0e82a7cf6e9073"
+    ],
+    "extensions/forge-video-studio/forge_h3/__init__.py": [
+      null,
+      "41807539f85ce5f52eae5956716d64d1867858f58827004fc43544529721da6c"
+    ],
+    "extensions/forge-video-studio/forge_h3/contracts.py": [
+      null,
+      "db9bd14b20a39057c30fecb05c8b26688411a9b1a0bf86a4b89a9cd194eebfa6"
+    ],
+    "extensions/forge-video-studio/forge_h3/control.py": [
+      null,
+      "58b4bab822d33a6aa89b9bda6038daa1546d388820dcb64d5b57a3aea450e50f"
+    ],
+    "extensions/forge-video-studio/forge_h3/integration.py": [
+      null,
+      "d5f4eebf1f36f4e0b4ac02bbca9d456d67ecd2f60ba50efaa4154443f7a66f18"
+    ],
+    "extensions/forge-video-studio/forge_h3/keyframes.py": [
+      null,
+      "5094fe0fe616007d2ad15ee4a1c851f3eec70f14d0c92a9f76baa32def32314c"
+    ],
+    "extensions/forge-video-studio/forge_h3/media.py": [
+      null,
+      "ec545c22a7dcb6992a6d368ebfa413dffa4c839268ee86f0a42a9021c977a36a"
+    ],
+    "extensions/forge-video-studio/forge_h3/models.py": [
+      null,
+      "14c4012652235691f2e5c374c97c7097d77c1e57ea8221b7226070323ced42bb"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/__init__.py": [
+      null,
+      "5295c83609433fe8d5e54564812e9889bac6b33537683b9954964a50a5708b4d"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/audio_vae.py": [
+      null,
+      "544f598b98ec4925228c4e0d625f8c362057fc41a2b8e813c0ed4c6a519aff69"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/compat.py": [
+      null,
+      "dd137cf761855dd61df6af4806632d0cae4fd4a7e9d2daa392d8c565e9e61b1d"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/detect.py": [
+      null,
+      "0c621aea01d1583d8a8250ff369dce6b6a8163db471669327af5d7113ad4342c"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/dit.py": [
+      null,
+      "00a82c180f997ee1ada66e8e3588cc088c496469e3f5b87c046a40fbe9cf2a5f"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/engine.py": [
+      null,
+      "e9df26687f1a22d0bc9709676e3435bfb2737c4aa5fc965074cd60a073e02b58"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/filebacked.py": [
+      null,
+      "9a4484639d7828f40adbf2193a65d54740b447da344d47c699a9fd026570cff2"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/fun_control.py": [
+      null,
+      "82d80d769174821bd2953c535648422e6f8d8aba754f5ea1de8abe0a0983633c"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/gguf_vision.py": [
+      null,
+      "9debd54cac3b294a68a9c1535106d1c262cff0c274c7c6c0117fed5504dc8bc9"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/model_index.json": [
+      null,
+      "1cf2b6b4ddd86a44df3f1616ba53fc2e1f5266719ca410592ebc38afc1c14ada"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/scheduler/scheduler_config.json": [
+      null,
+      "a7e4b88aa7565445c2cd5701f1b6376749bd583515a2767bd8261779b1dc2bc1"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/text_encoder/config.json": [
+      null,
+      "82b1b95f08549609cc3b6bfc5e93b3bc91728ad6b7642a2e5bc1961be4df76a8"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/tokenizer/added_tokens.json": [
+      null,
+      "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/tokenizer/merges.txt": [
+      null,
+      "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/tokenizer/special_tokens_map.json": [
+      null,
+      "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/tokenizer/tokenizer_config.json": [
+      null,
+      "a371c5e8640f55b7b6a3a523eb66826adc6f37b1fbf95642648780075ad55715"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/tokenizer/vocab.json": [
+      null,
+      "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/transformer/config.json": [
+      null,
+      "397fa00424894d3d178b43e59eb1ab6b47bf963d033aff7137a49dfc99120193"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/huggingface/MiniMax-H3/vae/config.json": [
+      null,
+      "e1fea458dd586b99aa96e1dd56a10b9dfadc866a0012dc9d90b0ec302e6d2ac9"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/islands.py": [
+      null,
+      "1cd1eef57eb0ff94d7fe4a79c8118e59aa44bb87e600093be3c12a7d5fb3f482"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/kernels.py": [
+      null,
+      "3b4739e00aefe19b8666671fd85e1b741c4988ddf93d01cafb90e6ebc08f6205"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/layout.py": [
+      null,
+      "f0cd4e9bb0fa3429779481fb2c46c5587daa21640eeb0400d6a7f0088c9b5e42"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/lora.py": [
+      null,
+      "eaaf5dfa046ee6794285ff67b0e35ad2dc50d3616bd82627db777da28c25550a"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/model.py": [
+      null,
+      "7f26bc9ad07f54fce67536209cd5eb2d005b02be199f572412f3ee13018c72ad"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/patches.py": [
+      null,
+      "ac7c4cfba29311c82c0cc20e437fce32a59cb24f7ee13eb87e6a1213bb775017"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/presets.py": [
+      null,
+      "2ff38198372e32f7d26579833f54e47f7eadd65a94b26ae2f587c2add53bd72e"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/release.py": [
+      null,
+      "4f1c29b97347c5107591b4fabfbbed73fba8ecfc56ea55668d151dfb3d71032f"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/sparse.py": [
+      null,
+      "496c3194a1999e92edb99e2db536411e29fab7070a0a03838af0f9e3f932b8e8"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/streams.py": [
+      null,
+      "72eccf97666f056bd10beb56718fcab7b86280ff3449d821d5c4728bf36d46ac"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/taeh3.py": [
+      null,
+      "f7a08dbefbe2e20389a7ec7b46355307f0f623495652ebbd7b73f98d35b1cfdd"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/text_encoder.py": [
+      null,
+      "331e79ec9735c98b8043233be559bdb7115c30b66d416cd9242f1217795a3d6f"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/text_engine.py": [
+      null,
+      "e25b1b9e17ac907732ae061661465d26f25f6c0b8c7a63a70594b5c5e06f54c5"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/transformer.py": [
+      null,
+      "f55af0471cb6669e32bcc5e3be9f1eefff3a7a12d523806f67afeeb086b0d172"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/vae.py": [
+      null,
+      "17e883485ee052f97b7c45224cc1c48cdbd385b13192a14161bba0beaaa11b9a"
+    ],
+    "extensions/forge-video-studio/forge_h3/native/video_vae.py": [
+      null,
+      "8a9c571530897cfb1b1826b6ead7a41835da5bc2faf612182e85c350881e4570"
+    ],
+    "extensions/forge-video-studio/forge_h3/references.py": [
+      null,
+      "2d0e62b8a567281f4a8bf523b0456476afeaaa63485aa1381bfe10fbdf48ddd0"
+    ],
+    "extensions/forge-video-studio/forge_h3/ui.py": [
+      null,
+      "d563c47c068798ece54cd3a3e55d6daf91e720f9fe91ab62876b183363af7539"
+    ],
+    "extensions/forge-video-studio/forge_h3/ui_state.py": [
+      null,
+      "ed3add632bea42c9a634a6bd85cfdf81f946070f8de6dd0be288708e3b308e9e"
+    ],
+    "extensions/forge-video-studio/forge_h3/upscale.py": [
+      null,
+      "214fa7d812bed7c3a6a4808668cadca0fc540aaff57729dd13932507d3386c51"
+    ],
+    "extensions/forge-video-studio/scripts/forge_video_studio.py": [
+      null,
+      "d9c87629ac3bbca6ebe47c6126efeb6015b8d02bcd6f9c2ffd4f76d80bb26e37"
+    ],
+    "extensions/forge-video-studio/video_dimensions.py": [
+      null,
+      "78bf22ae0755a7266343ae226925b33538a0caf57d36558c9398addb1899ada4"
+    ],
+    "extensions/forge-video-studio/使い方.txt": [
+      null,
+      "44e77d5d1f23d68775a0a8ffb05ac527621aa2649d3a4ab4b5d27dbd46a66868"
+    ],
+    "extensions/model-keyword/custom-mappings.txt": [
+      null,
+      "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    ],
+    "extensions/model-keyword/scripts/model_keyword.py": [
+      "33a5959e6290a50f989669509e5d3dd09c9371ee2a2f57f1b9e5d622723232c3",
+      "84d7df871743b47e419477edbb4e26b269eb5c7b7907e4d9c964739efa0fbb00"
+    ],
+    "extensions/model-keyword/settings.txt": [
+      null,
+      "5dd81c32e73948b2ce2bf7f3d7318866e7f17f346aa4ae8736a81c9ae4d8f2ce"
+    ],
+    "extensions/sd-dynamic-prompts/javascript/dynamic_prompting_hints.js": [
+      "174f8398c57093c7fac5e9b4cb4baf6cb577b9d477c2430bd78a6b72ce7cd5d3",
+      "f2dc93c0b13943776ea38646462955b97b05d2c004cf7a2b6312a24fbf5a0973"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/1girl.txt": [
+      null,
+      "b4c79dc30f059296f2e32f71b8ee1d89b429c2bf143751983f723c5a08838d8c"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/angle.txt": [
+      null,
+      "82df1fb558a2842af954dd821c7dc0f2fff93d693d7a726e5133d9a4d3ab12d8"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/blue_archive.txt": [
+      null,
+      "3cd77911f75271b122dc065ecf9f9165ba39488ab8fec0cf3f478e83f63298d0"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/color.txt": [
+      null,
+      "90712f6c633f1201752486d90fa99399ff82ff71fcabd6a19e257e1033be20ef"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/color_background.txt": [
+      null,
+      "84982887eb45585240a869fdaf2025fa058028dfbd2f5bc02ccc6c5a2adab9d9"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/cosplay_edit.txt": [
+      null,
+      "db52485f89ceff18a00a8c62dcf51155a486e13f5f6d7e6d80a08c293a613f69"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/cosplay_tags.txt": [
+      null,
+      "b046af8e0c46e7375e7b80da6c494a8a092c64d6776f6609036bc1a2eb24ec27"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/cosplay_tags100.txt": [
+      null,
+      "1b4d8c53832fbc472aafd943a1e441089faabc627248155e76f4195df8fc1203"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/costume.txt": [
+      null,
+      "0363f876dd792e08438cb7a8d8df7dd625107786c2f7caf2a197807f39b1366c"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/custom_costume.txt": [
+      null,
+      "efd34e1e7e249ce2749611ffc725b7e5928acae22aa9984e33773eff687fbc2b"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/danbooru_female_character_tag.txt": [
+      null,
+      "b37112bcf2ba241cea670b21570e1b1f076a24c3d756167d7aa40e2fcc578b93"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/danbooru_female_character_tag_Top1000.txt": [
+      null,
+      "7dfbb2511bad5b53d0f6e2af279af27b0aeaa694cdfd861b9fc9899c6c7f7481"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/danbooru_female_character_tag_simple.txt": [
+      null,
+      "d4bc9eb48645e37e8a761a02c7939f33ffc9327499a5d27a7ef3988fa8557e6b"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/danbooru_female_character_tag_simple_Top1000.txt": [
+      null,
+      "ab6fe816dca213013d0d4ec5ad0432c04860b2efc0424f00f9e2eba8ed69cc75"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/expression.txt": [
+      null,
+      "7fc1173b1998a05bda4c9087fa0320cf1640ff5353906e6c668a56ab5bb73099"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/eye.txt": [
+      null,
+      "ba5ceb6315a54de28d811f3d954674295980aa50030c6f2a059885b3ea3d8528"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/favcharacter.txt": [
+      null,
+      "ac270a544ca2145dacaab829cda3a645b8bacb98e6b5a77343d8e2da0b861018"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/female_sorted_top_10000.txt": [
+      null,
+      "bbce1dc8fa3f6a2ce3e6244f4ecee4d16f036cfa6c67f22d2fcc0ba82d961764"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/fgo.txt": [
+      null,
+      "b81ad975f298faf64c2493b4cbdf8c0527cc5f67af401a6abad62293ad4496c3"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/illustrator_tag_combination.txt": [
+      null,
+      "e39bb55188281bb0c6bda4ef6cf3cf395aa1962372eaa339b57b13560be4abbe"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/indoors.txt": [
+      null,
+      "a1e99dc1bc524b0b07b66c2fe15e729c2f9e5f44461c7cdce0e9902150630db1"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/noob_1girl.txt": [
+      null,
+      "e21f02115479b4bfd5d0cf8320aa637de42a466300e58ba1005e54f7a39037fc"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/nsfw-sex-act.txt": [
+      null,
+      "54be30c63069793b2ae1ae8365f7a6a10dfb71965a5557316b6c02f1b4671e5b"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/nsfw-sex-act1.txt": [
+      null,
+      "14348840f56cafb377d17ce7a6458d9872a748dd8887e6e2315a7f3ed7ffa26c"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/nsfw-sex-position.txt": [
+      null,
+      "14d12e185bbb2a1e46d252b0c168650b1b0d991e394aed803b5cabb26dfbf0c4"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/outdoors.txt": [
+      null,
+      "28d9e1b79ea934b1fc460c24fb82ab6f5856ee3aacabdc7d38066acd8b127a38"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/pattern_background.txt": [
+      null,
+      "f8238fec4078957213a267eadd3ea770ff114433e0f7a7da76f8ee661cca7018"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/play.txt": [
+      null,
+      "201b235af75b24cf3fd6320beed4cda01be982a73b0a80fde35ab35859f679e4"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/pose.txt": [
+      null,
+      "d2a57ed7fb8ac48f464dbf3393ecb6946fece7ce65ba1f193d2c7f8b3e4400df"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/sexplace.txt": [
+      null,
+      "94dfcc183229ec39396a5a33d322c9c98f0da75afcee06f20078619c9ce8c383"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/swimsuit.txt": [
+      null,
+      "58bdf661bf04074ae4a2311dfb34f402fe66f3b2d1d642e9a8c68f558f4d9d9d"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/tipo_1girl.txt": [
+      null,
+      "49c049738b04b8af548439e50dd1d8091b641bd33d475c29e469d530d653a3b6"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/tipo_play.txt": [
+      null,
+      "6f021f3c9cf5c6b9a46e23a656f0010454eeba8d5a9988cf4c36f51fdc59e0de"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umafav.txt": [
+      null,
+      "9804897790129f5e5bb8a23b1f34ea69e4c35d897663d45a38920348d3814166"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume large.txt": [
+      null,
+      "95e3cedbabbd2802c0e6a1d08b414e313be15fb605cbcbe44a346487d3f34b82"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume small.txt": [
+      null,
+      "2946dfdea32ceb8bedd2f4a9573bb9c3c0b7062c9041e6fa14eb16860c06d7a2"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume.txt": [
+      null,
+      "53c8b25f10b60041cfea2731836be3fc9f8be9882aa16be6ac0a3b8582e29289"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume37lora.txt": [
+      null,
+      "a8232e77cf2a3122ef3e4922a8773edcd84cc3178e3e4369963fe03df3c6b810"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume_anima.txt": [
+      null,
+      "163688ed2e34046bab8044bd24b772fde30557c89bae22ca38133b775daa7448"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume_lora.txt": [
+      null,
+      "2776c1ce08b73198709cfae32be955fb2baaf0a1ea052bb6e8b27a99f79be4f6"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume_nolora.txt": [
+      null,
+      "99e27628e968706ad8822e5bdfb8aac7da81ad1c7aa631dbf423a4e3a20fc867"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume_racingcolor.txt": [
+      null,
+      "f1c0396cf7f553fc974b4cd653cc642b5c5627bd696f8d10ce8d4a9b0f2546e1"
+    ],
+    "extensions/sd-dynamic-prompts/wildcards/umamusume_racingcolor_anima.txt": [
+      null,
+      "6e47012ecbfac8e7bd4749f2cf5057230ee4a857b34fee29fcecd2f28e2794fa"
+    ],
+    "extensions/sd-forge-couple/presets.json": [
+      null,
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "extensions/sd-webui-er-sde-comfy/LICENSE": [
+      null,
+      "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    ],
+    "extensions/sd-webui-er-sde-comfy/README_ja.md": [
+      null,
+      "c2cea269c2b467ca9457d2efc1b6c885a64669644a85ca75f8164ea175296d57"
+    ],
+    "extensions/sd-webui-er-sde-comfy/UPSTREAM.json": [
+      null,
+      "9d1c8a6d35ed215deab2f16615b8bdbf35df9ac276273dda23b3b5b19c50618b"
+    ],
+    "extensions/sd-webui-er-sde-comfy/er_sde_comfy/__init__.py": [
+      null,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "extensions/sd-webui-er-sde-comfy/er_sde_comfy/core.py": [
+      null,
+      "9acc010aff389dff90bd7f97aa8375cb11f5c98ae409e550769538c9c811b135"
+    ],
+    "extensions/sd-webui-er-sde-comfy/er_sde_comfy/validation.py": [
+      null,
+      "856bce3b7917811692b9f727421a53ebed375f0d8811a2b6fec1a297483d7e27"
+    ],
+    "extensions/sd-webui-er-sde-comfy/scripts/er_sde_register.py": [
+      null,
+      "60254efc818154ef529d6d6956b7d2c10f9bfc41eddc7ab92f56a54f8b634561"
+    ],
+    "extensions/sd-webui-er-sde-comfy/tests/test_parity.py": [
+      null,
+      "a8ddd07bf978ec16d2ca8d337952f2703e5cd967674561b7da1177667c98a057"
+    ],
+    "extensions/sd-webui-er-sde-comfy/tests/upstream_reference.py": [
+      null,
+      "f15a6935b4d972b2500df26319cb4014362cf89d364698fca33cbf278ff34802"
+    ],
+    "extensions/sd-webui-ph3-image/.gitignore": [
+      null,
+      "a54e9deceb43a3ac5d974a93f94b0887b293e11ac65a9a2701902e6d14cebaed"
+    ],
+    "extensions/sd-webui-ph3-image/LICENSE": [
+      null,
+      "5132c7f0475b02c8107a2e0f0363e70423c62d2664ab927e76193226e5e05905"
+    ],
+    "extensions/sd-webui-ph3-image/LICENSE-GPL-3.0": [
+      null,
+      "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    ],
+    "extensions/sd-webui-ph3-image/NOTICE": [
+      null,
+      "0878534a63a0c42652aa5a13dd590b1682bc9359d727144c1268b933579afeb5"
+    ],
+    "extensions/sd-webui-ph3-image/README_ja.md": [
+      null,
+      "3b825a81403a9de70ec3bf4e2595cc84ddee7b8bf162aa05646fe77740ef5e55"
+    ],
+    "extensions/sd-webui-ph3-image/SHA256SUMS.json": [
+      null,
+      "2a47f5eafce2aefc6ddba3c309f3cd239e629900bbaa947a391d3de479443180"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/LICENSE": [
+      null,
+      "f297a369c878e060916d38700ff1d40d2ab2046842483209ed357c870f81cfaa"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/__init__.py": [
+      null,
+      "41807539f85ce5f52eae5956716d64d1867858f58827004fc43544529721da6c"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/contracts.py": [
+      null,
+      "db9bd14b20a39057c30fecb05c8b26688411a9b1a0bf86a4b89a9cd194eebfa6"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/control.py": [
+      null,
+      "58b4bab822d33a6aa89b9bda6038daa1546d388820dcb64d5b57a3aea450e50f"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/integration.py": [
+      null,
+      "79772d9cf7596f236210bccb9df38f3b831385bd8ed599e75f5ed187547b685d"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/keyframes.py": [
+      null,
+      "a64cce292ba908a00fbe4f4a2e1b5435f4d1389cee5d4ab02e4c857a0a2b94ae"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/media.py": [
+      null,
+      "0038f4b7bf99db22ffa6dda65760bed43f712eecc8874da80e1710541cff70b4"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/models.py": [
+      null,
+      "14c4012652235691f2e5c374c97c7097d77c1e57ea8221b7226070323ced42bb"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/__init__.py": [
+      null,
+      "5295c83609433fe8d5e54564812e9889bac6b33537683b9954964a50a5708b4d"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/audio_vae.py": [
+      null,
+      "544f598b98ec4925228c4e0d625f8c362057fc41a2b8e813c0ed4c6a519aff69"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/compat.py": [
+      null,
+      "dd137cf761855dd61df6af4806632d0cae4fd4a7e9d2daa392d8c565e9e61b1d"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/detect.py": [
+      null,
+      "0c621aea01d1583d8a8250ff369dce6b6a8163db471669327af5d7113ad4342c"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/dit.py": [
+      null,
+      "7847b04b2e067d2afab4febeadd428695c893bb3ee6cdee408e80989864c4887"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/engine.py": [
+      null,
+      "e9df26687f1a22d0bc9709676e3435bfb2737c4aa5fc965074cd60a073e02b58"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/filebacked.py": [
+      null,
+      "6533fb717a50a613fa7b62162a133d110df4f8c01401dc4777e87330036c89a7"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/fun_control.py": [
+      null,
+      "82d80d769174821bd2953c535648422e6f8d8aba754f5ea1de8abe0a0983633c"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/gguf_vision.py": [
+      null,
+      "0949659f4ef3663947bc0facd200edd96c3b97aea6010096c4fb49cb811e4716"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/model_index.json": [
+      null,
+      "1cf2b6b4ddd86a44df3f1616ba53fc2e1f5266719ca410592ebc38afc1c14ada"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/scheduler/scheduler_config.json": [
+      null,
+      "a7e4b88aa7565445c2cd5701f1b6376749bd583515a2767bd8261779b1dc2bc1"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/text_encoder/config.json": [
+      null,
+      "82b1b95f08549609cc3b6bfc5e93b3bc91728ad6b7642a2e5bc1961be4df76a8"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/tokenizer/added_tokens.json": [
+      null,
+      "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/tokenizer/merges.txt": [
+      null,
+      "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/tokenizer/special_tokens_map.json": [
+      null,
+      "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/tokenizer/tokenizer_config.json": [
+      null,
+      "a371c5e8640f55b7b6a3a523eb66826adc6f37b1fbf95642648780075ad55715"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/tokenizer/vocab.json": [
+      null,
+      "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/transformer/config.json": [
+      null,
+      "397fa00424894d3d178b43e59eb1ab6b47bf963d033aff7137a49dfc99120193"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/huggingface/MiniMax-H3/vae/config.json": [
+      null,
+      "e1fea458dd586b99aa96e1dd56a10b9dfadc866a0012dc9d90b0ec302e6d2ac9"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/islands.py": [
+      null,
+      "1cd1eef57eb0ff94d7fe4a79c8118e59aa44bb87e600093be3c12a7d5fb3f482"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/kernels.py": [
+      null,
+      "3b4739e00aefe19b8666671fd85e1b741c4988ddf93d01cafb90e6ebc08f6205"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/layout.py": [
+      null,
+      "f0cd4e9bb0fa3429779481fb2c46c5587daa21640eeb0400d6a7f0088c9b5e42"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/lora.py": [
+      null,
+      "eaaf5dfa046ee6794285ff67b0e35ad2dc50d3616bd82627db777da28c25550a"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/model.py": [
+      null,
+      "7f26bc9ad07f54fce67536209cd5eb2d005b02be199f572412f3ee13018c72ad"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/patches.py": [
+      null,
+      "0a46f17e0af62e54028cd009049ccfbb43656e29ce006cd5037cae4e9e0ede58"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/presets.py": [
+      null,
+      "2ff38198372e32f7d26579833f54e47f7eadd65a94b26ae2f587c2add53bd72e"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/release.py": [
+      null,
+      "fb01307e99a326d9e4fc98b7712f69ef702b0b71c77108b6269a2eb436637732"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/sparse.py": [
+      null,
+      "496c3194a1999e92edb99e2db536411e29fab7070a0a03838af0f9e3f932b8e8"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/streams.py": [
+      null,
+      "72eccf97666f056bd10beb56718fcab7b86280ff3449d821d5c4728bf36d46ac"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/taeh3.py": [
+      null,
+      "f7a08dbefbe2e20389a7ec7b46355307f0f623495652ebbd7b73f98d35b1cfdd"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/text_encoder.py": [
+      null,
+      "331e79ec9735c98b8043233be559bdb7115c30b66d416cd9242f1217795a3d6f"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/text_engine.py": [
+      null,
+      "750724c87b2a2b75f39d7a5f20564ed975e11e915333b0e44705e761b6e116c5"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/transformer.py": [
+      null,
+      "f55af0471cb6669e32bcc5e3be9f1eefff3a7a12d523806f67afeeb086b0d172"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/vae.py": [
+      null,
+      "17e883485ee052f97b7c45224cc1c48cdbd385b13192a14161bba0beaaa11b9a"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/native/video_vae.py": [
+      null,
+      "8a9c571530897cfb1b1826b6ead7a41835da5bc2faf612182e85c350881e4570"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/references.py": [
+      null,
+      "2d0e62b8a567281f4a8bf523b0456476afeaaa63485aa1381bfe10fbdf48ddd0"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/ui.py": [
+      null,
+      "0982659388669c6ba6653fea8ce2a67b2c0f9775705cb01ff2231d0b55a5e600"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/ui_state.py": [
+      null,
+      "ed3add632bea42c9a634a6bd85cfdf81f946070f8de6dd0be288708e3b308e9e"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/forge_h3/upscale.py": [
+      null,
+      "214fa7d812bed7c3a6a4808668cadca0fc540aaff57729dd13932507d3386c51"
+    ],
+    "extensions/sd-webui-ph3-image/_vendor/h3/manifest.json": [
+      null,
+      "a812247a79483852905e47b940a6cbd82aa2171ae3121a8d3fbac9f254394905"
+    ],
+    "extensions/sd-webui-ph3-image/docs/IMAGE_EDIT.md": [
+      null,
+      "d814ed7947efbe6aad7cfd6512dbc94bf6c1a915a048a98686c174504bcbee3d"
+    ],
+    "extensions/sd-webui-ph3-image/docs/IMPLEMENTATION.md": [
+      null,
+      "8f78ac22ea5573b9616dc7a22af7c65ff84a02c91e48e34349672e75bf79553a"
+    ],
+    "extensions/sd-webui-ph3-image/docs/VALIDATION.md": [
+      null,
+      "16eac7b55e44e5797719fd31b207c2278a57af0b0067ad5e4c0d0bc1c72d2193"
+    ],
+    "extensions/sd-webui-ph3-image/docs/VALIDATION_WINDOWS.md": [
+      null,
+      "234dd9da4661180eb124d5f563a32cf044979bd9aedab1edff9ec34b19af84f9"
+    ],
+    "extensions/sd-webui-ph3-image/docs/test-environment.json": [
+      null,
+      "d88c2f8587189565fd1a172715181274b0baa5489a248be90da21a5d03d96d46"
+    ],
+    "extensions/sd-webui-ph3-image/docs/test-results.txt": [
+      null,
+      "37eba87b153d58a0c478fc4141fa14b35c5b3ba229152ec7454984636c55dd61"
+    ],
+    "extensions/sd-webui-ph3-image/docs/test-results.xml": [
+      null,
+      "0b46f873a329e3b187995b0cdc457d1681cffa68cc15a924d0b5033d3f15da81"
+    ],
+    "extensions/sd-webui-ph3-image/download_models.bat": [
+      null,
+      "68552149ee71d731d84a2e81a4cbac8172d9a6d156541a4813811daad2a34a81"
+    ],
+    "extensions/sd-webui-ph3-image/install.py": [
+      null,
+      "4c1ada90b9ae7f4d71f026482276bc7b21174d95d7d897fed9a4b1a2753afeac"
+    ],
+    "extensions/sd-webui-ph3-image/javascript/ph3_progress.js": [
+      null,
+      "61464815536391531a064c2432d85080e018e7980312cffd0a5314ff44ff0b9b"
+    ],
+    "extensions/sd-webui-ph3-image/metadata.ini": [
+      null,
+      "4a5b72a2f208f7876283e544dff06acc55160e75acfbb68f2b3d22f66a9b9f26"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/__init__.py": [
+      null,
+      "59727f2aca3998f13ddffbf47d32f71e0ca07c4adda8991df2c851543bb39f7f"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/components.py": [
+      null,
+      "44d1096f74579573760966fdc623b1a66211c9ec410e3ac1821c18642fd52bde"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/components.pyi": [
+      null,
+      "15f446b530fd7b683bfdf57719c527414d24af55848de508c2278348a6ebae24"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/contracts.py": [
+      null,
+      "924f3f8ae7b24febef7d63a5b62277e2d56aa8d0a53b775b6566a00b304bb660"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/diagnostics.py": [
+      null,
+      "95ceb864dba6368c3584a46d7e1627b5c7b76a11249da6ac7b4a3653c7863f11"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/editing.py": [
+      null,
+      "1ca30d3d37475ffb4e3bcfdd9319ef43954b6c9f2d2cac8a0088669b20013f00"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/engine.py": [
+      null,
+      "c4ed22c48fefa85dfeef966c221e0d370cb5adedb8bc83457ba4801373d1ca6d"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/headers.py": [
+      null,
+      "8362c28febbd4fee138098b4de32a41da54f52b1193bfc8746f2dc8b130b2e78"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/loading.py": [
+      null,
+      "4488fb041259205d40639e7aabff167b2ec59e056aa00dbf5b34c4d3c6ad86ec"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/local_prompt.py": [
+      null,
+      "8da15ca87c398286261a17298fb15990f264bf00b15838a81bfae0817fbd9d8d"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/models.py": [
+      null,
+      "1146b0a3a224a40e29ab1ca19bd1664a96975ea658327e6cccd2f7e15f16d057"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/output.py": [
+      null,
+      "fc2e30be3d8bd9e513adb1b455c7b29b5c1cac2bb6894a8f09249b8c150514c1"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/provenance.py": [
+      null,
+      "230b986e06f655e304ce37e392db8d81ac714a8fbb405824210e4c1dbbe23727"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/sampling.py": [
+      null,
+      "bd3ff8662d0c97c7a5547496ea8f80c78246f1ef84ec2498e96607c20d29b97b"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/settings.py": [
+      null,
+      "442c8f83ab16ac4b99d572abec03c42bc552341634cb473b6c76e369c58c1731"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/tokenizer.py": [
+      null,
+      "6bc9628df41703c565d4cf8f33b59cb5b0d7167281577693dd1fa6c84d366c92"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/translation.py": [
+      null,
+      "24cab2a63574e299cbf2ad213f343f54307e1b3e2a89503e4138b2b5821c7422"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/ui.py": [
+      null,
+      "95febd02714be8d69ad4051a7c4fe05047f722b34680049532413269dd6e2eff"
+    ],
+    "extensions/sd-webui-ph3-image/ph3_native/upsampler.py": [
+      null,
+      "c729843b42b38bed6150409c85cc4b2cd2203bfed3daee5ab9da2856654c6388"
+    ],
+    "extensions/sd-webui-ph3-image/scripts/ph3_image.py": [
+      null,
+      "8434e5eaf712447151601f1f75790f91038b5ed4d6db0aa632bbee6c92a0196b"
+    ],
+    "extensions/sd-webui-ph3-image/setup_native.bat": [
+      null,
+      "2c0f45b60498949df4808c954bde432587f66241a1940b5b2c66674a4c9f8132"
+    ],
+    "extensions/sd-webui-ph3-image/style.css": [
+      null,
+      "26b1128626fabd3ab6be12b5585e3e4177a3377d88aafcecb856fedc0e1cb48f"
+    ],
+    "extensions/sd-webui-ph3-image/tests/conftest.py": [
+      null,
+      "50bbee6ab808b5a912d70a6fc4ef518e29b4309c24ad3801823664f3a738c293"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_contracts_headers.py": [
+      null,
+      "76fa0e438cc8bc0b6c5ae9ef7accad806063beb2993e240f869e2b94c2c2d93a"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_detail_controls.py": [
+      null,
+      "922d55ad7386f77b9c2dd4d8c843e18c8f3e1b87c5e7a2408d3f501135d7b192"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_editing.py": [
+      null,
+      "2772a4cc29989a941f435c0022bdccffcf35086c286ccd59c1666d3ae610e8e7"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_engine_output.py": [
+      null,
+      "af2db65a647ed85650246ac7d3ff480e20da93046315b7a45c7d3a3203485bfa"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_loading_setup.py": [
+      null,
+      "6c8094c1e0357d6a318726407f382ce59d3ed1de05537850eedb567a025e30c6"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_local_prompt.py": [
+      null,
+      "989a1abf8c10bcb821c03d197f72374771ecfe72fdd22ee54b1446ee663036c7"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_models_sampling.py": [
+      null,
+      "e0d7a30da641f45867d1ee530a2f56511103d25709a2cda6d877a7bb88e5b8cb"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_official_prompt.py": [
+      null,
+      "b2a956e3ac08f66ef9ef434e092190ecc71dbe77d4b778925c9a9d55ae1816ae"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_tokenizer.py": [
+      null,
+      "675b6c2956d88202b7cced4edbe417a3cb166d0e0df7be33fa9f0c9343fd4134"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_translation.py": [
+      null,
+      "e708d320ae591e80430e94854cacb6aad15e067151c7b268df8d066581db6dfd"
+    ],
+    "extensions/sd-webui-ph3-image/tests/test_ui_provenance.py": [
+      null,
+      "d851fa84bc46a2535509b756635785037034d0bc233ee1d9321cf05cc6b9446e"
+    ],
+    "extensions/sd-webui-ph3-image/tokenizer/setup_receipt.json": [
+      null,
+      "8bc46d2ccc92c4de5f1c043a643b3d872da604e2361d3fa842a698b0944ecb43"
+    ],
+    "extensions/sd-webui-ph3-image/tokenizer/tokenizer.json": [
+      null,
+      "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    ],
+    "extensions/sd-webui-ph3-image/tokenizer/tokenizer_config.json": [
+      null,
+      "7ce86d685d3fb775073b9b1c0f576dd89b7943194c771dd2573cc10e5cae4a48"
+    ],
+    "extensions/sd-webui-ph3-image/tools/download_models.py": [
+      null,
+      "67ef31fa55832ae158377886b571ebe496b53b67c440aea56d7fcab2edbc5c3d"
+    ],
+    "extensions/sd-webui-ph3-image/tools/setup_native.py": [
+      null,
+      "d3dd0d5e6e43433f452a3a24093f52e258861a64f7ee00f07bc5a4cac70f70d3"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/javascript/main.entry.js": [
+      "850c88ab634e0f572a84644618a2d302710301d643e04c6a97775d096228296f",
+      "a3f5f5928f95e59b34e0958a9238751761e09fe9aed1b2cf88c1becaa1a4ed66"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/javascript/main.entry.js.map": [
+      "b96bc1434827d49523ace3f0ed801af0c2b3661730b36fd16fb899eeb4fbac33",
+      "e2bdf0af6c8a3403375b28cd9aa43303a0b10f3ee55f323aad32b6c0580da027"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/scripts/on_app_started.py": [
+      "be040586965e084ad086947360d15d9bae8ff6f7e3186a041b567e9f2401aea9",
+      "95b6336016eed402c3ee39d06b0e9bbbfc2d8c62e8cd0e21127297f93bbb6e35"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/scripts/physton_prompt/get_extra_networks.py": [
+      "9e85f9a74e80d738f657b7110d83202377974e26af8351db150ea7f0f0eb6c1b",
+      "afedc786e16354a071ff06ec12333dbc5f7b831947364d972d4426ca387a1790"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/package-lock.json": [
+      null,
+      "390feb07d022719098570801d7f19eb941d855420affeb9354012079cf9a33ad"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/App.vue": [
+      "1b7547eeba4206eff1043f93ded86a6bdd1b0914e879714de295a0a9f095e016",
+      "76d02c30dc59bf102092d73b1e857ee728a48e90a004a6b6ca7663be0cc25f97"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/components/extraNetworksPopup.vue": [
+      "4ba54c30ec7552be968263d0707428edea96e70fdd07786059a872b238bae98e",
+      "6e23b62786b1193e88a21f445aa144ec41fac3a20868a8662cdc6b2b92aa9c6e"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/components/iconSvg.vue": [
+      "5d3a0e22d9e64a02dc93a4dff68e7e5fd5f8b4cbf2bbd9fcfecaad5ce3d19a3b",
+      "07e4be8aa9f23de9caf26b966acb5b9a1ab4b630ffeacf6539fc6ef95491c5a2"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/components/phystonPrompt.vue": [
+      "8815142af7f95589a800d2986f815c7f91f7a62693e80b44b61f3102b9407bb8",
+      "aa9f1a0ac88ac89af81e1a32d4faad0511ce110061fefd501638239664f6256f"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/main.js": [
+      "f294f47670b681da9db9cad1cd3a174118e9c01f58e305b721362de6cbcbde5f",
+      "6892c7b05184fffef6ab6e047d4ce32cf96145edfc56b957610b2a021ec15aac"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/groupTagsMixin.js": [
+      "7481563b1faf2be3512b878d81410bea7637394c3b7f2fe5f10810fdde3e921e",
+      "9f02036d1803140513c15571afb3ae83a57f40d1d3faba776db7396de70f4b23"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/headerMixin.js": [
+      "8db997f41e514ce718cfb87c79ea48d81e78c5d11bb639493956afa09b9c07c3",
+      "16fc7a6604fe2dd2b3eebd99360d6b34d4f9c34c1b76856937e15958ebfd3f26"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/src/src/mixins/phystonPrompt/tagMixin.js": [
+      "0e1475fc2831f53177a914f4832702c4056afae47f1964dd1abf387e27a04229",
+      "2d02bd2ff8d121683c4032e9e3bba7becf4328afc672bb3cd5d2aacd91228423"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/autoRemoveLastComma.json": [
+      null,
+      "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/autoRemoveSpace.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.MyStyle-shuai.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.Webui.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.hide-tag-local.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.left-input.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.line-breaks-new-line.json": [
+      null,
+      "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.minimalist.json": [
+      null,
+      "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.setting-btns-top.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.tag-btns-right.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.tag-group-tweak.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extensionSelect.tag-weight-character.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extraNetworksHeight.json": [
+      null,
+      "a76c84eb73a7eedc5a5b8889f914f1facd2ab014a8b7ebd72dc8c121cc654b60"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/extraNetworksWidth.json": [
+      null,
+      "12b8c0944c94778c6c9884cafe1f8a143f12c6daf2f4e4a19a9dc1e97df882c3"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/groupTagsActive-txt2img_neg_prompt.json": [
+      null,
+      "6afc697d9c87c09851d9eeec1f80ad938acd664c4c53e0e1c0b054b2d4bb7e3b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/groupTagsActive-txt2img_prompt.json": [
+      null,
+      "193f083ef73fbc5464af8bc97d4a0dfcc3cccc1109ed2f741c3bcf3d7b2764e5"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/groupTagsColor.json": [
+      null,
+      "619c046f508016842863a0290c3089839dfdc645a0b6942d9789454abaebab17"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/languageCode.json": [
+      null,
+      "ec591491549e0b0203f066f7a46170271ef3f43289604ada955ec73b09e6c33d"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/txt2ImgHideGroupTags.json": [
+      null,
+      "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/txt2ImgHidePanel.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/txt2ImgNegHideGroupTags.json": [
+      null,
+      "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/storage/txt2ImgNegHidePanel.json": [
+      null,
+      "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    ],
+    "extensions/sd-webui-prompt-all-in-one-neo/style.css": [
+      "e8098f502a25be5503a95263399e5215d399417edb750e31d9be56a4800e761f",
+      "527716b30b60a9b8147cc68fae4c97667f708c44e86d00a6fccb945405679345"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/README_PLUS_PORT.txt": [
+      null,
+      "0b790f50fcc1f8eab3b3ddc8edf87f2686d8a974cc402c44d432e494c7f91a5c"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/javascript/ext_modelKeyword.js": [
+      "ae37d2113c2bb1832006946690b3f7436cc2c616c69f2ddf02ca7fd21e6ce7bf",
+      "b6b7f095a3e408fe83bd6f872a5c14f0c574c979cbbc4246cd57cd60ed9f9019"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/javascript/tac_plus.js": [
+      null,
+      "4a5ef84f101adc07de975b545226a806067b88f3156eb4b0a081cc61b668251d"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/javascript/tagAutocomplete.js": [
+      "6f5e81deaed3f5fbe8a6ae90be9b252aabd4e0d859c861bed7eb3ef64589d951",
+      "b1941f4db22dfa960be11d680268197dbfae092e65af3a9058b0f6c51a7cbe3f"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/plus_data/LICENSE.Autocomplete-Plus": [
+      null,
+      "7971c7d955c6cee1ea75ae80a95c70cb26e189f84b5acd59755e91d7daf71084"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/plus_data/SOURCE.json": [
+      null,
+      "3da81d96414e8d1adb333d2b1f4625d25d8183360c5e5cc61db41641a915f2cd"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/plus_data/related.sqlite3": [
+      null,
+      "b6487bfe11813f112244b3217632e77210e30c23c458daf6376e6c61a3458326"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/scripts/tac_plus.py": [
+      null,
+      "1f0ad02a6ed62c83074594659f4fc6bbd469214efea6a8be4170572810d77a1f"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru-jp.csv": [
+      null,
+      "fcaedfcb02c33d5f11f523b278a3330c8874d7e634bc58e949a412fd3b429827"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru-klein100k-jp.csv": [
+      null,
+      "aa86227f2f503016d169b4ada58cca0f38fae392fd79d013586fbb4f7a109217"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru-klein10k-jp.csv": [
+      null,
+      "7c8b981f2ff94e2c57d53170886b2e355013c066e67f04528e56f6d0bdeb8fdb"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru-machine-jp.csv": [
+      null,
+      "d84243988c720ff8bfb8689318f1559efbe16ec176c021c4eb96137ae3f323ed"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_20250919.csv": [
+      null,
+      "86b9816be8ab33f4c3c5fba74f7e98a4f6325d863e5a4774ca97009743d3afb9"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_20260731.csv": [
+      null,
+      "e0f4f0de3fc1de34976ddadebe43b1e1c3e490bb2508ea339e0db83a234f2cfc"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_241016.csv": [
+      null,
+      "47edc580390f285d4722f9c4ca5635bf35508d1def22fe79fbdfcfa4f6d6651b"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_lightweight.csv": [
+      null,
+      "c374961a2d0b908cee5a769ec90241e9256df2c679897924dc87ccfa0c1f8871"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_lite.csv": [
+      null,
+      "0db36ff72c972887e6b296604354aea0d27148196b30b667d2615b829df2088a"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_translations_jp.csv": [
+      null,
+      "459bb75574c058f14d1239f9aa9a3f1e2d64fe01fed44015559f06b9817987f4"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_translations_jp_anima29.csv": [
+      null,
+      "120f200d952c1200227c724f5e146382c6720904d80969c209d29b4489dbc859"
+    ],
+    "extensions/sd-webui-tagcomplete-neo/tags/danbooru_updated.csv": [
+      null,
+      "0dbfa57b94864d48b8e8bbc7faac3db910b335dc0d44124436aa5bd480c15bad"
+    ],
+    "extensions/z-tipo-extension/models/PUT GGUF MODEL HERE": [
+      null,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  },
+  "portable": {
+    "extensions/forge-video-studio/scripts/forge_video_studio.py": {
+      "input": "1b97732f3203b1614415a3759bd7616a1d5d65f272937c06bd13c6f6d5d8504d",
+      "distributed": "d9c87629ac3bbca6ebe47c6126efeb6015b8d02bcd6f9c2ffd4f76d80bb26e37"
+    },
+    "extensions/forge-video-studio/使い方.txt": {
+      "input": "054765a003b74c51b0e6fef771faea288b38482ea6484c1e00a7c01855ac65ab",
+      "distributed": "44e77d5d1f23d68775a0a8ffb05ac527621aa2649d3a4ab4b5d27dbd46a66868"
+    },
+    "extensions/sd-webui-ph3-image/docs/VALIDATION_WINDOWS.md": {
+      "input": "c44f054b32e28aa82a0dc15c11e84b5d1f44a2865556dd54fcf82918f17fc8b5",
+      "distributed": "234dd9da4661180eb124d5f563a32cf044979bd9aedab1edff9ec34b19af84f9"
+    },
+    "extensions/sd-webui-tagcomplete-neo/README_PLUS_PORT.txt": {
+      "input": "3ca32fed71a24b90175b2a93f3d2463cb9256d2caaeae0514d5352a40a040558",
+      "distributed": "0b790f50fcc1f8eab3b3ddc8edf87f2686d8a974cc402c44d432e494c7f91a5c"
+    },
+    "extensions/sd-webui-tagcomplete-neo/plus_data/SOURCE.json": {
+      "input": "44a435f498a5c9da6e8660c75d8d007773bb6ce0fd66b5709910ffa5bf4f48a4",
+      "distributed": "3da81d96414e8d1adb333d2b1f4625d25d8183360c5e5cc61db41641a915f2cd"
+    }
+  }
+}

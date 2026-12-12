@@ -53,11 +53,27 @@ Review the total size, then click **選んだ分類をダウンロード** (Down
 | The browser did not open | Copy the address shown after `Running on local URL` into your browser. Check the console or the latest file in `logs` for errors. |
 | GPU detection or the compute test failed | Setup stops without switching to CPU. Check the GPU driver. During initial setup, rerun the batch file. After installation, use option `4` in the updater to detect the GPU again. |
 | You want to use the CPU | Open Command Prompt in the folder containing the batch file and run `Install-ForgeNEO.bat --cpu`. This choice persists across launches. CPU generation can be slow. |
-| You want to update Forge or extensions | Close Forge and open `ForgeNEO-Update.exe`. Enter `1` for Forge, `2` for extensions, `3` to sync standard models or `5` to undo the last software update. |
+| You want to update Forge or extensions | Close Forge and open `ForgeNEO-Update.exe`. Both `1` and `2` apply the complete stable distribution. Use `3` to sync standard models or `5` to undo the last software update. |
 | You already have an older release | Close Forge and its tools. Place the latest batch file **next to** the existing `ForgeNEO-Anima` folder and run it. Your settings and selected checkpoint are preserved. To change drives, install again in the new location. |
 
 ## What setup includes
 
 Setup installs [Anima Base v1.0, the text encoder and VAE](https://huggingface.co/circlestone-labs/Anima), Japanese and English interface labels, prompt dictionaries and wildcards, generation presets, face and hand detection tools, and image upscalers. It includes 30 external extensions, some disabled by default. Supply your own prompt style CSV and any individual LoRAs referenced by wildcards. [View the file and extension list](inventory.json)
 
-Anima Base image generation has been tested on an RTX 4070 Ti SUPER and in manually selected CPU mode. AMD ROCm and Intel XPU detection are available. Image generation on those GPUs is unverified. Refer to each project's and model's distribution page for its terms of use.
+Each distribution pins Forge Neo, the bundled extensions and the local modifications together. Our changes to Forge Neo and its extensions improve readiness after launch and responsiveness in the Gradio-based UI, including prompt editing, All-in-One tag updates, Tag Autocomplete dictionary loading and the LoRA list.
+
+## GPU selection and testing
+
+The same BAT detects devices and tests computation on the selected GPU. Updates prefer a working saved backend. CPU mode requires explicit selection.
+
+- **NVIDIA** on Windows x64. Use a driver compatible with CUDA 13.0. Anima Base generation was tested on an RTX 4070 Ti SUPER with driver 621.40. The CUDA 12.6 compatibility path remains untested on hardware.
+- **AMD** on Windows 11 25H2 or later, x64. The revised ROCm detection and installation path targets the [listed Radeon candidates](BASELINE.md). Adrenalin 26.8.1 is the reference driver. **GPU computation, Forge startup and Anima generation remain unverified on AMD hardware.**
+- Intel XPU and explicit CPU mode remain available. Generation on those paths has not been tested for this release.
+
+## After an update
+
+Close Forge and its tools before running the latest BAT next to the existing folder. Setup preserves models, LoRAs, outputs, history, favorites, settings, custom dictionaries and added extensions. After restarting, reload any existing browser tab with **Ctrl+R**. If the old UI persists, try **Ctrl+F5**.
+
+Rerun the same BAT after an interruption. If a conflict prevents the update, check `logs` and save your edits separately before retrying. To undo a completed update, close Forge and select `5` in `ForgeNEO-Update.exe`. Keep the `backups` directory for this purpose. [Changes](CHANGELOG.md) · [Build and verification notes](BASELINE.md)
+
+Check the terms of each project and model before use.
