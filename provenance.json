@@ -27,7 +27,7 @@
     "javascript/imageMaskFix.js": "5271634a022651b8e2becf39da588d5c50e220f6060e51c26063834adf3fee3a",
     "javascript/imageviewer.js": "df639800428d6b78fbee45309b936421b0c72c354fb525647cd2ee2e64d66653",
     "javascript/imageviewerGamepad.js": "55262c29211dac3be7d9880ec9bf3518465f9c07882a30f44f29368aa2b1b469",
-    "javascript/inputAccordion.js": "e5bacf5b22813a4059fda0b7c95f1e8f8a94e303019125a723ae67ce04f9e16a",
+    "javascript/inputAccordion.js": "1d4b26248c077adf573b16757ce464068d4eb4b40e0e9487f96bfa439413c976",
     "javascript/keepAlive.js": "03c3fe39bc74a0c0a170eb393f0c2cde4e81e88d6972391ac24c8ca423b008e2",
     "javascript/localStorage.js": "64224105cf6042955e2d32b77de8a8ec3cad7abfebc09047e91e76d523fe295c",
     "javascript/localization.js": "8e55d63451a1aa4a0e6637a76a5491dc379d6d9936084f7a7417aa6729546ea7",
@@ -45,12 +45,12 @@
     "modules/web/css/sourcesanspro.css": "3e5b418b4a266a6090e1198183d8e7639f7563294fbebfb7b636ba025c9e15c5",
     "modules_forge/forge_canvas/canvas.css": "bf42d087a8f99f1fe8eede6cf422730e2f28b644e320f58dde3ccdd93bb79dc0",
     "modules_forge/forge_canvas/canvas.js": "52015ba9876784ee5e74bbd87cf183f70e949ac298792093cdb0186824402716",
-    "script.js": "1262379909720d688a80f66d787180fa333915fec283c201236ec239ce47cc08",
+    "script.js": "3a30b45a6fd8990fda7d44a5eef784e8ef64a68a0bcb5f6dcd8afb76e81f17a0",
     "style.css": "85490c137730443a49ea9783f18e717b350b9332fecd1526334209c9c885a409",
     "extensions-disabled/Forge-Neo-Generation-Queue/javascript/generation_queue.js": "071b3dbc190e45bd2d6b14552e7c72a38b37364258255154dfc8abc167890b44",
     "extensions-disabled/Forge-Neo-Generation-Queue/style.css": "d32ddd51da58200a57f611381c9b4c459e9f998f6a979d30a561c1db8ff5a90d",
-    "extensions/--sd-webui-ar-plusplus/javascript/button_titles.js": "45c3041e2f9a7789a01caa8afd21b1b53dece756766777ec4f2fa65a5f6ee037",
-    "extensions/--sd-webui-ar-plusplus/javascript/sd-webui-ar-plusplus.js": "7847ceb722a05dbff735bd724229554e4be0a19c487516a3fd2a662e62ce59f3",
+    "extensions/--sd-webui-ar-plusplus/javascript/button_titles.js": "2d4a645ac6eb65654be1673577f5a291b02f671423c98afcc078f3cfd85f42ff",
+    "extensions/--sd-webui-ar-plusplus/javascript/sd-webui-ar-plusplus.js": "57fda171408c0be50aebcc0446515851a8cfe3836dc21fefa871d9d550f4a1c4",
     "extensions/--sd-webui-ar-plusplus/style.css": "6607ee72b2ca2ca4a46cc3013fc556db7e35d5ba6f34b7218a4f222581014c6b",
     "extensions/NeoMerger/javascript/neomerger.js": "efab617ef1d54b3d1c0993431523bd6a8d533079e8ae6029d7aefa05eed697cf",
     "extensions/ScribeNEO/javascript/scribeneo.js": "8a19c67604e1e03c0f4672b10e4ac7a6fd24aa71cac36abf50028ee0603d8f70",
@@ -93,6 +93,8 @@
     "extensions/TagComplete-Neo-Multi-CSV/tests/test_tag_cleaning_ui.js": "5f08f4f3c22506c65428fc095ce3d92163226d3758dec14895425207bab03362",
     "extensions/TagComplete-Neo-Multi-CSV/tests/test_weight_edit.js": "0e10204af828e5990e849317fc6bc1e4dd6ab0b0260f82cf79295c062dafe4d7",
     "extensions/aadetailer-neoforge/javascript/adetailer_tab_alias.js": "3fcc2ca48fb0ed8b36175a5c5772b89734d0af1b71e9a97fede54d9bd03ce60b",
+    "extensions/forge-uwqhd-layout/javascript/uwqhd-layout.js": "493c997a781e510fc8be6b0c72e6e46e8ff2f807a95bf48652e9c2394b2c39f5",
+    "extensions/forge-uwqhd-layout/style.css": "6051db73c1982f1d9a8a5c10301ba38a82da994cf6b9ef53725925f4faf61eee",
     "extensions/repeat-generate-4NEO/javascript/neo-repeat-generate.js": "be203642a45ae6c4f8310807a4040b64cc880803fee7403675c9577ad82decdd",
     "extensions/repeat-generate-4NEO/style.css": "4e050a82607eeb574a12f2063c41182804d1c9507a173694b4ef2e6e820512ce",
     "extensions/sd-dynamic-prompts/.eslintrc.js": "1c99119d2f0553a405f19414da4e8a9f7971fa03423b34f554f9a7e742e4f45d",
@@ -101,7 +103,7 @@
     "extensions/sd-dynamic-prompts/style.css": "4a590ca22d5b80ef95c07454be002e5c71a74fbee26cd78643483e608a6819da",
     "extensions/sd-forge-couple/javascript/background_loader.js": "79108bb9f77e85a5787b42c8f25ee03077cb0a85ba0f3f6fc0b4a41ae7311707",
     "extensions/sd-forge-couple/javascript/bbox.js": "dbfc7556ff76e66d0449a474c01664a1d4e0582c3bb43ef813955373ff33239f",
-    "extensions/sd-forge-couple/javascript/couple.js": "dfa535692444d401210955e69ddccefdbaf03f02424db2db2a422de650c6b74c",
+    "extensions/sd-forge-couple/javascript/couple.js": "d1d3b800a48504a8270aebe850cf076cace1d0c3f60aa99509aca53bbb8e9a34",
     "extensions/sd-forge-couple/javascript/dataframe.js": "8cbec8e2853c0649eacd454ed626a727e03b7524af03d13953c0321d3c55109b",
     "extensions/sd-forge-couple/javascript/edit_timer.js": "802b2fc338a40bce9cd61b656e1f70f09769c1bf7d4634065c71e8729c5b07b7",
     "extensions/sd-forge-couple/javascript/mask.js": "4a2a8841da08f5eda07e838196ea29c41a99efabef3e03072e570d3eba9ef4aa",
@@ -258,6 +260,10 @@
       "2ad66836a3d575d5050be8b92abb8d351b7d37171e1e402b1367151b9e053e9d",
       "8b75c4cc15833fca58fa4b37785251a5a9275bd7dad555c86889aad35a1eeda4"
     ],
+    "javascript/inputAccordion.js": [
+      "73c227622c590b1cae9b02d8eeb0011edaaa3d07101ae1e3efc81a0f40efbbc3",
+      "1d4b26248c077adf573b16757ce464068d4eb4b40e0e9487f96bfa439413c976"
+    ],
     "javascript/ui.js": [
       "f0dc9f07401af4ad7539a2db94fa7a147f78dc7e268d5acab8b3e83493b9657f",
       "88a2430b4f78fa4912679192ca31121f4048fbe1817f05e072bba1232ef3d2e1"
@@ -302,6 +308,10 @@
       null,
       "86e965e86f37ccb953e1d61d1203cbf98fa13a03498c4a90c8a9f2f7059aa038"
     ],
+    "script.js": [
+      "80d380c5d24f454b0a2b173d13e136ca56ab5814cf3e4a2a4413949a2ba771c8",
+      "3a30b45a6fd8990fda7d44a5eef784e8ef64a68a0bcb5f6dcd8afb76e81f17a0"
+    ],
     "tmp/gradio_themes/Taithrah_Minimal.json": [
       null,
       "5fef617b79f0eb8ebb5e3815cad131ae91939b2578a079d0993abbfb7a3c2ace"
@@ -320,11 +330,19 @@
     ],
     "extensions/--sd-webui-ar-plusplus/javascript/button_titles.js": [
       null,
-      "45c3041e2f9a7789a01caa8afd21b1b53dece756766777ec4f2fa65a5f6ee037"
+      "2d4a645ac6eb65654be1673577f5a291b02f671423c98afcc078f3cfd85f42ff"
+    ],
+    "extensions/--sd-webui-ar-plusplus/javascript/sd-webui-ar-plusplus.js": [
+      "ac73e35e435feeb0fa53a330fb496166abf2865531e014e0d9a3c91dce844314",
+      "57fda171408c0be50aebcc0446515851a8cfe3836dc21fefa871d9d550f4a1c4"
     ],
     "extensions/--sd-webui-ar-plusplus/resolutions.txt": [
       null,
       "a7caa1e3228d1348a23a5766a0ef75f1143dc42ff28e45f1b05205b7c2fe8159"
+    ],
+    "extensions/--sd-webui-ar-plusplus/scripts/sd-webui-ar-plusplus.py": [
+      "613a0f50173980fd949d2b2cdfa01f1d944795cb7c1f8dd29905802549865cfe",
+      "0a6b42bb24f910a689b90602a9aa22ecdaa84609918f635c4e2e7645989e79e7"
     ],
     "extensions/NeoMerger/presets/bm_firstend.json": [
       null,
@@ -541,6 +559,14 @@
     "extensions/forge-remote-private-connect/worker.py": [
       null,
       "e573c79d753ca221cad0d05f0583b9216b655069c739029e5cc53a9117401cd7"
+    ],
+    "extensions/forge-uwqhd-layout/javascript/uwqhd-layout.js": [
+      null,
+      "493c997a781e510fc8be6b0c72e6e46e8ff2f807a95bf48652e9c2394b2c39f5"
+    ],
+    "extensions/forge-uwqhd-layout/style.css": [
+      null,
+      "6051db73c1982f1d9a8a5c10301ba38a82da994cf6b9ef53725925f4faf61eee"
     ],
     "extensions/forge-video-studio/LICENSE": [
       null,
@@ -933,6 +959,10 @@
     "extensions/sd-dynamic-prompts/wildcards/umamusume_racingcolor_anima.txt": [
       null,
       "6e47012ecbfac8e7bd4749f2cf5057230ee4a857b34fee29fcecd2f28e2794fa"
+    ],
+    "extensions/sd-forge-couple/javascript/couple.js": [
+      "d96a7cd6cc11147736986401d959ce7f9a6d534e7097cfbac945ff978b5d6bc1",
+      "d1d3b800a48504a8270aebe850cf076cace1d0c3f60aa99509aca53bbb8e9a34"
     ],
     "extensions/sd-forge-couple/presets.json": [
       null,

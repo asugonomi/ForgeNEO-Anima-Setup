@@ -37,9 +37,9 @@
       "url": "https://github.com/Haoming02/sd-webui-forge-classic",
       "branch": "neo",
       "commit": "22505e9e8aa30c5a0433ebab5d95d41daedc08fd",
-      "tree": "af204b6dcb4ec92acd062269c8f90b59fd502b9d4d03a56bebfd76f3a3561762",
+      "tree": "b6c4209349ee25f747ab7fc4898d9e1f695ca7db04695ad680744db13d819c2d",
       "files": 1411,
-      "patch": "792bf20c59bcb1feea00face6fd71054778b38d0c1735dbfbf73a68598e1bd62"
+      "patch": "b188fc18243879f9ba6492e38d45b7daac99006e79f2e7c4ddecc82a76e6d16d"
     },
     {
       "path": "extensions/--sd-webui-ar-plusplus",
@@ -47,9 +47,9 @@
       "url": "https://github.com/altoiddealer/--sd-webui-ar-plusplus.git",
       "branch": "main",
       "commit": "8b900cd2748f95bce455db62ba0cb08093a3ca59",
-      "tree": "f6313bd6ae67dcd81e2ae3cbeb2f17f24738dca2913922eb0e73b13f809b526f",
+      "tree": "59fb12593a22ef4f10a6645e59d620f5090369e397b201f8ae6e59983f3f362c",
       "files": 7,
-      "patch": "ffd6f14eb9e2530d9aa8721ee4646836f8d482924dce44767e4413e1defb1b8c"
+      "patch": "ba9a32421d55fc341bbda73071e9e5dd309f5506c264d545a2e92aeaae795e03"
     },
     {
       "path": "extensions/aadetailer-neoforge",
@@ -142,6 +142,16 @@
       "patch": "aa21936317e4e589866af50972cb2ac6d45c65964d53508232aa4ed3ee4997cf"
     },
     {
+      "path": "extensions/forge-uwqhd-layout",
+      "enabled": true,
+      "url": null,
+      "commit": null,
+      "branch": null,
+      "files": 2,
+      "tree": "69563955d0ee59063027f687b4932c94902ffc98b8845199d7769784cde97d72",
+      "patch": "ef44501e50346f9513e7cdb86b505d999c4a30a92bcd0bce7648643fbbe7c917"
+    },
+    {
       "path": "extensions/forge-video-studio",
       "enabled": false,
       "url": null,
@@ -207,9 +217,9 @@
       "url": "https://github.com/Haoming02/sd-forge-couple.git",
       "branch": "main",
       "commit": "c7884e81623d7fcbf4c92e3aea14ced8b5b6aa74",
-      "tree": "35ca76750986cd198bcc5e1a7a57a5529b597f2ad1453f149a9c528f02069dea",
+      "tree": "e40c2e3878af7d3cb9225cd580720a755b5f9406adfde51f8a47568a1aef1524",
       "files": 37,
-      "patch": "4ef6845968f9d3c69d9819f4c2b8764a787a23805030ba282c19c096713d797c"
+      "patch": "43656863d088f6917ac0011d7ee1d46e449609d6f10b8c7a197d2a97bee204c4"
     },
     {
       "path": "extensions/sd-webui-bilingual-localization",
@@ -369,6 +379,7 @@
     "forge-remote-e-connect",
     "forge-remote-job-control",
     "forge-remote-private-connect",
+    "forge-uwqhd-layout",
     "forge-video-studio",
     "sd-webui-er-sde-comfy",
     "sd-webui-ph3-image"
@@ -413,18 +424,18 @@
       "size": 2015578528
     }
   ],
-  "version": "v1.4.0",
-  "id": "anima-20261212.1",
+  "version": "v1.4.1",
+  "id": "anima-20261220.1",
   "code": [
     {
       "name": "forge-ui.zip",
-      "sha": "b8e8df069d4ee58cf57bb4ba17dd986e45f198b64bbe450fd872fb9e35ce3a98",
-      "size": 71794300
+      "sha": "7b990ee04fd0800e67fbbbba3c47c16f3a561950caa536ffdaf5e9e3547a66a5",
+      "size": 71796703
     },
     {
       "name": "extensions-ui.zip",
-      "sha": "bfd2ea083f3ed7931130fc47e9cce405ab4cd7be3ed308a30bcf8abf8347f341",
-      "size": 315246584
+      "sha": "887a91120cf18216983920f4d1bd44430b4ba620930abb542b1d9d9b58b91b78",
+      "size": 315251436
     }
   ],
   "builtin": {

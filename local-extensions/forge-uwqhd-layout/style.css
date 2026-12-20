@@ -1,0 +1,131 @@
+/* Only the txt2img/img2img workspaces marked by uwqhd-layout.js. */
+:is(#tab_txt2img, #tab_img2img) > .uwqhd-grid {
+    display: grid;
+    grid-template-columns: clamp(660px, calc(var(--uwqhd-left) - 8px), 100% - 626px) 16px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 0;
+}
+.uwqhd-grid > :is(#txt2img_toprow, #img2img_toprow) {
+    grid-area: 1 / 1;
+    min-width: 0 !important;
+}
+.uwqhd-grid > :is(#txt2img_extra_tabs, #img2img_extra_tabs) {
+    grid-area: 2 / 1;
+    min-width: 0 !important;
+}
+.uwqhd-grid > .uwqhd-splitter {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: stretch;
+    height: auto;
+    touch-action: none;
+    user-select: none;
+}
+.uwqhd-splitter:is(:hover, :active, :focus-visible)::after {
+    border-left: 2px solid var(--button-primary-background-fill, currentColor);
+}
+/* Scope this to Generation. Extra Networks has its own independent resize handles. */
+.uwqhd-grid .uwqhd-source {
+    display: block !important;
+}
+.uwqhd-source > .resize-handle {
+    display: none !important;
+}
+.uwqhd-rail {
+    grid-area: 1 / 3 / 3 / 4;
+    align-self: start;
+    position: sticky;
+    top: 8px;
+    height: calc(100dvh - 16px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+    /* Forge mobile.js treats results with offsetLeft === 0 as a stacked phone layout. */
+    padding-inline-start: 4px;
+    container: neo-preview / inline-size;
+}
+.uwqhd-rail > :is(#txt2img_actions_column, #img2img_actions_column) {
+    flex: none !important;
+    gap: 8px;
+    z-index: 2;
+}
+@container neo-preview (min-width: 840px) {
+    .uwqhd-rail > :is(#txt2img_actions_column, #img2img_actions_column) {
+        display: grid;
+        grid-template-columns: minmax(230px, 32%) minmax(0, 1fr);
+        align-items: stretch;
+    }
+    .uwqhd-rail :is(#txt2img_generate_box, #img2img_generate_box) {
+        grid-area: 1 / 1 / 3 / 2;
+    }
+    .uwqhd-rail :is(#txt2img_tools, #img2img_tools) { grid-area: 1 / 2; }
+    .uwqhd-rail :is(#txt2img_styles_row, #img2img_styles_row) { grid-area: 2 / 2; }
+}
+.uwqhd-rail :is(#txt2img_tools, #img2img_tools) .neo-repeat-generate-buttons {
+    flex: 1 1 290px;
+    align-items: stretch;
+    width: auto;
+}
+.uwqhd-rail .neo-repeat-generate-buttons > button {
+    min-height: 38px;
+}
+.uwqhd-rail :is(#txt2img_tools, #img2img_tools) .neo-repeat-generate-status {
+    flex: 0 0 auto;
+    margin-inline: 0 24px;
+}
+.uwqhd-rail > :is(#txt2img_results, #img2img_results) {
+    position: relative;
+    /* Contain Gradio's preview and live preview layers below the Styles menu. */
+    isolation: isolate;
+    top: auto;
+    padding-bottom: 0;
+    flex: 1 1 0 !important;
+    min-height: 0;
+}
+.uwqhd-rail :is(#txt2img_results_panel, #img2img_results_panel) {
+    min-height: 0;
+}
+/* Split the space left after the controls 3:2 between preview and generation info. */
+.uwqhd-rail :is(#txt2img_gallery_container, #img2img_gallery_container) {
+    flex: 3 1 0;
+    min-height: 0;
+}
+.uwqhd-rail .gradio-group:has(.infotext) {
+    flex: 2 1 0;
+    min-height: 0;
+}
+.uwqhd-rail :is(#txt2img_gallery_container, #img2img_gallery_container) > .styler {
+    height: 100%;
+}
+.uwqhd-rail :is(#txt2img_gallery, #img2img_gallery) {
+    height: 100% !important;
+    min-height: 0 !important;
+}
+/* Gradio clips content inside .styler. Scroll that layer, including the log. */
+.uwqhd-rail .styler:has(> .infotext) {
+    height: 100%;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+/* PNGInfo Beautify: keep prompts full width and use one scroll area. */
+.uwqhd-rail .shiki_infotext_root {
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 0 !important;
+}
+.uwqhd-rail .shiki_infotext_main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 336px), 1fr));
+    column-gap: 8px;
+}
+.uwqhd-rail .shiki_infotext_main > :is(hr, :has(> .shiki_infotext_value_full)) {
+    grid-column: 1 / -1;
+}
+.uwqhd-rail .shiki_infotext_row .shiki_infotext_label {
+    flex-basis: 40%;
+}
+.uwqhd-rail .shiki_infotext_row .shiki_infotext_value {
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+}

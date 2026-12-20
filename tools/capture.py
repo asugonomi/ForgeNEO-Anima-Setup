@@ -3,17 +3,23 @@ from pathlib import Path
 import hashlib,zipfile,json,subprocess,sys,re,os
 from collections import defaultdict
 S=Path(__file__).resolve().parents[1]
-VERSION='v1.4.0'
+VERSION='v1.4.1'
 def sha(data): return hashlib.sha256(data).hexdigest()
 def write(n,obj):
     (S/n).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def git(d,*args):
     return subprocess.check_output(['git','-C',d,*args])
 def collect(root,legacy,output):
+    wide = 'forge-uwqhd-layout'
+    layout_files = {'extensions/'+wide+'/'+p for p in ('javascript/uwqhd-layout.js', 'style.css')}
     old={}
     history=defaultdict(list)
     setup=zipfile.ZipFile(legacy/'v1.3.0-setup.zip')
     manifest=json.loads(setup.read('manifest.json'))
+    if wide not in manifest['localExtensions']:
+        manifest['localExtensions'].insert(manifest['localExtensions'].index('forge-video-studio'), wide)
+    if not all((root/n).is_file() for n in layout_files):
+        raise ValueError('Missing wide layout files')
     for entry in manifest['assets'][:2]:
         path=legacy/('v1.0.0-'+entry['name'])
         with path.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==entry['sha']
@@ -66,7 +72,7 @@ def collect(root,legacy,output):
             for p in d.rglob('*'):
                 if not p.is_file() or set(p.parts)&{'logs','__pycache__'} or p.suffix in ('.bak','.log','.pyc'):continue
                 n=p.relative_to(root).as_posix()
-                if n not in old and p.name!='.gitignore':raise ValueError('Review additional local source: '+n)
+                if n not in old and n not in layout_files and p.name!='.gitignore':raise ValueError('Review additional local source: '+n)
                 include.add(n)
         owners[path]=d
         repos.append(spec)
@@ -92,7 +98,7 @@ def collect(root,legacy,output):
             local.parent.mkdir(parents=True,exist_ok=True)
             local.write_bytes(out)
         return out
-    manifest.update(version=VERSION,id='anima-20261212.1',repos=repos,assets=manifest['assets'][2:-1])
+    manifest.update(version=VERSION,id='anima-20261220.1',repos=repos,assets=manifest['assets'][2:-1])
     manifest.pop('localBaseline',None)
     manifest['code']=[]
     for ext,archive in [(False,'forge-ui.zip'),(True,'extensions-ui.zip')]:

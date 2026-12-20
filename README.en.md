@@ -25,6 +25,14 @@ Use a Windows x64 PC with an internet connection and, for the default setup, a s
 
 Close the console window to stop Forge. For future sessions, just open `ForgeNEO.exe`.
 
+## Wide screens and collapsible settings
+
+With a browser viewport at least **1,500 px wide and 620 px high**, txt2img and img2img show prompts and settings on the left. The Generate controls and preview stay in view on the right as you scroll. Drag the divider to change the column widths or double-click to reset them. The image and generation details share the available height in an approximately 3 to 2 ratio. Scroll inside the details pane to read long prompts.
+
+Narrowing the window restores the standard layout. To keep the standard layout at all sizes, disable `forge-uwqhd-layout` in Extensions and restart the UI.
+
+Use the ADetailer and Hires.fix checkboxes to turn processing on or off. Click the triangle on the right to expand or collapse their settings. Closing the panel preserves the checkbox state.
+
 ## 3. Add optional models
 
 ### Ignavia
@@ -58,7 +66,7 @@ Review the total size, then click **選んだ分類をダウンロード** (Down
 
 ## What setup includes
 
-Setup installs [Anima Base v1.0, the text encoder and VAE](https://huggingface.co/circlestone-labs/Anima), Japanese and English interface labels, prompt dictionaries and wildcards, generation presets, face and hand detection tools, and image upscalers. It includes 30 external extensions, some disabled by default. Supply your own prompt style CSV and any individual LoRAs referenced by wildcards. [View the file and extension list](inventory.json)
+Setup installs [Anima Base v1.0, the text encoder and VAE](https://huggingface.co/circlestone-labs/Anima), Japanese and English interface labels, prompt dictionaries and wildcards, generation presets, face and hand detection tools, and image upscalers. It includes 31 external extensions, some disabled by default. Supply your own prompt style CSV and any individual LoRAs referenced by wildcards. [View the file and extension list](inventory.json)
 
 Each distribution pins Forge Neo, the bundled extensions and the local modifications together. Our changes to Forge Neo and its extensions improve readiness after launch and responsiveness in the Gradio-based UI, including prompt editing, All-in-One tag updates, Tag Autocomplete dictionary loading and the LoRA list.
 

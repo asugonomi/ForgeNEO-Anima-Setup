@@ -5,3 +5,5 @@
 /amd-build.txt -text
 /defaults/* -text
 /tools/aio-package-lock.json -text
+/ui-overrides/** -text
+/local-extensions/forge-uwqhd-layout/** -text
