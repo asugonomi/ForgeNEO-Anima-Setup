@@ -204,7 +204,7 @@ namespace ForgeNeoLora
                 report("取得中　" + file.Group + "　" + file.FileName);
                 try
                 {
-                    Catalog.ReadUrl(file.Download, secret, token,
+                    Catalog.ReadUrl(file.Download, secret, token, report,
                         stream => Catalog.SaveVerified(stream, file.Target(root), file.Sha, token));
                     saved++;
                 }

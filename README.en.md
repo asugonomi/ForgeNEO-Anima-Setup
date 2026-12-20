@@ -53,6 +53,8 @@ The downloader lists LoRAs published by `asugonomi`. Choose **Anima** for Anima 
 
 Review the total size, then click **選んだ分類をダウンロード** (Download selected categories). The default is the latest version per model and family. Check **旧バージョンも含める** to include earlier versions. The app saves files under `forge\models\Lora` and skips verified files already in place. In the [standalone downloader](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/ForgeNEO-LoRA.exe), click **参照** (Browse) to choose the destination.
 
+**HTTP 429**　Starting with v1.4.2, the downloader honors the server’s retry delay. Without a usable delay it waits 30, 60 and 120 seconds. Click **中止** to cancel while waiting. It stops if the server asks for more than an hour or if all three retries fail. Later, select the same categories and destination to skip files that already match their checksums.
+
 ## Updates and troubleshooting
 
 | Situation | What to do |

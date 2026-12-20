@@ -1,8 +1,17 @@
 """Build BAT + setup.zip with the hash-verified v1.3 launcher binaries and matching CPython."""
 from pathlib import Path
-import zipfile,hashlib,json,sys
+import zipfile,hashlib,json,sys,os,subprocess
 S=Path(__file__).resolve().parents[1]
 def sha(b):return hashlib.sha256(b).hexdigest()
+
+def build_downloader(dest):
+    compiler = Path(os.environ['SystemRoot']) / 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+    target = dest.resolve()/'ForgeNEO-LoRA.exe'
+    subprocess.run([compiler, '/nologo', '/codepage:65001', '/target:winexe', '/optimize+',
+                    '/out:'+str(target), '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
+                    '/r:System.Web.Extensions.dll', S/'LoRACatalog.cs', S/'LoRADownloader.cs'], check=True)
+    return target.read_bytes()
+
 def build(bootstrap, dest):
     if sha(bootstrap.read_bytes())!='26e593a47833ab85087924fc4202e4c11b3eb293ab08f81818111466e7a22b3e':
         raise ValueError('Use the original v1.3.0 setup.zip')
@@ -16,11 +25,10 @@ def build(bootstrap, dest):
     with zipfile.ZipFile(bootstrap)as z:
         assert sha(z.read('python/python313.dll'))==lock['pythonDll']
         for n in z.namelist():
-            if n.startswith('python/') or n.endswith('.exe'):files[n]=z.read(n)
+            if n.startswith('python/') or n in ('ForgeNEO.exe','ForgeNEO-Update.exe'):files[n]=z.read(n)
+    files['ForgeNEO-LoRA.exe']=build_downloader(dest)
     payload={k:sha(v)for k,v in files.items()if not k.startswith('python/')}
     files['setup-files.json']=json.dumps(payload,indent=2).encode()
-    # The copy of this checksum list is also required for menu-based redetection.
-    (dest/'ForgeNEO-LoRA.exe').write_bytes(files['ForgeNEO-LoRA.exe'])
     with zipfile.ZipFile(dest/'setup.zip','w') as z:
         for n,b in sorted(files.items()):
             z.writestr(zipfile.ZipInfo(n),b,compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)

@@ -1,6 +1,8 @@
-# v1.4.1 · anima-20261220.1
+# v1.4.2 · anima-20261220.2
 
 ## Source and release pins
+
+v1.4.2ではLoRAダウンローダーのみ変更しました。Forgeと拡張機能のZIP、共通Pythonパッケージはv1.4.1と同じSHA-256です。
 
 2026-12-12採取。2026-12-20に [v1.4.0](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/tag/v1.4.0) のUI 6ファイルを更新し、横長画面用の拡張を追加しました。実稼働版を基準とし、旧配布の[Setup v1.3.0](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/tag/v1.3.0)を比較元としました。共通する22リポジトリでoriginの実質変更はなく、7件のcommitが変わりました。追加の2件は `extensions-disabled` に保管します。Git外の10件は現物のローカルソースを正本とし、記録にない上流は推定していません。ビルトイン22件は本体内で管理します。
 
@@ -85,5 +87,5 @@ v1.4.0の `forge-ui.zip` と `extensions-ui.zip` を `previous` に置き、Wind
 
 1. ソースの再採取が必要なときは、採取時のForgeツリーと作業用Python 3.13.15を使います。旧Releaseの `v1.0.0-forge.zip`、`v1.0.0-extensions.zip`、各版の `vX.Y.Z-setup.zip` を `legacy` に置きます。`python tools/capture.py <実環境> legacy dist` と実環境の `python tools/runtime.py dist` を実行します。実環境が改変された場合は差分と依存を再審査してください。
 2. All-in-Oneの再ビルドは `extensions/sd-webui-prompt-all-in-one-neo/src` 配下でNode 22.16.0、npm 10.9.2、Vite 4.5.14を使用。配布する `package-lock.json` は作業時のnode_modules内の固定情報から復元した [lockfile](tools/aio-package-lock.json) です。`npm ci --ignore-scripts --no-audit --no-fund`、`npm run build` を実行し、JS、CSS、ソースマップの一致を確認します。
-3. 既存の3つの配布ZIPがあれば再採取不要です。`dist` に置き、`python tools/build.py legacy/v1.3.0-setup.zip dist` を実行します。既知のハッシュを持つ前版のCPythonとランチャーを再利用します。Windowsで `python tests/test_release.py`、`python tools/verify_release.py dist [導入先]` で検査します。
-4. 新しい `v1.4.1` のReleaseにBAT、setup.zip、forge-ui.zip、extensions-ui.zip、python-common.zip、ForgeNEO-LoRA.exe、SHA256SUMS.txtをまとめて付けます。公開前はBATと4つのZIPを同じ場所に置きます。モデル、GPU用パッケージ等はネット接続が必要です。各プロジェクトの帰属表示とライセンスを保ってください。
+3. 既存の3つの配布ZIPがあれば再採取不要です。`dist` に置き、`python tools/build.py legacy/v1.3.0-setup.zip dist` を実行します。CPythonと起動・更新用ランチャーはハッシュ確認済みの旧版から再利用します。LoRAダウンローダーはWindowsの.NET Framework 4.xの `csc.exe` でビルドし、同じバイナリを単体版とsetup.zipに収録します。Windowsで `python tests/test_release.py`、`python tools/verify_release.py dist [導入先]` で検査します。
+4. 新しい `v1.4.2` のReleaseにBAT、setup.zip、forge-ui.zip、extensions-ui.zip、python-common.zip、ForgeNEO-LoRA.exe、SHA256SUMS.txtをまとめて付けます。公開前はBATと4つのZIPを同じ場所に置きます。モデル、GPU用パッケージ等はネット接続が必要です。各プロジェクトの帰属表示とライセンスを保ってください。

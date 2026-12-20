@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -114,17 +115,66 @@ namespace ForgeNeoLora
                 .Select(g=>g.OrderByDescending(f=>f.Published).ThenByDescending(f=>f.VersionId).First());
             return distinct.OrderBy(f=>f.Group).ThenBy(f=>f.ModelId).ThenByDescending(f=>f.VersionId).ToList();
         }
-        internal static void ReadUrl(Uri start,string key,CancellationToken cancel,Action<Stream> read)
+        // The form runs a single catalog or download job. Keep the deadline across
+        // Cancel and manual retries, without keeping a key, URL or signed link.
+        static readonly Stopwatch Clock = Stopwatch.StartNew();
+        static long nextStart;
+        static int spacing = 2;
+        const int MaxRetries = 3;
+        const int MaxWait = 3600;
+
+        internal static int RetrySeconds(string value, string serverDate, int attempt)
+        {
+            value = (value ?? "").Trim();
+            int seconds;
+            if (int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out seconds))
+                return Math.Max(1, seconds);
+            if (Regex.IsMatch(value, "^[0-9]+$")) return int.MaxValue;
+            DateTimeOffset date, now;
+            const DateTimeStyles utc = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
+            if (DateTimeOffset.TryParseExact(value, new[] {"r", "dddd, dd-MMM-yy HH:mm:ss 'GMT'",
+                    "ddd MMM d HH:mm:ss yyyy"}, CultureInfo.InvariantCulture,
+                    utc | DateTimeStyles.AllowWhiteSpaces, out date))
+            {
+                if (!DateTimeOffset.TryParseExact(serverDate, "r", CultureInfo.InvariantCulture, utc, out now))
+                    now = DateTimeOffset.UtcNow;
+                return (int)Math.Min(int.MaxValue, Math.Max(1, Math.Ceiling((date-now).TotalSeconds)));
+            }
+            return 30 << Math.Min(attempt, MaxRetries);
+        }
+
+        static void WaitForSlot(CancellationToken token, Action<string> report, string reason)
+        {
+            long delay = nextStart - Clock.ElapsedMilliseconds;
+            if (delay <= 0) return;
+            long seconds = (delay + 999) / 1000;
+            if (seconds > MaxWait)
+                throw new IOException("HTTP 429　再試行まで約 " + seconds + " 秒のため自動再試行を保留します。");
+            if (reason != null || delay > 2000)
+                report((reason ?? "リクエスト間隔を調整中") + "　約 " + seconds + " 秒後に再開します。中止できます。");
+            if (token.WaitHandle.WaitOne((int)delay)) token.ThrowIfCancellationRequested();
+        }
+
+        internal static void ReadUrl(Uri start,string key,CancellationToken cancel,Action<string> report,Action<Stream> read)
         {
             if(!Api(start)) throw new InvalidDataException("Civitai APIのURLを確認できません。");
             Uri url=start;
             bool sendKey=true;
-            for(int redirects=0;redirects<=8;redirects++)
+            int redirects=0, retries=0;
+            string retry=null;
+            while(redirects<=8)
             {
+                // Pace request starts, not completed transfers or ordinary CDN redirects.
+                if (redirects == 0 || retry != null)
+                {
+                    WaitForSlot(cancel, report, retry);
+                    retry = null;
+                    nextStart = Clock.ElapsedMilliseconds + spacing * 1000;
+                }
                 cancel.ThrowIfCancellationRequested();
                 var req=(HttpWebRequest)WebRequest.Create(url);
                 req.AllowAutoRedirect=false;
-                req.UserAgent="ForgeNEO-LoRA/1.2";
+                req.UserAgent="ForgeNEO-LoRA/1.4.2";
                 req.Timeout=30000; req.ReadWriteTimeout=60000;
                 if(sendKey && Api(url) && key.Length>0) req.Headers[HttpRequestHeader.Authorization]="Bearer "+key;
                 using(cancel.Register(req.Abort))
@@ -138,6 +188,17 @@ namespace ForgeNeoLora
                         {
                             if(error==null) throw new IOException("通信エラー "+e.Status);
                             int status=(int)error.StatusCode;
+                            if (status == 429)
+                            {
+                                int delay = RetrySeconds(error.Headers["Retry-After"], error.Headers["Date"], retries);
+                                nextStart = Math.Max(nextStart, Clock.ElapsedMilliseconds + delay * 1000L);
+                                spacing = Math.Min(15, spacing * 2);
+                                string source = Api(url) ? "Civitai API" : "配信先";
+                                if (retries >= MaxRetries)
+                                    throw new IOException("HTTP 429　" + source + "の制限が続くため停止しました。時間をおいて再実行してください。");
+                                retry = "HTTP 429　" + source + "の制限　再試行 " + (++retries) + "/" + MaxRetries;
+                                continue;
+                            }
                             throw new IOException("HTTP "+status+(status==401 || status==403 ? "  APIキーとモデルのダウンロード権限を確認してください。" : ""));
                         }
                     }
@@ -150,7 +211,7 @@ namespace ForgeNeoLora
                             if(!Uri.TryCreate(url,response.Headers["Location"],out dest) || dest.Scheme!="https" || dest.UserInfo.Length!=0)
                                 throw new InvalidDataException("不正な転送先です。");
                             sendKey=sendKey && Api(dest);
-                            url=dest; continue;
+                            url=dest; redirects++; continue;
                         }
                         using(var stream=response.GetResponseStream()) read(stream);
                         return;
@@ -171,7 +232,7 @@ namespace ForgeNeoLora
                     throw new InvalidDataException("一覧の次ページを確認できません。");
                 status("投稿一覧を取得中　"+seen.Count+" ページ目");
                 string body=null;
-                ReadUrl(uri,key,cancel,s=>{using(var reader=new StreamReader(s)) body=reader.ReadToEnd();});
+                ReadUrl(uri,key,cancel,status,s=>{using(var reader=new StreamReader(s)) body=reader.ReadToEnd();});
                 files.AddRange(ParsePage(body,out page));
             }
             return files;
