@@ -49,9 +49,15 @@ The installer reuses matching weights from an earlier installation when availabl
 
 LoRAs are small add-on models for characters, styles and other concepts. Open **`ForgeNEO-LoRA.exe`**, enter your Civitai API key and click **投稿一覧を取得** (Load uploads). The app keeps the key in memory only for the current session.
 
-The downloader lists LoRAs published by `asugonomi`. Choose **Anima** for Anima Base or Ignavia. Illustrious LoRAs require a separate compatible checkpoint. Each family has three categories: **ウマ娘** (Uma Musume), **その他キャラ** (other characters) and **コンセプト** (concepts).
+The downloader lists LoRAs published by `asugonomi`. Choose **Anima** for Anima Base or Ignavia. Illustrious LoRAs require a separate compatible checkpoint. Each family has three categories: **ウマ娘** (Uma Musume), **キャラクター** (characters) and **コンセプト** (concepts).
 
 Review the total size, then click **選んだ分類をダウンロード** (Download selected categories). The default is the latest version per model and family. Check **旧バージョンも含める** to include earlier versions. The app saves files under `forge\models\Lora` and skips verified files already in place. In the [standalone downloader](https://github.com/asugonomi/ForgeNEO-Anima-Setup/releases/latest/download/ForgeNEO-LoRA.exe), click **参照** (Browse) to choose the destination.
+
+Files go directly into one of three folders under each family, for example `Anima\ウマ娘\example.safetensors`. A name conflict adds model and version IDs to the filename.
+
+**Organizing older downloads** — Close Forge, select the same destination and categories and run the download again. Check **旧バージョンも含める** to include older versions. The downloader moves selected LoRAs from their old per-version folders only when their SHA-256 matches the listing. Recognized sidecar files move with them. Only empty per-version folders are removed. Unlisted and mismatched files stay in place. Update any references that use the old paths.
+
+After processing the weights, the downloader adds Civitai Helper metadata (`.civitai.info`), WebUI descriptions and trigger words (`.json`) and one PG still preview when available (`.preview.*`). Existing previews and notes are preserved. Repeat the same selection to retry missing files.
 
 **HTTP 429**　Starting with v1.4.2, the downloader honors the server’s retry delay. Without a usable delay it waits 30, 60 and 120 seconds. Click **中止** to cancel while waiting. It stops if the server asks for more than an hour or if all three retries fail. Later, select the same categories and destination to skip files that already match their checksums.
 

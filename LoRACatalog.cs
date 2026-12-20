@@ -19,18 +19,24 @@ namespace ForgeNeoLora
         public long ModelId, VersionId, FileId, Bytes;
         public DateTimeOffset Published;
         public Uri Download;
+        public Dictionary<string,object> Parent, Creator;
         public string Group { get { return Family + " / " + Category; } }
         public string Target(string root)
         {
-            return Path.Combine(root, Family, Category, ModelId + "-" + VersionId, FileName);
+            return Path.Combine(root, Family, Category, FileName);
+        }
+        public string LegacyTarget(string root)
+        {
+            string old = Category=="キャラクター" ? "その他キャラ" : Category;
+            return Path.Combine(root, Family, old, ModelId + "-" + VersionId, FileName);
         }
     }
 
-    internal static class Catalog
+    internal static partial class Catalog
     {
         internal const string Author = "asugonomi";
         internal static readonly string[] Groups = (from family in new[] {"Anima", "Illustrious"}
-            from category in new[] {"ウマ娘", "その他キャラ", "コンセプト"} select family + " / " + category).ToArray();
+            from category in new[] {"ウマ娘", "キャラクター", "コンセプト"} select family + " / " + category).ToArray();
         static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 32 * 1024 * 1024 };
         static readonly Dictionary<string,object> Empty = new Dictionary<string,object>();
         internal static Dictionary<string,object> Obj(object value) { return value as Dictionary<string,object> ?? Empty; }
@@ -53,19 +59,20 @@ namespace ForgeNeoLora
             // These publications have missing character tags or describe a pose, style or uniform.
             switch (Id(model,"id"))
             {
-                case 1607207: return "その他キャラ";
+                case 1607207: return "キャラクター";
                 case 1564776: case 1590838: case 1344628: return "コンセプト";
             }
             var tags = new HashSet<string>(Items(model,"tags").Select(x=>Convert.ToString(x).Trim()),StringComparer.OrdinalIgnoreCase);
             string label = Text(model,"name")+" "+string.Join(" ",tags);
             if (Regex.IsMatch(label,@"uma[\s_-]*musume|ウマ娘",RegexOptions.IgnoreCase)) return "ウマ娘";
-            if (tags.Contains("character") || tags.Contains("characters") || tags.Contains("キャラクター")) return "その他キャラ";
+            if (tags.Contains("character") || tags.Contains("characters") || tags.Contains("キャラクター")) return "キャラクター";
             return "コンセプト";
         }
         internal static string SafeName(string raw)
         {
             if (string.IsNullOrWhiteSpace(raw) || raw!=Path.GetFileName(raw) ||
                 raw.IndexOfAny(Path.GetInvalidFileNameChars())>=0 ||
+                string.IsNullOrEmpty(Path.GetFileNameWithoutExtension(raw).Trim(' ','.')) ||
                 !raw.EndsWith(".safetensors",StringComparison.OrdinalIgnoreCase) ||
                 Regex.IsMatch(raw,@"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)",RegexOptions.IgnoreCase)) return null;
             return raw;
@@ -81,6 +88,11 @@ namespace ForgeNeoLora
                 if (!Author.Equals(Text(Obj(Get(model,"creator")),"username"),StringComparison.OrdinalIgnoreCase)
                     || !Text(model,"type").Equals("LORA",StringComparison.OrdinalIgnoreCase)) continue;
                 string category=Classify(model);
+                // Reuse parent fields already returned by the listing, without retaining all versions.
+                var parent = new Dictionary<string,object>();
+                foreach (string field in new[] {"name", "type", "nsfw", "poi", "description", "tags",
+                    "allowNoCredit", "allowCommercialUse", "allowDerivatives", "allowDifferentLicense"})
+                    if (model.ContainsKey(field)) parent[field] = model[field];
                 foreach(var ver in Items(model,"modelVersions").Select(Obj))
                 {
                     string family=Text(ver,"baseModel");
@@ -100,7 +112,7 @@ namespace ForgeNeoLora
                         DateTimeOffset.TryParse(Text(ver,"publishedAt"),CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out published);
                         result.Add(new LoraFile {Family=family,Category=category,Name=Text(model,"name"),
                             FileName=SafeName(Text(f,"name")),Sha=sha.ToLowerInvariant(),ModelId=mid,VersionId=vid,
-                            FileId=fid,Published=published,Download=address,Bytes=(long)Math.Ceiling(
+                            FileId=fid,Published=published,Download=address,Parent=parent,Creator=Obj(Get(model,"creator")),Bytes=(long)Math.Ceiling(
                                 Convert.ToDouble(Get(f,"sizeKB"),CultureInfo.InvariantCulture)*1024)});
                         break;
                     }
@@ -157,9 +169,10 @@ namespace ForgeNeoLora
 
         internal static void ReadUrl(Uri start,string key,CancellationToken cancel,Action<string> report,Action<Stream> read)
         {
-            if(!Api(start)) throw new InvalidDataException("Civitai APIのURLを確認できません。");
+            bool preview = IsPreviewUrl(start);
+            if(!Api(start) && !preview) throw new InvalidDataException("CivitaiのURLを確認できません。");
             Uri url=start;
-            bool sendKey=true;
+            bool sendKey=!preview;
             int redirects=0, retries=0;
             string retry=null;
             while(redirects<=8)
@@ -174,7 +187,7 @@ namespace ForgeNeoLora
                 cancel.ThrowIfCancellationRequested();
                 var req=(HttpWebRequest)WebRequest.Create(url);
                 req.AllowAutoRedirect=false;
-                req.UserAgent="ForgeNEO-LoRA/1.4.2";
+                req.UserAgent="ForgeNEO-LoRA/1.4.3";
                 req.Timeout=30000; req.ReadWriteTimeout=60000;
                 if(sendKey && Api(url) && key.Length>0) req.Headers[HttpRequestHeader.Authorization]="Bearer "+key;
                 using(cancel.Register(req.Abort))
@@ -208,7 +221,8 @@ namespace ForgeNeoLora
                         if(code>=300 && code<400)
                         {
                             Uri dest;
-                            if(!Uri.TryCreate(url,response.Headers["Location"],out dest) || dest.Scheme!="https" || dest.UserInfo.Length!=0)
+                            if(!Uri.TryCreate(url,response.Headers["Location"],out dest) || dest.Scheme!="https" || dest.UserInfo.Length!=0 ||
+                                (preview && !IsPreviewUrl(dest)))
                                 throw new InvalidDataException("不正な転送先です。");
                             sendKey=sendKey && Api(dest);
                             url=dest; redirects++; continue;

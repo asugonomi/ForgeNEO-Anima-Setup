@@ -130,7 +130,8 @@ namespace ForgeNeoLora
             }
             var selected = Selected(versions);
             summary.Text = catalog == null ? "APIキーを入力し、投稿一覧を取得してください。" :
-                "選択中　" + selected.Count + " 件　合計約 " + SizeText(selected.Sum(f => f.Bytes));
+                "選択中　" + selected.Count + " 件　合計約 " + SizeText(selected.Sum(f => f.Bytes)) +
+                "　旧版の一致ファイルも分類先に移動します。";
             download.Enabled = running == null && selected.Count > 0;
             fetch.Enabled = running == null && !string.IsNullOrWhiteSpace(key.Text);
         }
@@ -183,42 +184,88 @@ namespace ForgeNeoLora
             CancellationToken token, Action<string> report)
         {
             Directory.CreateDirectory(root);
-            var pending = new List<LoraFile>();
-            int existing = 0, failed = 0, saved = 0;
+            var jobs = new List<LoraJob>();
+            var reserved = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int existing = 0, failed = 0, saved = 0, moved = 0;
             report("保存済みファイルを確認中…");
             foreach (var file in selected)
             {
                 token.ThrowIfCancellationRequested();
-                string path = file.Target(root);
-                if (!File.Exists(path)) pending.Add(file);
-                else if (Catalog.Matches(path, file.Sha, token)) existing++;
-                else { failed++; report("同名ファイルの内容が異なります。確認してください　" + path); }
+                try { jobs.Add(Catalog.Plan(file, root, reserved, token)); }
+                catch (Exception ex)
+                {
+                    token.ThrowIfCancellationRequested();
+                    failed++;
+                    report("保留　" + file.FileName + "　" + ex.Message);
+                }
             }
-            long needed = pending.Sum(f => f.Bytes);
+            long needed = jobs.Where(j => !j.Existing && j.Legacy == null).Sum(j => j.File.Bytes);
             string volume = Path.GetPathRoot(Path.GetFullPath(root));
             if (!volume.StartsWith(@"\\") && needed > new DriveInfo(volume).AvailableFreeSpace)
                 throw new IOException("空き容量が不足しています。未取得分は約 " + SizeText(needed) + " です。");
-            foreach (var file in pending)
+
+            // Finish model transfers before auxiliary requests can hit a rate limit.
+            var ready = new List<LoraJob>();
+            bool stopped = false;
+            foreach (var job in jobs.OrderBy(j => !j.Existing && j.Legacy == null))
             {
                 token.ThrowIfCancellationRequested();
-                report("取得中　" + file.Group + "　" + file.FileName);
+                var file = job.File;
                 try
                 {
-                    Catalog.ReadUrl(file.Download, secret, token, report,
-                        stream => Catalog.SaveVerified(stream, file.Target(root), file.Sha, token));
-                    saved++;
+                    if (job.Existing) existing++;
+                    else if (job.Legacy != null)
+                    {
+                        Catalog.MoveLegacy(job, token, report);
+                        moved++;
+                        report("整理済み　" + file.Group + "　" + Path.GetFileName(job.Target));
+                    }
+                    else
+                    {
+                        report("取得中　" + file.Group + "　" + Path.GetFileName(job.Target));
+                        Catalog.ReadUrl(file.Download, secret, token, report,
+                            stream => Catalog.SaveVerified(stream, job.Target, file.Sha, token));
+                        saved++;
+                    }
+                    ready.Add(job);
                 }
                 catch (Exception ex)
                 {
                     token.ThrowIfCancellationRequested();
                     failed++;
                     report("失敗　" + file.FileName + "　" + ex.Message);
-                    if ((ex.HResult & 65535) == 112 || (ex.HResult & 65535) == 39 ||
-                        ex.Message.StartsWith("HTTP 401") || ex.Message.StartsWith("HTTP 429")) break;
+                    if (StopBatch(ex)) { stopped = true; break; }
                 }
             }
-            report("取得 " + saved + " 件　保存済み " + existing + " 件　失敗 " + failed +
-                " 件　未処理 " + (selected.Count - saved - existing - failed) + " 件");
+            report("取得 " + saved + " 件　保存済み " + existing + " 件　移動 " + moved + " 件　失敗 " + failed +
+                " 件　未処理 " + (selected.Count - saved - existing - moved - failed) + " 件");
+
+            int checkedCount = 0, errors = 0;
+            if (!stopped)
+            {
+                foreach (var job in ready)
+                {
+                    token.ThrowIfCancellationRequested();
+                    try { Catalog.AddInfo(job, secret, token, report); }
+                    catch (Exception ex)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        errors++;
+                        report("付属情報の取得を保留　" + job.File.FileName + "　" + ex.Message);
+                        if (StopBatch(ex)) break;
+                    }
+                    checkedCount++;
+                }
+            }
+            if (errors != 0 || checkedCount < ready.Count)
+                report("LoRA本体は保存済みです。同じ分類と保存先で再実行すると不足する情報や画像を補います。");
+            else if (ready.Count > 0) report("付属情報とプレビューの確認完了　" + checkedCount + " 件");
+        }
+
+        static bool StopBatch(Exception ex)
+        {
+            return (ex.HResult & 65535) == 112 || (ex.HResult & 65535) == 39 ||
+                ex.Message.StartsWith("HTTP 401") || ex.Message.StartsWith("HTTP 429");
         }
     }
 }

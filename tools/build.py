@@ -9,7 +9,8 @@ def build_downloader(dest):
     target = dest.resolve()/'ForgeNEO-LoRA.exe'
     subprocess.run([compiler, '/nologo', '/codepage:65001', '/target:winexe', '/optimize+',
                     '/out:'+str(target), '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
-                    '/r:System.Web.Extensions.dll', S/'LoRACatalog.cs', S/'LoRADownloader.cs'], check=True)
+                    '/r:System.Web.Extensions.dll', S/'LoRACatalog.cs', S/'LoRADownloader.cs',
+                    S/'LoRAFiles.cs'], check=True)
     return target.read_bytes()
 
 def build(bootstrap, dest):
