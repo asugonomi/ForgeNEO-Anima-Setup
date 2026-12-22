@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,zipfile,json,subprocess,sys,re,os
 from collections import defaultdict
 S=Path(__file__).resolve().parents[1]
-VERSION='v1.4.5'
+VERSION='v1.4.6'
 def sha(data): return hashlib.sha256(data).hexdigest()
 def write(n,obj):
     (S/n).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -100,7 +100,7 @@ def collect(root,legacy,output):
             local.parent.mkdir(parents=True,exist_ok=True)
             local.write_bytes(out)
         return out
-    manifest.update(version=VERSION,id='anima-20261222.2',repos=repos,assets=manifest['assets'][2:-1])
+    manifest.update(version=VERSION,id='anima-20261223.1',repos=repos,assets=manifest['assets'][2:-1])
     manifest.pop('localBaseline',None)
     manifest['code']=[]
     for ext,archive in [(False,'forge-ui.zip'),(True,'extensions-ui.zip')]:

@@ -96,8 +96,8 @@
       "enabled": true,
       "url": "https://github.com/asugonomi/forge-autocast.git",
       "branch": "main",
-      "commit": "6057fa8efb89b7a2c4baa2028520614d399660ab",
-      "tree": "3133be13bf53c72cbcc20f3a596c4f55abb02ea462d8a125dc515f2337cbf5f5",
+      "commit": "a47c8583a9a36c989d16c592b51201b2a4308412",
+      "tree": "f6164f13382e533643fc74d4161881bff8d465b05f0e559dbcc807bf94d946d6",
       "files": 22,
       "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     },
@@ -434,8 +434,8 @@
       "size": 2015578528
     }
   ],
-  "version": "v1.4.5",
-  "id": "anima-20261222.2",
+  "version": "v1.4.6",
+  "id": "anima-20261223.1",
   "code": [
     {
       "name": "forge-ui.zip",
@@ -444,8 +444,8 @@
     },
     {
       "name": "extensions-ui.zip",
-      "sha": "58f57bfea0a184e12d4ecc6573cb0c6840185b298a70038e93810f02d62309fe",
-      "size": 315334365
+      "sha": "659efc06a40be7d60a57fa3bcbca4d7d3b5b4ab155611320f07f2d0680977fd0",
+      "size": 315334626
     }
   ],
   "builtin": {
