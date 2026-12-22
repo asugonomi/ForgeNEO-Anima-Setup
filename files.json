@@ -4251,14 +4251,14 @@
   "extensions/forge-autocast/forge_autocast/language.py": "d164d3eb75a6570711e6594a10d0225c1a0b8f35a40e217f4be8f3b713ed40b6",
   "extensions/forge-autocast/forge_autocast/parts.py": "2df95644ab4342a8bc98e9a276c480690f414b109180441d5f0759ab778f4842",
   "extensions/forge-autocast/forge_autocast/placement.py": "e8203bea09f841894a3569d766b888c3c463d6559119a52b5611eabe170730d9",
-  "extensions/forge-autocast/forge_autocast/prompt.py": "5a8a37c0e0b255a30f8777d34efb58d2d05d136c312ce601e1c5da87b59d4bb5",
+  "extensions/forge-autocast/forge_autocast/prompt.py": "4eb3db14c8e337d414e942883b8fa5dffb1b14c416c051c97c8e98b300af108f",
   "extensions/forge-autocast/forge_autocast/refinement.py": "d1c14add8c4ab315279792119ef54114a4e7ede8113209900eb2dbdd5718a248",
-  "extensions/forge-autocast/forge_autocast/regional.py": "bf599ef788cfa34456fdf895e793eb90446350730186850429d2ce8a9f9f4b9f",
+  "extensions/forge-autocast/forge_autocast/regional.py": "3b622e9830aaa3e978c6572c382f32c57cfe52da496f6e0ac57a8f451d8d68f3",
   "extensions/forge-autocast/forge_autocast/routing.py": "32b0facc96a239bd5e4e630ff2601170b91e002afb8936e3de627327d1c793fb",
   "extensions/forge-autocast/javascript/forge_autocast.js": "1eeb5923ad8e27d8e0875e37a22e239fff852132a5cc92eb12a318503d1f55c1",
   "extensions/forge-autocast/javascript/forge_autocast_fields.js": "5e3a300f20be8f3eb4093dd2f63f9434e493b96076f3f6a1e551f4ccd5e13f77",
   "extensions/forge-autocast/javascript/forge_autocast_points.js": "960f68d0d5766c8223a64ebfb4f535dffdd5d337bafe9b5ca6d8e12a37ed714a",
   "extensions/forge-autocast/metadata.ini": "158d3d4afe1c9bf307212a2d3adb60571b86f4ca1ffa78ef7545573cd47a6e32",
-  "extensions/forge-autocast/scripts/forge_autocast_ui.py": "64dae205c377ce8decfe017d07112b6b765fbf4316aa31291afd73645f982c17",
+  "extensions/forge-autocast/scripts/forge_autocast_ui.py": "354642322d48d84e688c0c7bec3792a0dcd6cac6158384ff3f52984764237854",
   "extensions/forge-autocast/style.css": "f6830579851f2c1991f8628cdb6b7fbba88c5f150a0ffbff78d3f638c7c5bfbe"
 }
