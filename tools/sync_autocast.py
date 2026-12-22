@@ -1,5 +1,6 @@
 """Refresh only the AutoCast runtime. Never import or run downloaded code."""
-import hashlib
+import http.client
+import time
 import json
 import os
 from pathlib import Path
@@ -159,6 +160,25 @@ def validate(release, expected):
     check(all_assets(release) == expected and len(release['assets']) == len(ASSETS), 'Release digest mismatch')
 
 
+def upload(draft, path):
+    # Use the ID in the creation response. The tag and list APIs can lag behind.
+    conn = http.client.HTTPSConnection('uploads.github.com', timeout=420)
+    try:
+        with path.open('rb') as stream:
+            conn.request('POST', f"/repos/{REPO}/releases/{draft['id']}/assets?name={path.name}",
+                         body=stream, headers={
+                             'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                             'User-Agent': 'ForgeNEO-Anima-Setup',
+                             'Content-Type': 'application/octet-stream',
+                             'Content-Length': str(path.stat().st_size),
+                         })
+        response = conn.getresponse()
+        check(response.status == 201, f'{path.name}: HTTP {response.status}')
+        return json.loads(response.read())
+    finally:
+        conn.close()
+
+
 def publish(release, tag, commit):
     check(release['draft'] and release['tag_name'] == tag, 'Unexpected draft')
     check(command('git', 'ls-remote', 'origin', 'refs/heads/main').split()[0] == commit, 'main changed')
@@ -228,16 +248,27 @@ def main(tmp):
         draft = drafts[0]
         check(draft['draft'] and draft['name'] == title and draft['body'].splitlines()[2:] == notes.rstrip().splitlines()[2:], 'Unrelated draft')
     else:
-        command('gh', 'release', 'create', version, '--target', 'main', '--draft', '--title', title, '--notes', notes)
-    def get_draft():
-        return next(r for r in api(REPO + '/releases') if r['tag_name'] == version and r['draft'])
-    draft = get_draft()
+        draft = json.loads(command('gh', 'api', '-X', 'POST', 'repos/' + REPO + '/releases',
+                                   '-f', 'tag_name=' + version, '-f', 'target_commitish=main',
+                                   '-F', 'draft=true', '-f', 'name=' + title, '-f', 'body=' + notes))
+    endpoint = REPO + '/releases/' + str(draft['id'])
+    check(draft['draft'] and draft['tag_name'] == version and draft['name'] == title, 'Wrong draft')
     if draft['body'].strip() != notes.strip():
-        command('gh', 'release', 'edit', version, '--notes', notes)
+        command('gh', 'api', '-X', 'PATCH', 'repos/' + endpoint, '-f', 'body=' + notes)
     for name in sorted(ASSETS):
-        if all_assets(draft).get(name) != pins[name]:
-            command('gh', 'release', 'upload', version, out / name, '--clobber')
-    draft = get_draft()
+        if all_assets(draft).get(name) == pins[name]:
+            continue
+        for asset in draft['assets']:
+            if asset['name'] == name:
+                command('gh', 'api', '-X', 'DELETE', f"repos/{REPO}/releases/assets/{asset['id']}")
+        saved = upload(draft, out / name)
+        check(saved['state'] == 'uploaded' and saved['digest'] == pins[name], name)
+        print('Verified', name, flush=True)
+    for attempt in range(6):
+        draft = api(endpoint)
+        if all_assets(draft) == pins:
+            break
+        time.sleep(2 ** attempt)
     validate(draft, pins)
     command('git', 'push', 'origin', 'HEAD:refs/heads/main')
     publish(draft, version, commit)
