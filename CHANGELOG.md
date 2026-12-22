@@ -1,5 +1,11 @@
 # 更新履歴 / Changelog
 
+## v1.4.5 · anima-20261222.2 · 2026-12-22
+
+[Forge AutoCast](https://github.com/asugonomi/forge-autocast/compare/7b82b7955968e60957781a61c138b012052d7f26...6057fa8efb89b7a2c4baa2028520614d399660ab) を更新しました。Forgeを終了し、ForgeNEO-Update.exe の 1 または 2 で更新できます。
+
+Updated Forge AutoCast. Close Forge and select 1 or 2 in ForgeNEO-Update.exe.
+
 ## v1.4.4 · anima-20261222.1 · 2026-12-22
 
 [Forge AutoCast](https://github.com/asugonomi/forge-autocast/blob/7b82b7955968e60957781a61c138b012052d7f26/README.ja.md) を同梱しました。txt2imgで「Forge AutoCast」を有効にすると、人物ごとにタグやLoRAを指定できます。
