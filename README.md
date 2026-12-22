@@ -74,7 +74,9 @@ LoRA本体の処理後に、Civitai Helper向けの情報（`.civitai.info`）�
 
 ## 標準で入るもの
 
-[Anima Base v1.0、テキストエンコーダー、VAE](https://huggingface.co/circlestone-labs/Anima)、日本語と英語の併記表示、プロンプトの入力を補助する辞書・ワイルドカード、生成設定、顔や手の検出・補正用ツール、画像拡大用モデルなどを導入します。外部拡張は31件で、一部は初期状態で無効です。プロンプトスタイルのCSVやワイルドカードが参照する個別LoRAは別途用意してください。[同梱内容の一覧](inventory.json)
+[Forge AutoCast](https://github.com/asugonomi/forge-autocast/blob/7b82b7955968e60957781a61c138b012052d7f26/README.ja.md) を同梱しました。txt2imgで「Forge AutoCast」を有効にすると、人物ごとにタグやLoRAを指定できます。
+
+[Anima Base v1.0、テキストエンコーダー、VAE](https://huggingface.co/circlestone-labs/Anima)、日本語と英語の併記表示、プロンプトの入力を補助する辞書・ワイルドカード、生成設定、顔や手の検出・補正用ツール、画像拡大用モデルなどを導入します。外部拡張は32件で、一部は初期状態で無効です。プロンプトスタイルのCSVやワイルドカードが参照する個別LoRAは別途用意してください。[同梱内容の一覧](inventory.json)
 
 本体・同梱拡張・独自修正を一組に固定しています。Forge Neoと拡張の独自改変により、GradioベースUIの起動後の準備、プロンプト編集、All-in-Oneのタグ再反映、Tag Autocompleteの辞書読み込み、LoRA一覧の応答を改善しました。
 

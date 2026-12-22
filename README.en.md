@@ -74,7 +74,9 @@ After processing the weights, the downloader adds Civitai Helper metadata (`.civ
 
 ## What setup includes
 
-Setup installs [Anima Base v1.0, the text encoder and VAE](https://huggingface.co/circlestone-labs/Anima), Japanese and English interface labels, prompt dictionaries and wildcards, generation presets, face and hand detection tools, and image upscalers. It includes 31 external extensions, some disabled by default. Supply your own prompt style CSV and any individual LoRAs referenced by wildcards. [View the file and extension list](inventory.json)
+[Forge AutoCast](https://github.com/asugonomi/forge-autocast/tree/7b82b7955968e60957781a61c138b012052d7f26) is included. Enable it in txt2img to set tags and LoRAs for each person.
+
+Setup installs [Anima Base v1.0, the text encoder and VAE](https://huggingface.co/circlestone-labs/Anima), Japanese and English interface labels, prompt dictionaries and wildcards, generation presets, face and hand detection tools, and image upscalers. It includes 32 external extensions, some disabled by default. Supply your own prompt style CSV and any individual LoRAs referenced by wildcards. [View the file and extension list](inventory.json)
 
 Each distribution pins Forge Neo, the bundled extensions and the local modifications together. Our changes to Forge Neo and its extensions improve readiness after launch and responsiveness in the Gradio-based UI, including prompt editing, All-in-One tag updates, Tag Autocomplete dictionary loading and the LoRA list.
 

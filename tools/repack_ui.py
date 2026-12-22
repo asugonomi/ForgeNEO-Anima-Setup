@@ -1,40 +1,46 @@
-"""Rebuild the v1.4.1 UI archives using the public v1.4.0 ZIPs and checked-in sources."""
+"""Rebuild v1.4.4 UI archives from the verified v1.4.3 archives and pinned AutoCast source."""
 import hashlib
-from pathlib import Path
 import json
+from pathlib import Path
+import shutil
 import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = {
-    'forge-ui.zip': 'b8e8df069d4ee58cf57bb4ba17dd986e45f198b64bbe450fd872fb9e35ce3a98',
-    'extensions-ui.zip': 'bfd2ea083f3ed7931130fc47e9cce405ab4cd7be3ed308a30bcf8abf8347f341',
+    'forge-ui.zip': '7b990ee04fd0800e67fbbbba3c47c16f3a561950caa536ffdaf5e9e3547a66a5',
+    'extensions-ui.zip': '887a91120cf18216983920f4d1bd44430b4ba620930abb542b1d9d9b58b91b78',
 }
+PREFIX = 'extensions/forge-autocast/'
 
 
-def repack(previous, output):
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def repack(previous, output, autocast):
     if previous.resolve() == output.resolve():
         raise ValueError('Keep the original archives in a separate directory')
     files = json.loads((ROOT / 'files.json').read_bytes())
+    manifest = json.loads((ROOT / 'manifest.json').read_bytes())
+    for name, expected in BASE.items():
+        if digest(previous / name) != expected:
+            raise ValueError('Expected v1.4.3 ' + name)
     output.mkdir(parents=True, exist_ok=True)
-    for name, digest in BASE.items():
-        with (previous / name).open('rb') as stream:
-            if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
-                raise ValueError('Expected v1.4.0 ' + name)
-        extensions = name == 'extensions-ui.zip'
-        with zipfile.ZipFile(previous / name) as archive, zipfile.ZipFile(output / name, 'w') as dest:
-            for key, expected in sorted(files.items()):
-                if key.startswith(('extensions/', 'extensions-disabled/')) != extensions:
-                    continue
-                if key.startswith('extensions/forge-uwqhd-layout/'):
-                    data = (ROOT / 'local-extensions' / key.removeprefix('extensions/')).read_bytes()
-                else:
-                    override = ROOT / 'ui-overrides' / key
-                    data = override.read_bytes() if override.is_file() else archive.read(key)
-                if hashlib.sha256(data).hexdigest() != expected:
-                    raise ValueError('Unexpected file content ' + key)
-                dest.writestr(zipfile.ZipInfo(key), data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
-        print('Rebuilt', name, flush=True)
+    for name in BASE:
+        shutil.copyfile(previous / name, output / name)
+    with zipfile.ZipFile(output / 'extensions-ui.zip', 'a') as archive:
+        for key in sorted(files):
+            if not key.startswith(PREFIX):
+                continue
+            data = (autocast / key.removeprefix(PREFIX)).read_bytes()
+            if hashlib.sha256(data).hexdigest() != files[key]:
+                raise ValueError('Unexpected file content ' + key)
+            archive.writestr(zipfile.ZipInfo(key), data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
+    for item in manifest['code']:
+        if digest(output / item['name']) != item['sha']:
+            raise ValueError('Archive mismatch ' + item['name'])
 
 
 if __name__ == '__main__':

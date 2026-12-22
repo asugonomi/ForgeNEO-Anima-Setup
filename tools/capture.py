@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,zipfile,json,subprocess,sys,re,os
 from collections import defaultdict
 S=Path(__file__).resolve().parents[1]
-VERSION='v1.4.3'
+VERSION='v1.4.4'
 def sha(data): return hashlib.sha256(data).hexdigest()
 def write(n,obj):
     (S/n).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -62,6 +62,8 @@ def collect(root,legacy,output):
             for x in filter(None,files):
                 info,name=x.decode().split('\t',1)
                 if name.startswith(('.git','.vscode','models/','.pre-commit')) or '/.git' in name or name.endswith(('.backup.json','demo.zip','.pyc')):continue
+                if d.name == 'forge-autocast' and not (name.startswith(('forge_autocast/', 'scripts/', 'javascript/')) or name in ('LICENSE', 'PROVENANCE.md', 'metadata.ini', 'style.css')):
+                    continue
                 p=d/name;n=p.relative_to(root).as_posix()
                 if not p.is_file(): continue
                 head[n]=info.split()[-1]
@@ -98,7 +100,7 @@ def collect(root,legacy,output):
             local.parent.mkdir(parents=True,exist_ok=True)
             local.write_bytes(out)
         return out
-    manifest.update(version=VERSION,id='anima-20261221.1',repos=repos,assets=manifest['assets'][2:-1])
+    manifest.update(version=VERSION,id='anima-20261222.1',repos=repos,assets=manifest['assets'][2:-1])
     manifest.pop('localBaseline',None)
     manifest['code']=[]
     for ext,archive in [(False,'forge-ui.zip'),(True,'extensions-ui.zip')]:

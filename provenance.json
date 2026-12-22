@@ -177,7 +177,11 @@
     "extensions/sd-webui-tagcomplete-neo/javascript/ext_wildcards.js": "e0b31d7c11584e039a4529d01d064d6869648a7c5d08643fc7978dc3b021406d",
     "extensions/sd-webui-tagcomplete-neo/javascript/tac_plus.js": "4a5ef84f101adc07de975b545226a806067b88f3156eb4b0a081cc61b668251d",
     "extensions/sd-webui-tagcomplete-neo/javascript/tagAutocomplete.js": "b1941f4db22dfa960be11d680268197dbfae092e65af3a9058b0f6c51a7cbe3f",
-    "extensions/stable-diffusion-webui-localization-ja_JP/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581"
+    "extensions/stable-diffusion-webui-localization-ja_JP/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581",
+    "extensions/forge-autocast/javascript/forge_autocast.js": "c656ecf6004b63746bcd1e29c4d923fd1f3e0f360a793fb3639d121fe2370250",
+    "extensions/forge-autocast/javascript/forge_autocast_fields.js": "5142372a14fa8ff6342945eece3dd62bd932bdc0f759c66f38c9c8732a586f37",
+    "extensions/forge-autocast/javascript/forge_autocast_points.js": "960f68d0d5766c8223a64ebfb4f535dffdd5d337bafe9b5ca6d8e12a37ed714a",
+    "extensions/forge-autocast/style.css": "1781d8d5cd689d4418f33598209814919a705eb1ab4e1745d009b915268164e7"
   },
   "patches": {
     ".github/FUNDING.yml": [

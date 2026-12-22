@@ -92,6 +92,16 @@
       "patch": "f289a5a38a992e377a1c81fdac4096bc6fcac155fcc888e93a162983d0285f9e"
     },
     {
+      "path": "extensions/forge-autocast",
+      "enabled": true,
+      "url": "https://github.com/asugonomi/forge-autocast.git",
+      "branch": "main",
+      "commit": "7b82b7955968e60957781a61c138b012052d7f26",
+      "tree": "3055810dc3582f7e95dc6cb31d30d591b97b5c75a4f7bf6a62557594056278aa",
+      "files": 22,
+      "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
       "path": "extensions/forge-neo-Anima-HareSkip",
       "enabled": false,
       "url": "https://github.com/Rootport-AI/forge-neo-Anima-HareSkip",
@@ -424,8 +434,8 @@
       "size": 2015578528
     }
   ],
-  "version": "v1.4.3",
-  "id": "anima-20261221.1",
+  "version": "v1.4.4",
+  "id": "anima-20261222.1",
   "code": [
     {
       "name": "forge-ui.zip",
@@ -434,8 +444,8 @@
     },
     {
       "name": "extensions-ui.zip",
-      "sha": "887a91120cf18216983920f4d1bd44430b4ba620930abb542b1d9d9b58b91b78",
-      "size": 315251436
+      "sha": "966b24c7aa336354129310d71b8ec9ab441e1d2a216dffb976c4c7792b80aa4e",
+      "size": 315331406
     }
   ],
   "builtin": {
