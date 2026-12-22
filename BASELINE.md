@@ -2,7 +2,7 @@
 
 ## Source and release pins
 
-v1.4.4で [Forge AutoCast](https://github.com/asugonomi/forge-autocast/tree/7b82b7955968e60957781a61c138b012052d7f26) の実行ファイル一式と LICENSE、PROVENANCE.md を追加しました（AGPL-3.0-or-later）。起動時の描き分けは無効です。
+同梱する [Forge AutoCast](https://github.com/asugonomi/forge-autocast/tree/7b82b7955968e60957781a61c138b012052d7f26) の実行ファイル一式と LICENSE、PROVENANCE.md を収録しています（AGPL-3.0-or-later）。起動時の描き分けは無効です。
 
 v1.4.2とv1.4.3ではLoRAダウンローダーのみ変更しました。Forgeと拡張機能のZIP、共通Pythonパッケージはv1.4.1と同じSHA-256です。
 
@@ -86,9 +86,18 @@ v1.4.2とv1.4.3ではLoRAダウンローダーのみ変更しました。Forge�
 
 一般利用時はビルド不要です。リリース再構築では配布物と同じバイト列を保ちます。
 
-v1.4.3の `forge-ui.zip` と `extensions-ui.zip` を `previous` に置きます。Forge AutoCast の 7b82b7955968e60957781a61c138b012052d7f26 を改行変換なしで `forge-autocast` に展開し、Windowsで `python tools/repack_ui.py previous dist forge-autocast` を実行します。同版から変更のない `python-common.zip` を `dist` へコピーし、手順3に進みます。再構築する場合はCPython 3.13と同じ圧縮ライブラリを使用してください。
+v1.4.4を再構築する場合は、v1.4.3の `forge-ui.zip` と `extensions-ui.zip` を `previous` に置きます。Forge AutoCast の 7b82b7955968e60957781a61c138b012052d7f26 を改行変換なしで `forge-autocast` に展開し、Windowsで `python tools/repack_ui.py previous dist forge-autocast` を実行します。同版から変更のない `python-common.zip` を `dist` へコピーし、手順3に進みます。再構築する場合はCPython 3.13と同じ圧縮ライブラリを使用してください。
 
 1. ソースの再採取が必要なときは、採取時のForgeツリーと作業用Python 3.13.15を使います。旧Releaseの `v1.0.0-forge.zip`、`v1.0.0-extensions.zip`、各版の `vX.Y.Z-setup.zip` を `legacy` に置きます。`python tools/capture.py <実環境> legacy dist` と実環境の `python tools/runtime.py dist` を実行します。実環境が改変された場合は差分と依存を再審査してください。
 2. All-in-Oneの再ビルドは `extensions/sd-webui-prompt-all-in-one-neo/src` 配下でNode 22.16.0、npm 10.9.2、Vite 4.5.14を使用。配布する `package-lock.json` は作業時のnode_modules内の固定情報から復元した [lockfile](tools/aio-package-lock.json) です。`npm ci --ignore-scripts --no-audit --no-fund`、`npm run build` を実行し、JS、CSS、ソースマップの一致を確認します。
 3. 既存の3つの配布ZIPがあれば再採取不要です。`dist` に置き、`python tools/build.py legacy/v1.3.0-setup.zip dist` を実行します。CPythonと起動・更新用ランチャーはハッシュ確認済みの旧版から再利用します。LoRAダウンローダーはWindowsの.NET Framework 4.xの `csc.exe` でビルドし、同じバイナリを単体版とsetup.zipに収録します。Windowsで `python tests/test_release.py`、`python tools/verify_release.py dist [導入先]` で検査します。
 4. 新しい `v1.4.4` のReleaseにBAT、setup.zip、forge-ui.zip、extensions-ui.zip、python-common.zip、ForgeNEO-LoRA.exe、SHA256SUMS.txtをまとめて付けます。公開前はBATと4つのZIPを同じ場所に置きます。モデル、GPU用パッケージ等はネット接続が必要です。各プロジェクトの帰属表示とライセンスを保ってください。
+
+
+## Forge AutoCast の自動更新
+
+[Sync Forge AutoCast](.github/workflows/autocast.yml) が毎時17分・47分（UTC）に公開版の main を確認します。Actions から手動実行もできます。実行用ファイルとライセンス・出典の内容が同じ場合、再配布は行いません。
+
+変更があれば前版の7ファイルを照合し、固定したコミットから対象ファイルを取得します。Python・JavaScriptの構文と配布内容のSHA-256を確認し、パッチ版を上げて公開します。WindowsのEXEとPython環境は前版を引き継ぎます。公開時の正本は該当タグのソースとRelease添付ファイルです。
+
+ライセンス変更や手動リリースとの競合時は停止します。通信中断後は同じワークフローを再実行できます。利用者の環境へは ForgeNEO-Update.exe の1または2で反映します。
