@@ -179,9 +179,9 @@
     "extensions/sd-webui-tagcomplete-neo/javascript/tagAutocomplete.js": "b1941f4db22dfa960be11d680268197dbfae092e65af3a9058b0f6c51a7cbe3f",
     "extensions/stable-diffusion-webui-localization-ja_JP/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581",
     "extensions/forge-autocast/javascript/forge_autocast.js": "1eeb5923ad8e27d8e0875e37a22e239fff852132a5cc92eb12a318503d1f55c1",
-    "extensions/forge-autocast/javascript/forge_autocast_fields.js": "5e3a300f20be8f3eb4093dd2f63f9434e493b96076f3f6a1e551f4ccd5e13f77",
+    "extensions/forge-autocast/javascript/forge_autocast_fields.js": "0336682c0e93a2b63ac47c0ff0dbaf4debed0b4ab3ba391f14b7b540416365ec",
     "extensions/forge-autocast/javascript/forge_autocast_points.js": "960f68d0d5766c8223a64ebfb4f535dffdd5d337bafe9b5ca6d8e12a37ed714a",
-    "extensions/forge-autocast/style.css": "f6830579851f2c1991f8628cdb6b7fbba88c5f150a0ffbff78d3f638c7c5bfbe"
+    "extensions/forge-autocast/style.css": "df7a2fac84833caf29e7282ed3450cd5c979fb2f124b4b23837fbea48d9c52de"
   },
   "patches": {
     ".github/FUNDING.yml": [
