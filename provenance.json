@@ -179,7 +179,7 @@
     "extensions/sd-webui-tagcomplete-neo/javascript/tagAutocomplete.js": "b1941f4db22dfa960be11d680268197dbfae092e65af3a9058b0f6c51a7cbe3f",
     "extensions/stable-diffusion-webui-localization-ja_JP/javascript/bilingual_localization.js": "a594259a17f433b6075b35ed63157c04bbec65d887cec832d4350892bffe2581",
     "extensions/forge-autocast/javascript/forge_autocast.js": "1eeb5923ad8e27d8e0875e37a22e239fff852132a5cc92eb12a318503d1f55c1",
-    "extensions/forge-autocast/javascript/forge_autocast_fields.js": "879e6a83bb310f3ca079dcc44770c7909da53fbb9f0bfcfb2f36c7ba0827510c",
+    "extensions/forge-autocast/javascript/forge_autocast_fields.js": "12e88dac868014bbd96161662a0fa6361419d60d7a982dc2f412825c2e9a240c",
     "extensions/forge-autocast/javascript/forge_autocast_points.js": "960f68d0d5766c8223a64ebfb4f535dffdd5d337bafe9b5ca6d8e12a37ed714a",
     "extensions/forge-autocast/style.css": "7a9029b72568bc37211bf6bd9f46e256cee17e901be744aefa90cb6d023c1d55"
   },

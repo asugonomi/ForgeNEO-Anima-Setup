@@ -1,5 +1,11 @@
 # 更新履歴 / Changelog
 
+## v1.4.10 · anima-20261225.2 · 2026-12-25
+
+[Forge AutoCast](https://github.com/asugonomi/forge-autocast/compare/cbd339cd61780f32fe614f0e24fce1aca37c237a...8a466d5ede9a215ee7c332b0add3e8c8a15efc83) を更新しました。Forgeを終了し、ForgeNEO-Update.exe の 1 または 2 で更新できます。
+
+Updated Forge AutoCast. Close Forge and select 1 or 2 in ForgeNEO-Update.exe.
+
 ## v1.4.9 · anima-20261225.1 · 2026-12-25
 
 [Forge AutoCast](https://github.com/asugonomi/forge-autocast/compare/26ef35a7d2300abe639b61c85de1592e7b2d4796...cbd339cd61780f32fe614f0e24fce1aca37c237a) を更新しました。Forgeを終了し、ForgeNEO-Update.exe の 1 または 2 で更新できます。
