@@ -1,8 +1,8 @@
-# v1.4.8 · anima-20261224.1
+# v1.4.9 · anima-20261225.1
 
 ## Source and release pins
 
-同梱する [Forge AutoCast](https://github.com/asugonomi/forge-autocast/tree/26ef35a7d2300abe639b61c85de1592e7b2d4796) の実行ファイル一式と LICENSE、PROVENANCE.md を収録しています（AGPL-3.0-or-later）。起動時の描き分けは無効です。
+同梱する [Forge AutoCast](https://github.com/asugonomi/forge-autocast/tree/cbd339cd61780f32fe614f0e24fce1aca37c237a) の実行ファイル一式と LICENSE、PROVENANCE.md を収録しています（AGPL-3.0-or-later）。起動時の描き分けは無効です。
 
 v1.4.2とv1.4.3ではLoRAダウンローダーのみ変更しました。Forgeと拡張機能のZIP、共通Pythonパッケージはv1.4.1と同じSHA-256です。
 
@@ -18,7 +18,7 @@ v1.4.2とv1.4.3ではLoRAダウンローダーのみ変更しました。Forge�
 | `extensions/anima-model-tools` | f1aab379 | [4d479d3a](https://github.com/asugonomi/anima-model-tools/tree/4d479d3aea21dc26e60a6e571ca94dc40131e573) | 0 / 0 | ○ |
 | `extensions/anima-native-tools` | — | local 860b7a9f17 | 0 / 1 | ○ |
 | `extensions/fine-film-grain` | — | local c0cee12b46 | 0 / 1 | ○ |
-| `extensions/forge-autocast` | — | [26ef35a7](https://github.com/asugonomi/forge-autocast/tree/26ef35a7d2300abe639b61c85de1592e7b2d4796) | 0 / 0 | ○ |
+| `extensions/forge-autocast` | — | [cbd339cd](https://github.com/asugonomi/forge-autocast/tree/cbd339cd61780f32fe614f0e24fce1aca37c237a) | 0 / 0 | ○ |
 | `extensions/forge-neo-Anima-HareSkip` | 73c18f89 | [73c18f89](https://github.com/Rootport-AI/forge-neo-Anima-HareSkip/tree/73c18f89c9ae55221b45baf35232a6f18d2e2067) | 0 / 0 | — |
 | `extensions/forge-prompt-enhancer` | — | local 56d7149e59 | 0 / 3 | — |
 | `extensions/forge-remote-e-connect` | — | local ad85d01800 | 0 / 15 | ○ |
@@ -86,12 +86,12 @@ v1.4.2とv1.4.3ではLoRAダウンローダーのみ変更しました。Forge�
 
 一般利用時はビルド不要です。リリース再構築では配布物と同じバイト列を保ちます。
 
-v1.4.4を再構築する場合は、v1.4.3の `forge-ui.zip` と `extensions-ui.zip` を `previous` に置きます。Forge AutoCast の 26ef35a7d2300abe639b61c85de1592e7b2d4796 を改行変換なしで `forge-autocast` に展開し、Windowsで `python tools/repack_ui.py previous dist forge-autocast` を実行します。同版から変更のない `python-common.zip` を `dist` へコピーし、手順3に進みます。再構築する場合はCPython 3.13と同じ圧縮ライブラリを使用してください。
+v1.4.4を再構築する場合は、v1.4.3の `forge-ui.zip` と `extensions-ui.zip` を `previous` に置きます。Forge AutoCast の cbd339cd61780f32fe614f0e24fce1aca37c237a を改行変換なしで `forge-autocast` に展開し、Windowsで `python tools/repack_ui.py previous dist forge-autocast` を実行します。同版から変更のない `python-common.zip` を `dist` へコピーし、手順3に進みます。再構築する場合はCPython 3.13と同じ圧縮ライブラリを使用してください。
 
 1. ソースの再採取が必要なときは、採取時のForgeツリーと作業用Python 3.13.15を使います。旧Releaseの `v1.0.0-forge.zip`、`v1.0.0-extensions.zip`、各版の `vX.Y.Z-setup.zip` を `legacy` に置きます。`python tools/capture.py <実環境> legacy dist` と実環境の `python tools/runtime.py dist` を実行します。実環境が改変された場合は差分と依存を再審査してください。
 2. All-in-Oneの再ビルドは `extensions/sd-webui-prompt-all-in-one-neo/src` 配下でNode 22.16.0、npm 10.9.2、Vite 4.5.14を使用。配布する `package-lock.json` は作業時のnode_modules内の固定情報から復元した [lockfile](tools/aio-package-lock.json) です。`npm ci --ignore-scripts --no-audit --no-fund`、`npm run build` を実行し、JS、CSS、ソースマップの一致を確認します。
 3. 既存の3つの配布ZIPがあれば再採取不要です。`dist` に置き、`python tools/build.py legacy/v1.3.0-setup.zip dist` を実行します。CPythonと起動・更新用ランチャーはハッシュ確認済みの旧版から再利用します。LoRAダウンローダーはWindowsの.NET Framework 4.xの `csc.exe` でビルドし、同じバイナリを単体版とsetup.zipに収録します。Windowsで `python tests/test_release.py`、`python tools/verify_release.py dist [導入先]` で検査します。
-4. 新しい `v1.4.8` のReleaseにBAT、setup.zip、forge-ui.zip、extensions-ui.zip、python-common.zip、ForgeNEO-LoRA.exe、SHA256SUMS.txtをまとめて付けます。公開前はBATと4つのZIPを同じ場所に置きます。モデル、GPU用パッケージ等はネット接続が必要です。各プロジェクトの帰属表示とライセンスを保ってください。
+4. 新しい `v1.4.9` のReleaseにBAT、setup.zip、forge-ui.zip、extensions-ui.zip、python-common.zip、ForgeNEO-LoRA.exe、SHA256SUMS.txtをまとめて付けます。公開前はBATと4つのZIPを同じ場所に置きます。モデル、GPU用パッケージ等はネット接続が必要です。各プロジェクトの帰属表示とライセンスを保ってください。
 
 
 ## Forge AutoCast の自動更新
